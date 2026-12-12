@@ -177,7 +177,8 @@
     // x axis labels: first, middle, last
     function weekLabel(wk) { return wk.replace("-W", " w"); }
     [0, Math.floor(weeks.length / 2), weeks.length - 1].forEach(function (i) {
-      var tl = svgEl("text", { x: x(i), y: H - m.b + 24, "text-anchor": "middle" });
+      var anchor = i === 0 ? "start" : i === weeks.length - 1 ? "end" : "middle";
+      var tl = svgEl("text", { x: x(i), y: H - m.b + 24, "text-anchor": anchor });
       tl.setAttribute("font-family", "IBM Plex Mono");
       tl.setAttribute("font-size", "10.5");
       tl.setAttribute("fill", "#8a8172");
@@ -259,14 +260,14 @@
       svg.appendChild(g);
     }
 
-    annotate(firstIdx, "24 cases in Ada", "august 2024 — a local story", "start", 34, 2);
+    annotate(firstIdx, "24 cases in Ada", "august 2024 — a local story", "start", -28, 8);
     if (jumpIdx > 0) {
       annotate(jumpIdx, "the explosion",
         fmt.format(weeks[jumpIdx - 1].cases_cum || 0) + " → " + fmt.format(weeks[jumpIdx].cases_cum || 0) + " in one week",
-        "end", 46, -4);
+        "end", 46, -12);
     }
     annotate(peakIdx, fmt.format(peak) + " cases, " + fmt.format(peakDeaths) + " deaths",
-      "the plateau — outbreak ongoing, coverage absent", "end", -18, 0);
+      "the plateau — outbreak ongoing, coverage absent", "end", -36, 0);
 
     var host = el("ghana-chart");
     host.innerHTML = "";
