@@ -635,8 +635,8 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 70px;
-  padding: 16px 20px;
+  min-height: 58px;
+  padding: 12px 20px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.13);
 }
 
