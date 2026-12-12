@@ -15,13 +15,14 @@ jobs:
         run: |
           git config user.name "epipdf-bot"
           git config user.email "bot@users.noreply.github.com"
+          cp -r web /tmp/webdeploy
           if git fetch origin gh-pages 2>/dev/null; then
             git checkout gh-pages
           else
             git checkout --orphan gh-pages
           fi
           git rm -rf . 2>/dev/null || true
-          cp -r web/* . 2>/dev/null || true
+          cp -r /tmp/webdeploy/* .
           echo "" > .nojekyll
           git add -A
           git commit -m "deploy: $(date -u +%Y-%m-%dT%H:%M:%SZ)" --allow-empty

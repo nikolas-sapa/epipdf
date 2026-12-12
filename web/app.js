@@ -301,23 +301,38 @@ function computeCountryMetrics(country) {
   let latestWeekKey = 0;
   let latestWeek = null;
   let activeSeries = 0;
+  let reportingSeries = 0;
 
   for (const disease of country.diseases) {
-    const latestCaseEntry = findLast(disease.weeks, week => week.cases_new !== null);
-    const latestAnyEntry = findLast(disease.weeks, week => hasAnyNumericValue(week));
-
-    if (latestCaseEntry) {
-      hasCaseValue = true;
-      activeSeries += 1;
-      totalNew += Math.max(0, latestCaseEntry.cases_new);
+    for (const week of disease.weeks) {
+      const key = weekSortValue(week.week);
+      if (hasAnyNumericValue(week) && key >= latestWeekKey) {
+        latestWeekKey = key;
+        latestWeek = week.week;
+      }
     }
+  }
 
-    const candidate = latestAnyEntry || latestCaseEntry;
-    const key = candidate ? weekSortValue(candidate.week) : 0;
-    if (candidate && key >= latestWeekKey) {
-      latestWeekKey = key;
-      latestWeek = candidate.week;
-    }
+  if (!latestWeekKey) {
+    return {
+      totalNew: null,
+      latestWeek,
+      latestWeekKey,
+      activeSeries,
+      reportingSeries,
+      diseaseCount: country.diseases.length
+    };
+  }
+
+  for (const disease of country.diseases) {
+    const latestWeekEntry = disease.weeks.find(week => weekSortValue(week.week) === latestWeekKey);
+    if (!latestWeekEntry || latestWeekEntry.cases_new === null) continue;
+
+    hasCaseValue = true;
+    reportingSeries += 1;
+    const casesNew = Math.max(0, latestWeekEntry.cases_new);
+    totalNew += casesNew;
+    if (casesNew > 0) activeSeries += 1;
   }
 
   return {
@@ -325,6 +340,7 @@ function computeCountryMetrics(country) {
     latestWeek,
     latestWeekKey,
     activeSeries,
+    reportingSeries,
     diseaseCount: country.diseases.length
   };
 }

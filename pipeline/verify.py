@@ -1264,6 +1264,7 @@ def groundtruth_checks(bulletins, groundtruth_path, offline=False, force_live=Fa
         "details": results,
         "errors": errors,
         "method_note": "extracted cholera totals are the sum, across distinct events in a country/year, of the latest cumulative value for each event",
+        "who_source_url": WHO_DOWNLOAD_PAGE,
     }
 
 
