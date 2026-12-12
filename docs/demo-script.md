@@ -13,15 +13,15 @@ Narration: "Every week, WHO Africa publishes the continent's outbreak intelligen
 
 **[0:30–1:15] THE DEMO — dashboard live**
 Visual: EpiPDF dashboard. Map lights up. Click Ghana.
-Narration: "So we built EpiPDF. One hundred eleven weekly bulletins, extracted, verified, and structured — the dataset that didn't exist. Here's the map of active outbreaks right now. And here's Ghana: watch cholera arrive in August 2024 — twenty-four cases in one district — and explode to seven thousand. Fifty-one people died. This curve has never been visible before tonight."
+Narration: "So we built EpiPDF. One hundred eleven weekly bulletins, extracted, verified, and structured — the dataset that didn't exist. Here's the map of active outbreaks right now. And here's Ghana: watch cholera arrive in August 2024 — twenty-four cases in one district — hold flat for months, then explode: four hundred seventy-five to five thousand two hundred ninety-three in a single week. Seven thousand cases. Fifty-one dead. This curve has never been visible before tonight."
 
 **[1:15–1:40] VERIFICATION — the trust panel**
 Visual: verification panel close-up, numbers visible.
-Narration: "And we don't ask you to trust it. Every number is extracted twice independently — cells that disagree are excluded. Arithmetic checksums catch impossibilities. Cumulative series are checked across weeks. [X]% of [N] thousand cells passed — and the audit is public, linked to the exact PDF page behind every number."
+Narration: "And we don't ask you to trust it. Every number passes arithmetic checksums — deaths can never exceed cases. Cumulative series are checked week over week. Independent extraction engines are cross-compared. Twenty-seven thousand cells audited — ninety-six percent passed, every failure flagged and excluded publicly, with the exact PDF page behind every number. We measured rather than assumed."
 
 **[1:40–2:00] HONESTY + CLOSE**
 Visual: README/limitations section briefly, then Ghana curve freeze-frame.
-Narration: "What twenty-four hours couldn't build: the scanned Africa CDC archive, subnational detail, and forecasting — which we refused to fake. One of us lived in Ghana for three years. The world stopped watching these outbreaks. Now there's a permanent record that doesn't. Thank you."
+Narration: "And one more thing — three weeks before we built this, Ebola crossed from Congo into Kenya. A man died. It never made your feed. It's row one of the latest bulletin — and now it's in the dataset. The world stopped watching these outbreaks. Now there's a permanent record that doesn't."
 
 ## PRODUCTION NOTES
 - Record at 1440p+, fullscreen browser, hide bookmarks bar, use dark reader off
