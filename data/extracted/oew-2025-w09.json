@@ -43,7 +43,7 @@
   },
   {
    "country_raw": "Burkina Faso",
-   "event_raw": "(Sahel Region",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "1-Jan-19",
    "reporting_start": "1-Jan-19",
@@ -51,12 +51,12 @@
    "total_cases": 5900000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "        Burkina Faso                                  Protracted 2       1-Jan-19             1-Jan-19          15-Jan-25       5,900,000                            -            -\n                                  (Sahel Region)",
+   "raw": "                                Humanitarian crisis\n        Burkina Faso                                  Protracted 2       1-Jan-19             1-Jan-19          15-Jan-25       5,900,000                            -            -\n                                  (Sahel Region)",
    "x_parse_confidence": "low"
   },
   {
    "country_raw": "Burundi",
-   "event_raw": "Complex",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Ungraded",
    "date_notified": "1-Sep-23",
    "reporting_start": "1-Jan-24",
@@ -64,7 +64,7 @@
    "total_cases": 90940,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "                                   Complex\n          Burundi                                      Ungraded          1-Sep-23             1-Jan-24          27-Feb-25         90,940              -              -",
+   "raw": "                                   Complex\n          Burundi                                      Ungraded          1-Sep-23             1-Jan-24          27-Feb-25         90,940              -              -\n                                Humanitarian crisis",
    "x_parse_confidence": "high"
   },
   {
@@ -95,7 +95,7 @@
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "(Noth-West & South-West )",
+   "event_raw": "Humanitarian crisis (Noth-West & South-West )",
    "grade": "Protracted 2",
    "date_notified": "1-Oct-16",
    "reporting_start": "27-Jun-18",
@@ -103,12 +103,12 @@
    "total_cases": 3400000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "         Cameroon                 (Noth-West &        Protracted 2       1-Oct-16            27-Jun-18          31-Dec-24       3,400,000                            -            -\n                                  South-West )",
+   "raw": "                                Humanitarian crisis\n         Cameroon                 (Noth-West &        Protracted 2       1-Oct-16            27-Jun-18          31-Dec-24       3,400,000                            -            -\n                                  South-West )",
    "x_parse_confidence": "low"
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "(Sahel Region",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "31-Dec-13",
    "reporting_start": "27-Jun-17",
@@ -116,7 +116,7 @@
    "total_cases": 573273,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "         Cameroon                                     Protracted 2      31-Dec-13            27-Jun-17          15-Jan-25        573,273              -              -            -\n                                  (Sahel Region)",
+   "raw": "                                Humanitarian crisis\n         Cameroon                                     Protracted 2      31-Dec-13            27-Jun-17          15-Jan-25        573,273              -              -            -\n                                  (Sahel Region)",
    "x_parse_confidence": "high"
   },
   {
@@ -146,8 +146,8 @@
    "x_parse_confidence": "high"
   },
   {
-   "country_raw": "Central African",
-   "event_raw": "Complex",
+   "country_raw": "Central African Republic",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Protracted 2",
    "date_notified": "11-Dec-13",
    "reporting_start": "11-Dec-13",
@@ -155,12 +155,12 @@
    "total_cases": 2400000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "       Central African             Complex\n                                                      Protracted 2      11-Dec-13            11-Dec-13          15-Jan-25       2,400,000                            -            -",
+   "raw": "       Central African             Complex\n                                                      Protracted 2      11-Dec-13            11-Dec-13          15-Jan-25       2,400,000                            -            -\n         Republic               Humanitarian crisis",
    "x_parse_confidence": "low"
   },
   {
    "country_raw": "Central African Republic",
-   "event_raw": "Impact of Suda crisis in CA",
+   "event_raw": "Impact of Sudan crisis in CAR",
    "grade": "Grade 3",
    "date_notified": "1-May-23",
    "reporting_start": "1-May-23",
@@ -199,7 +199,7 @@
   },
   {
    "country_raw": "Chad",
-   "event_raw": "Humanitarian crisi (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "11-Feb-22",
    "reporting_start": "1-Mar-16",
@@ -316,7 +316,7 @@
   },
   {
    "country_raw": "Democratic Republic of the Congo",
-   "event_raw": "Cluster of illnes and deaths due to",
+   "event_raw": "Cluster of illness and deaths due to",
    "grade": "Ungraded",
    "date_notified": "27-Jan-25",
    "reporting_start": "10-Jan-25",
@@ -329,7 +329,7 @@
   },
   {
    "country_raw": "Ethiopia",
-   "event_raw": "Complex Humanitarian crisi",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Grade 3",
    "date_notified": "4-Nov-20",
    "reporting_start": "4-Nov-20",
@@ -368,7 +368,7 @@
   },
   {
    "country_raw": "Ethiopia",
-   "event_raw": "Malnutrition crisi",
+   "event_raw": "Malnutrition crisis",
    "grade": "Ungraded",
    "date_notified": "5-Dec-24",
    "reporting_start": "1-Jan-25",
@@ -550,7 +550,7 @@
   },
   {
    "country_raw": "Madagascar",
-   "event_raw": "Malnutrition crisi",
+   "event_raw": "Malnutrition crisis",
    "grade": "Protracted 2",
    "date_notified": "1-Jul-21",
    "reporting_start": "1-Jan-21",
@@ -966,7 +966,7 @@
   },
   {
    "country_raw": "Uganda",
-   "event_raw": "Sudan virus diseas",
+   "event_raw": "Sudan virus disease",
    "grade": "Grade 2",
    "date_notified": "30-Jan-25",
    "reporting_start": "29-Jan-25",

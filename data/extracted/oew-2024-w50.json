@@ -1213,7 +1213,7 @@
   },
   {
    "country_raw": "Mozambique",
-   "event_raw": "Humanitarian crisis in Cab Delgado",
+   "event_raw": "Humanitarian crisis in Cabo Delgado",
    "grade": "Protracted 2",
    "date_notified": "1-Jan-20",
    "reporting_start": "31-Oct-24",
@@ -1486,7 +1486,7 @@
   },
   {
    "country_raw": "Rwanda",
-   "event_raw": "Marburg Viru disease (MVD outbreak",
+   "event_raw": "Marburg Virus disease (MVD) outbreak",
    "grade": "Grade 2",
    "date_notified": "27-Sep-24",
    "reporting_start": "27-Sep-24",
@@ -1512,7 +1512,7 @@
   },
   {
    "country_raw": "Sao Tome and Principe",
-   "event_raw": "d Celluliti",
+   "event_raw": "d Cellulitis",
    "grade": "Ungraded",
    "date_notified": "28-Nov-24",
    "reporting_start": "1-Jan-24",
@@ -1590,7 +1590,7 @@
   },
   {
    "country_raw": "Senegal",
-   "event_raw": "Poliomyelit (cVDPV2)",
+   "event_raw": "Poliomyelitis (cVDPV2)",
    "grade": "Grade 2",
    "date_notified": "29-Oct-24",
    "reporting_start": "20-Sep-24",
@@ -1603,7 +1603,7 @@
   },
   {
    "country_raw": "Senegal",
-   "event_raw": "Rift Valle Fever (RVF)",
+   "event_raw": "Rift Valley Fever (RVF)",
    "grade": "Ungraded",
    "date_notified": "4-Nov-24",
    "reporting_start": "26-Oct-24",
@@ -1629,7 +1629,7 @@
   },
   {
    "country_raw": "South Africa",
-   "event_raw": "ca Mpox",
+   "event_raw": "Mpox",
    "grade": "Grade 3",
    "date_notified": "15-May-24",
    "reporting_start": "15-May-24",
@@ -1642,7 +1642,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "n Floods",
+   "event_raw": "Floods",
    "grade": "Ungraded",
    "date_notified": "4-Sep-24",
    "reporting_start": "29-Aug-24",
@@ -1655,7 +1655,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "Humanitaria n crisis",
+   "event_raw": "Humanitarian n crisis",
    "grade": "Protracted 3",
    "date_notified": "15-Aug-16",
    "reporting_start": "15-Aug-16",

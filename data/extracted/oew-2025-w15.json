@@ -589,7 +589,7 @@
   },
   {
    "country_raw": "Mali",
-   "event_raw": "Humanitarian crisi (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "11-Sep-17",
    "reporting_start": "11-Sep-17",
@@ -628,7 +628,7 @@
   },
   {
    "country_raw": "Mozambique",
-   "event_raw": "Humanitarian crisi in Cabo Delgado",
+   "event_raw": "Humanitarian crisis in Cabo Delgado",
    "grade": "Protracted 2",
    "date_notified": "1-Jan-20",
    "reporting_start": "31-Oct-24",
@@ -680,7 +680,7 @@
   },
   {
    "country_raw": "Niger",
-   "event_raw": "Humanitarian crisi (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "1-Feb-15",
    "reporting_start": "1-Feb-15",
@@ -719,7 +719,7 @@
   },
   {
    "country_raw": "Nigeria",
-   "event_raw": "Humanitarian crisi (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "10-Oct-16",
    "reporting_start": "10-Oct-16",
@@ -1096,7 +1096,7 @@
   },
   {
    "country_raw": "Uganda",
-   "event_raw": "Sudan virus diseas",
+   "event_raw": "Sudan virus disease",
    "grade": "Grade 2",
    "date_notified": "30-Jan-25",
    "reporting_start": "29-Jan-25",

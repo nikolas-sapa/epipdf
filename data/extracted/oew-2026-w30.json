@@ -11,7 +11,7 @@
    "reporting_end": "25-Jul-26",
    "total_cases": 41741,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 1013,
    "raw": "         Angola                    Cholera         Ungraded           7-Jan-25             8-Jan-25           25-Jul-26          41741                           1013        3.00%",
    "x_parse_confidence": "low"
   },
@@ -24,9 +24,9 @@
    "reporting_end": "25-Jul-26",
    "total_cases": 160,
    "confirmed_cases": 160,
-   "deaths": null,
+   "deaths": 1,
    "raw": "         Angola                     Mpox          Protracted2        22-May-26            16-Nov-24           25-Jul-26            160              160            1         0.93%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Burkina Faso",
@@ -50,9 +50,9 @@
    "reporting_end": "21-Jun-26",
    "total_cases": 11072,
    "confirmed_cases": 589,
-   "deaths": null,
+   "deaths": 35,
    "raw": "      Burkina Faso                 Measles         Ungraded          30-Dec-25            29-Jan-26           21-Jun-26          11072              589            35        1.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Burundi",
@@ -63,7 +63,7 @@
    "reporting_end": "1-Aug-26",
    "total_cases": 1662,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 4,
    "raw": "         Burundi                   Cholera         Ungraded           1-Jan-23            14-Dec-22           1-Aug-26            1662                             4         1.00%",
    "x_parse_confidence": "low"
   },
@@ -89,9 +89,9 @@
    "reporting_end": "31-May-26",
    "total_cases": 4924,
    "confirmed_cases": 4727,
-   "deaths": null,
+   "deaths": 1,
    "raw": "         Burundi                    Mpox          Protracted2         25-Jul-24            25-Jul-24          31-May-26           4924             4727            1         0.02%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Cameroon",
@@ -102,9 +102,9 @@
    "reporting_end": "5-Jul-26",
    "total_cases": 9361,
    "confirmed_cases": 9361,
-   "deaths": null,
+   "deaths": 1,
    "raw": "        Cameroon                   Measles         Ungraded           2-Apr-19             1-Jan-25            5-Jul-26           9361             9361            1         0.12%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Cameroon",
@@ -115,9 +115,9 @@
    "reporting_end": "5-Jul-26",
    "total_cases": 82,
    "confirmed_cases": 82,
-   "deaths": null,
+   "deaths": 3,
    "raw": "        Cameroon                    Mpox          Protracted2        17-Nov-25            14-Nov-25            5-Jul-26            82                82            3         0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Cameroon",
@@ -128,9 +128,9 @@
    "reporting_end": "22-Jul-26",
    "total_cases": 588,
    "confirmed_cases": 24,
-   "deaths": null,
+   "deaths": 19,
    "raw": "        Cameroon                   Cholera         Ungraded           6-Jul-26            23-Jun-26           22-Jul-26            588               24            19      300.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Central African Republic",
@@ -167,9 +167,9 @@
    "reporting_end": "20-Jul-25",
    "total_cases": 112,
    "confirmed_cases": 112,
-   "deaths": null,
+   "deaths": 4,
    "raw": "      Central African\n                                    Mpox          Protracted2         3-Mar-22            31-Dec-23           20-Jul-25            112              112            4         3.57%\n        Republic",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Central African Republic",
@@ -180,9 +180,9 @@
    "reporting_end": "13-Jul-26",
    "total_cases": 3,
    "confirmed_cases": 3,
-   "deaths": null,
+   "deaths": 0,
    "raw": "      Central African         Poliomyelitis\n                                                    Grade 2           6-Mar-26             8-Mar-26           13-Jul-26             3                3             0         0.00%\n        Republic               (cVDPV2)",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Central African Republic",
@@ -193,7 +193,7 @@
    "reporting_end": "31-May-26",
    "total_cases": 9293,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 43,
    "raw": "   Central African\n                               Measles           Ungraded           1-Jan-26             1-Jan-26           31-May-26           9293                             43        1.00%\n     Republic",
    "x_parse_confidence": "low"
   },
@@ -206,9 +206,9 @@
    "reporting_end": "26-Jul-26",
    "total_cases": 708,
    "confirmed_cases": 16,
-   "deaths": null,
+   "deaths": 45,
    "raw": "   Central African\n                               Cholera           Ungraded          26-Jun-26            26-Jun-26           26-Jul-26            708               16            45      300.00%\n     Republic",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Chad",
@@ -232,9 +232,9 @@
    "reporting_end": "15-Jul-26",
    "total_cases": 7,
    "confirmed_cases": 7,
-   "deaths": null,
+   "deaths": 0,
    "raw": "                            Poliomyelitis\n        Chad                                      Grade 2           18-Oct-19            9-Sep-19           15-Jul-26             7                7              0        0.00%\n                             (cVDPV2)",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Chad",
@@ -258,9 +258,9 @@
    "reporting_end": "6-Jul-25",
    "total_cases": 81,
    "confirmed_cases": 81,
-   "deaths": null,
+   "deaths": 1,
    "raw": "        Congo                   Mpox            Protracted2        23-May-22             1-Jan-24            6-Jul-25            81                81             1        1.23%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Congo",
@@ -271,9 +271,9 @@
    "reporting_end": "6-Jul-25",
    "total_cases": 878,
    "confirmed_cases": 78,
-   "deaths": null,
+   "deaths": 0,
    "raw": "        Congo                  Measles           Ungraded           5-Mar-25             20-Jan-25           6-Jul-25            878               78             0        0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Congo",
@@ -284,7 +284,7 @@
    "reporting_end": "5-Apr-26",
    "total_cases": 260,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 24,
    "raw": "        Congo                  Cholera          Protracted3         8-Feb-26             8-Feb-26            5-Apr-26            260                             24        9.20%",
    "x_parse_confidence": "low"
   },
@@ -310,7 +310,7 @@
    "reporting_end": "19-Mar-23",
    "total_cases": 7243,
    "confirmed_cases": 462,
-   "deaths": null,
+   "deaths": 47,
    "raw": "Democratic Republic\n                               Cholera          Protracted3         16-Jan-15            1-Jan-23           19-Mar-23           7243              462            47        1.00%",
    "x_parse_confidence": "low"
   },
@@ -336,7 +336,7 @@
    "reporting_end": "4-Jul-23",
    "total_cases": 734,
    "confirmed_cases": 734,
-   "deaths": null,
+   "deaths": 3,
    "raw": "Democratic Republic\n                                Mpox            Protracted2        30-Mar-19             1-Jan-22            4-Jul-23            734              734             3        1.00%",
    "x_parse_confidence": "low"
   },
@@ -349,7 +349,7 @@
    "reporting_end": "2-Mar-25",
    "total_cases": 8145,
    "confirmed_cases": 124,
-   "deaths": null,
+   "deaths": 104,
    "raw": "Democratic Republic\n                               Measles           Ungraded           5-Jan-25             1-Jan-25           2-Mar-25            8145              124           104        2.00%",
    "x_parse_confidence": "low"
   },
@@ -388,7 +388,7 @@
    "reporting_end": "4-Aug-26",
    "total_cases": 3973,
    "confirmed_cases": 3973,
-   "deaths": null,
+   "deaths": 1801,
    "raw": "   Democratic Republic      Bundibugyo virus\n                                                    Grade 3          14-May-26            14-May-26           4-Aug-26           3973              3973          1801      44.05%",
    "x_parse_confidence": "low"
   },
@@ -440,7 +440,7 @@
    "reporting_end": "22-Feb-26",
    "total_cases": 3162,
    "confirmed_cases": 3162,
-   "deaths": null,
+   "deaths": 44,
    "raw": "         Ethiopia               Measles            Ungraded                                1-Jan-26          22-Feb-26           3162              3162           44        1.00%",
    "x_parse_confidence": "low"
   },
@@ -453,9 +453,9 @@
    "reporting_end": "29-May-26",
    "total_cases": 1075,
    "confirmed_cases": 1075,
-   "deaths": null,
+   "deaths": 8,
    "raw": "          Ghana                   Mpox            Protracted2         4-Mar-25             2-Apr-25          29-May-26           1075              1075            8        1.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Ghana",
@@ -466,7 +466,7 @@
    "reporting_end": "4-Jul-26",
    "total_cases": 89736,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 34,
    "raw": "          Ghana                   Flood            Ungraded          30-Jun-26            29-Jun-26           4-Jul-26           89736                            34        1.00%",
    "x_parse_confidence": "low"
   },
@@ -479,9 +479,9 @@
    "reporting_end": "16-Jul-26",
    "total_cases": 1,
    "confirmed_cases": 1,
-   "deaths": null,
+   "deaths": 0,
    "raw": "          Ghana                   Mpox            Protracted2        16-Jul-26            11-Jul-26           16-Jul-26            1                 1             0        0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Guinea",
@@ -492,9 +492,9 @@
    "reporting_end": "4-Jun-25",
    "total_cases": 1,
    "confirmed_cases": 1,
-   "deaths": null,
+   "deaths": 0,
    "raw": "         Guinea                   Mpox            Protracted2         4-Jun-25             4-Jun-25           4-Jun-25             1                 1             0        0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Guinea",
@@ -505,9 +505,9 @@
    "reporting_end": "26-Jul-26",
    "total_cases": 502,
    "confirmed_cases": 148,
-   "deaths": null,
+   "deaths": 69,
    "raw": "         Guinea                Diphtheria           Grade 2           1-Jan-26             1-Jan-26           26-Jul-26           502              148            69       46.62%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Guinea",
@@ -518,9 +518,9 @@
    "reporting_end": "29-Mar-26",
    "total_cases": 1005,
    "confirmed_cases": 117,
-   "deaths": null,
+   "deaths": 0,
    "raw": "         Guinea                 Measles            Ungraded           1-Jan-26             1-Jan-26          29-Mar-26           1005              117             0        0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Guinea",
@@ -531,9 +531,9 @@
    "reporting_end": "28-Jun-26",
    "total_cases": 4,
    "confirmed_cases": 4,
-   "deaths": null,
+   "deaths": 3,
    "raw": "         Guinea                Lassa Fever         Ungraded          10-Mar-26            10-Mar-26          28-Jun-26             4                 4             3       50.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Guinea-Bissau",
@@ -544,7 +544,7 @@
    "reporting_end": "19-Jul-26",
    "total_cases": 3,
    "confirmed_cases": 3,
-   "deaths": null,
+   "deaths": 0,
    "raw": "      Guinea-Bissau               Mpox            Protracted2                              1-Jul-26           19-Jul-26            3                 3             0        0.00%",
    "x_parse_confidence": "low"
   },
@@ -557,9 +557,9 @@
    "reporting_end": "5-Apr-26",
    "total_cases": 1097,
    "confirmed_cases": 1097,
-   "deaths": null,
+   "deaths": 19,
    "raw": "          Kenya                   Mpox            Protracted2        22-Jul-24            22-Jul-24           5-Apr-26           1097              1097           19        1.75%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Kenya",
@@ -570,7 +570,7 @@
    "reporting_end": "30-Mar-26",
    "total_cases": 2795,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 112,
    "raw": "        Kenya                    Flood            Ungraded                                9-Mar-26            30-Mar-26           2795                             112        1.00%",
    "x_parse_confidence": "low"
   },
@@ -583,7 +583,7 @@
    "reporting_end": "5-Apr-26",
    "total_cases": 383,
    "confirmed_cases": 36,
-   "deaths": null,
+   "deaths": 0,
    "raw": "        Kenya                  Measles            Ungraded                                24-Nov-25           5-Apr-26             383               36             0         0.00%",
    "x_parse_confidence": "low"
   },
@@ -609,7 +609,7 @@
    "reporting_end": "24-Apr-26",
    "total_cases": 12,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 2,
    "raw": "        Kenya                  Anthrax            Ungraded                                12-Apr-26           24-Apr-26             12                              2        17.00%",
    "x_parse_confidence": "low"
   },
@@ -622,9 +622,9 @@
    "reporting_end": "21-Sep-23",
    "total_cases": 343,
    "confirmed_cases": 90,
-   "deaths": null,
+   "deaths": 27,
    "raw": "        Liberia              Lassa Fever          Ungraded           3-Mar-22              6-Jan-22           21-Sep-23            343               90             27        8.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Liberia",
@@ -635,9 +635,9 @@
    "reporting_end": "21-Jul-26",
    "total_cases": 8,
    "confirmed_cases": 247,
-   "deaths": null,
+   "deaths": 75,
    "raw": "        Liberia                 Mpox             Protracted2        31-Aug-24             31-Aug-24           21-Jul-26             8               247             75        0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Madagascar",
@@ -648,9 +648,9 @@
    "reporting_end": "19-Jul-26",
    "total_cases": 2921,
    "confirmed_cases": 2921,
-   "deaths": null,
+   "deaths": 18,
    "raw": "     Madagascar                 Mpox             Protracted2        30-Dec-25             30-Dec-25           19-Jul-26           2921              2921            18        0.57%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Malawi",
@@ -661,9 +661,9 @@
    "reporting_end": "28-May-26",
    "total_cases": 1018,
    "confirmed_cases": 161,
-   "deaths": null,
+   "deaths": 1,
    "raw": "        Malawi                  Mpox             Protracted2         17-Apr-25            18-Apr-25          28-May-26            1018              161             1         0.62%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Malawi",
@@ -700,9 +700,9 @@
    "reporting_end": "31-Jan-26",
    "total_cases": 8800000,
    "confirmed_cases": 8800000,
-   "deaths": null,
+   "deaths": 2,
    "raw": "         Mali            Humanitarian crisis       Grade 2          11-Sep-17             11-Sep-17           31-Jan-26         8800000           8800000           2         0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Mali",
@@ -713,9 +713,9 @@
    "reporting_end": "26-Jul-25",
    "total_cases": 759,
    "confirmed_cases": 240,
-   "deaths": null,
+   "deaths": 0,
    "raw": "         Mali                  Measles            Ungraded          21-May-25             20-May-25           26-Jul-25            759              240             0         0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Mauritania",
@@ -726,7 +726,7 @@
    "reporting_end": "23-Sep-25",
    "total_cases": 97,
    "confirmed_cases": 10,
-   "deaths": null,
+   "deaths": 8,
    "raw": "      Mauritania              Diphtheria          Ungraded          17-Sep-25                                 23-Sep-25             97               10             8         9.00%",
    "x_parse_confidence": "low"
   },
@@ -739,9 +739,9 @@
    "reporting_end": "10-Jun-26",
    "total_cases": 9092,
    "confirmed_cases": 9092,
-   "deaths": null,
+   "deaths": 83,
    "raw": "    Mozambique                 Cholera           Protracted3        14-Sep-22             12-Oct-23           10-Jun-26           9092              9092            83        0.96%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Mozambique",
@@ -765,7 +765,7 @@
    "reporting_end": "22-Feb-26",
    "total_cases": 994,
    "confirmed_cases": 227,
-   "deaths": null,
+   "deaths": 4,
    "raw": "         Namibia                 Measles            Ungraded          15-Sep-25                                22-Feb-26            994               227             4        1.52%",
    "x_parse_confidence": "low"
   },
@@ -778,9 +778,9 @@
    "reporting_end": "8-Apr-26",
    "total_cases": 277,
    "confirmed_cases": 82,
-   "deaths": null,
+   "deaths": 0,
    "raw": "         Namibia                 Cholera           Protracted3         2-Dec-25            19-Nov-25            8-Apr-26            277               82              0        0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Namibia",
@@ -817,7 +817,7 @@
    "reporting_end": "29-Mar-26",
    "total_cases": 1022,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 44,
    "raw": "          Niger                 Meningitis          Ungraded          22-Feb-26             1-Jan-26           29-Mar-26            1022                             44        4.30%",
    "x_parse_confidence": "low"
   },
@@ -830,9 +830,9 @@
    "reporting_end": "26-Jul-26",
    "total_cases": 10372,
    "confirmed_cases": 499,
-   "deaths": null,
+   "deaths": 16,
    "raw": "          Niger                  Measles            Ungraded           7-Jan-26             1-Jan-26            26-Jul-26          10372              499            16        1.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Niger",
@@ -843,7 +843,7 @@
    "reporting_end": "26-Jul-26",
    "total_cases": 755,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 9,
    "raw": "          Niger                 Diphtheria           Grade 2          15-Jan-26             1-Jan-26            26-Jul-26           755                              9         4.00%",
    "x_parse_confidence": "low"
   },
@@ -882,9 +882,9 @@
    "reporting_end": "12-Jul-26",
    "total_cases": 963,
    "confirmed_cases": 963,
-   "deaths": null,
+   "deaths": 229,
    "raw": "         Nigeria               Lassa Fever           Grade 1          23-Jan-25             1-Jan-26            12-Jul-26           963               963           229       19.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Nigeria",
@@ -895,9 +895,9 @@
    "reporting_end": "30-Jun-26",
    "total_cases": 95,
    "confirmed_cases": 9,
-   "deaths": null,
+   "deaths": 0,
    "raw": "         Nigeria              Dengue fever         Protracted2         7-Jul-25              7-Jul-25          30-Jun-26             95                9             0        14.29%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Nigeria",
@@ -908,9 +908,9 @@
    "reporting_end": "5-Jul-26",
    "total_cases": 8850,
    "confirmed_cases": 1618,
-   "deaths": null,
+   "deaths": 1376,
    "raw": "         Nigeria                Diphtheria           Grade 2          30-Jan-26             9-May-22            5-Jul-26            8850             1618           1376       5.19%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Senegal",
@@ -921,9 +921,9 @@
    "reporting_end": "4-Aug-26",
    "total_cases": 2,
    "confirmed_cases": 2,
-   "deaths": null,
+   "deaths": 0,
    "raw": "         Senegal                  Mpox             Protracted2         20-Jul-26             2-Jul-26           4-Aug-26              2                2             0         0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Seychelles",
@@ -934,7 +934,7 @@
    "reporting_end": "28-Feb-26",
    "total_cases": 90,
    "confirmed_cases": 53,
-   "deaths": null,
+   "deaths": 0,
    "raw": "        Seychelles            Chikungunya           Ungraded                                1-Jan-25           28-Feb-26             90               53             0         0.00%",
    "x_parse_confidence": "low"
   },
@@ -947,9 +947,9 @@
    "reporting_end": "5-Feb-26",
    "total_cases": 1,
    "confirmed_cases": 1,
-   "deaths": null,
+   "deaths": 1,
    "raw": "       Sierra Leone           Dengue fever         Protracted2         5-Mar-26             3-Mar-26            5-Feb-26              1                1              1       100.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Sierra Leone",
@@ -960,9 +960,9 @@
    "reporting_end": "3-Mar-26",
    "total_cases": 1,
    "confirmed_cases": 1,
-   "deaths": null,
+   "deaths": 1,
    "raw": "     Sierra Leone            Lassa Fever          Ungraded          12-Mar-26             3-Mar-26            3-Mar-26              1                1             1       100.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "South Africa",
@@ -973,9 +973,9 @@
    "reporting_end": "7-May-26",
    "total_cases": 39,
    "confirmed_cases": 10,
-   "deaths": null,
+   "deaths": 1,
    "raw": "     South Africa             Diphtheria          Ungraded          27-Dec-24            24-Dec-24           7-May-26              39               10             1        10.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "South Africa",
@@ -986,9 +986,9 @@
    "reporting_end": "26-Apr-26",
    "total_cases": 3462,
    "confirmed_cases": 3462,
-   "deaths": null,
+   "deaths": 0,
    "raw": "     South Africa              Measles            Ungraded          18-Jun-25            19-Jun-25           26-Apr-26            3462             3462            0         0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "South Africa",
@@ -1025,7 +1025,7 @@
    "reporting_end": "25-Jul-26",
    "total_cases": 2,
    "confirmed_cases": 2,
-   "deaths": null,
+   "deaths": 0,
    "raw": "                             Acute watery\n     South Africa                                  Grade 3           25-Jul-26                               25-Jul-26              2                2             0         0.00%\n                           diarrhoea (AWD)",
    "x_parse_confidence": "low"
   },
@@ -1064,9 +1064,9 @@
    "reporting_end": "21-Feb-26",
    "total_cases": 402,
    "confirmed_cases": 1,
-   "deaths": null,
+   "deaths": 5,
    "raw": "    South Sudan                Anthrax            Ungraded           1-Aug-24             1-Jan-24           21-Feb-26            402                1             5       500.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "South Sudan",
@@ -1077,9 +1077,9 @@
    "reporting_end": "26-Jul-26",
    "total_cases": 109908,
    "confirmed_cases": 109908,
-   "deaths": null,
+   "deaths": 1720,
    "raw": "    South Sudan                Cholera           Protracted3        28-Oct-24            28-Sep-24           26-Jul-26          109908            109908         1720        1.63%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "South Sudan",
@@ -1090,9 +1090,9 @@
    "reporting_end": "26-Jul-26",
    "total_cases": 719,
    "confirmed_cases": 128,
-   "deaths": null,
+   "deaths": 0,
    "raw": "    South Sudan                 Mpox             Protracted2         7-Feb-25             7-Feb-25           26-Jul-26            719               128            0         0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "South Sudan",
@@ -1116,9 +1116,9 @@
    "reporting_end": "19-Jul-26",
    "total_cases": 1673,
    "confirmed_cases": 1001,
-   "deaths": null,
+   "deaths": 0,
    "raw": "         Togo                  Measles            Ungraded          13-Oct-24             13-Oct-24          19-Jul-26            1673             1001            0         0.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Uganda",
@@ -1129,9 +1129,9 @@
    "reporting_end": "16-Apr-26",
    "total_cases": 8498,
    "confirmed_cases": 8498,
-   "deaths": null,
+   "deaths": 52,
    "raw": "        Uganda                  Mpox             Protracted2         26-Jul-24            29-Jul-24          16-Apr-26            8498             8498            52        0.61%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Uganda",
@@ -1142,9 +1142,9 @@
    "reporting_end": "29-Oct-25",
    "total_cases": 83,
    "confirmed_cases": 50,
-   "deaths": null,
+   "deaths": 2,
    "raw": "        Uganda                 Anthrax            Ungraded          10-Apr-25             11-Apr-25          29-Oct-25             83               50             2         4.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Uganda",
@@ -1155,7 +1155,7 @@
    "reporting_end": "5-Aug-26",
    "total_cases": 20,
    "confirmed_cases": 20,
-   "deaths": null,
+   "deaths": 2,
    "raw": "                          Bundibugyo virus\n        Uganda                                     Grade 3                               15-May-26            5-Aug-26             20               20             2        10.00%\n                           disease(Ebola)",
    "x_parse_confidence": "low"
   },
@@ -1168,9 +1168,9 @@
    "reporting_end": "16-Feb-26",
    "total_cases": 304,
    "confirmed_cases": 304,
-   "deaths": null,
+   "deaths": 1,
    "raw": "    United Republic of\n                                  Mpox            Protracted2        12-Mar-25            12-Mar-25           16-Feb-26           304               304            1        0.33%\n         Tanzania",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Zambia",
@@ -1194,9 +1194,9 @@
    "reporting_end": "28-Jan-26",
    "total_cases": 5,
    "confirmed_cases": 5,
-   "deaths": null,
+   "deaths": 1,
    "raw": "        Zimbabwe                 Cholera          Protracted3        26-Jan-26            21-Jan-26           28-Jan-26             5                5             1        17.00%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Zimbabwe",
@@ -1207,7 +1207,7 @@
    "reporting_end": "29-Mar-26",
    "total_cases": 53972,
    "confirmed_cases": 53972,
-   "deaths": null,
+   "deaths": 135,
    "raw": "        Zimbabwe                 Malaria           Ungraded                                1-Jan-26           29-Mar-26          53972            53972           135       1.00%",
    "x_parse_confidence": "low"
   }

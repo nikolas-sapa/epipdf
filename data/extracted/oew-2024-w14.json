@@ -368,7 +368,7 @@
   },
   {
    "country_raw": "Congo",
-   "event_raw": "Mpox P",
+   "event_raw": "Mpox",
    "grade": "Protracted 2",
    "date_notified": "23-May-22",
    "reporting_start": "22-Aug-23",
@@ -394,16 +394,16 @@
   },
   {
    "country_raw": "C\u00f4te d'Ivoire",
-   "event_raw": "engue Gr",
+   "event_raw": "Dengue",
    "grade": "Grade 3",
    "date_notified": "10-Jul-23",
    "reporting_start": "19-Jun-23",
    "reporting_end": "25-Feb-24",
-   "total_cases": null,
-   "confirmed_cases": 3253,
-   "deaths": null,
+   "total_cases": 4,
+   "confirmed_cases": 325,
+   "deaths": 3,
    "raw": "C\u00f4te d'Ivoire   Dengue           Grade 3          10-Jul-23           19-Jun-23             25-Feb-24        4                  325            3                   0,10%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Democratic Republic of the Congo",
@@ -472,7 +472,7 @@
   },
   {
    "country_raw": "Democratic Republic of the Congo",
-   "event_raw": "Mpox P",
+   "event_raw": "Mpox",
    "grade": "Protracted 2",
    "date_notified": "30-Mar-19",
    "reporting_start": "1-Jan-24",

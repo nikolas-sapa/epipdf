@@ -394,7 +394,7 @@
   },
   {
    "country_raw": "Ethiopia",
-   "event_raw": "Complex Humanitarian crisis ETH",
+   "event_raw": "Complex Humanitarian crisis- ETH",
    "grade": "Grade 3",
    "date_notified": "4-Nov-20",
    "reporting_start": "4-Nov-20",
@@ -550,7 +550,7 @@
   },
   {
    "country_raw": "Madagascar",
-   "event_raw": "Malnutrition crisi",
+   "event_raw": "Malnutrition crisis",
    "grade": "Ungraded",
    "date_notified": "1-Jul-21",
    "reporting_start": "1-Jan-21",

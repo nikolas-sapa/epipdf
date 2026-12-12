@@ -160,7 +160,7 @@
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "(Sahel Regio",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "31-Dec-13",
    "reporting_start": "27-Jun-17",
@@ -168,7 +168,7 @@
    "total_cases": 573273,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "         Cameroon                                      Protracted 2    31-Dec-13             27-Jun-17         15-Jan-25         573,273              -             -           -\n                                   (Sahel Region)",
+   "raw": "                                 Humanitarian crisis\n         Cameroon                                      Protracted 2    31-Dec-13             27-Jun-17         15-Jan-25         573,273              -             -           -\n                                   (Sahel Region)",
    "x_parse_confidence": "high"
   },
   {
@@ -186,7 +186,7 @@
   },
   {
    "country_raw": "Cape Verde",
-   "event_raw": "Dengue feve",
+   "event_raw": "Dengue fever",
    "grade": "Protracted 2",
    "date_notified": "6-Nov-23",
    "reporting_start": "6-Nov-23",
@@ -198,8 +198,8 @@
    "x_parse_confidence": "high"
   },
   {
-   "country_raw": "Central African",
-   "event_raw": "Complex",
+   "country_raw": "Central African Republic",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Protracted 2",
    "date_notified": "11-Dec-13",
    "reporting_start": "11-Dec-13",
@@ -207,12 +207,12 @@
    "total_cases": 2400000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "       Central African              Complex\n                                                       Protracted 2    11-Dec-13            11-Dec-13          15-Feb-25        2,400,000                           -           -",
+   "raw": "       Central African              Complex\n                                                       Protracted 2    11-Dec-13            11-Dec-13          15-Feb-25        2,400,000                           -           -\n         Republic                Humanitarian crisis",
    "x_parse_confidence": "low"
   },
   {
    "country_raw": "Central African Republic",
-   "event_raw": "Impact of Sud crisis",
+   "event_raw": "Impact of Sudan crisis",
    "grade": "Grade 3",
    "date_notified": "1-May-23",
    "reporting_start": "1-May-23",
@@ -225,7 +225,7 @@
   },
   {
    "country_raw": "Central African Republic",
-   "event_raw": "Dengue feve",
+   "event_raw": "Dengue fever",
    "grade": "Protracted 2",
    "date_notified": "10-Sep-24",
    "reporting_start": "13-Jul-24",
@@ -251,7 +251,7 @@
   },
   {
    "country_raw": "Chad",
-   "event_raw": "(Sahel regio",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "11-Feb-22",
    "reporting_start": "1-Mar-16",
@@ -259,12 +259,12 @@
    "total_cases": null,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "            Chad                                       Protracted 2    11-Feb-22             1-Mar-16          13-Feb-25            -                 -             -           -\n                                   (Sahel region)",
+   "raw": "                                 Humanitarian crisis\n            Chad                                       Protracted 2    11-Feb-22             1-Mar-16          13-Feb-25            -                 -             -           -\n                                   (Sahel region)",
    "x_parse_confidence": "high"
   },
   {
    "country_raw": "Chad",
-   "event_raw": "Impact of Sud crisis",
+   "event_raw": "Impact of Sudan crisis",
    "grade": "Grade 3",
    "date_notified": "15-Apr-23",
    "reporting_start": "15-Apr-23",
@@ -277,7 +277,7 @@
   },
   {
    "country_raw": "Chad",
-   "event_raw": "Poliomyelit (cVDPV2)",
+   "event_raw": "Poliomyelitis (cVDPV2)",
    "grade": "Grade 2",
    "date_notified": "18-Oct-19",
    "reporting_start": "1-Jan-24",
@@ -602,7 +602,7 @@
   },
   {
    "country_raw": "Madagascar",
-   "event_raw": "Malnutrition crisi",
+   "event_raw": "Malnutrition crisis",
    "grade": "Protracted 2",
    "date_notified": "1-Jul-21",
    "reporting_start": "1-Jan-21",
@@ -745,7 +745,7 @@
   },
   {
    "country_raw": "Nigeria",
-   "event_raw": "Humanitarian crisi (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "10-Oct-16",
    "reporting_start": "10-Oct-16",
@@ -914,7 +914,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "Humanitarian crisi",
+   "event_raw": "Humanitarian crisis",
    "grade": "Protracted 3",
    "date_notified": "15-Aug-16",
    "reporting_start": "15-Aug-16",
@@ -979,7 +979,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "Poliomyelit (cVDPV2)",
+   "event_raw": "Poliomyelitis (cVDPV2)",
    "grade": "Grade 2",
    "date_notified": "26-Feb-24",
    "reporting_start": "1-Jan-23",
@@ -1005,7 +1005,7 @@
   },
   {
    "country_raw": "United Republic of Tanzania",
-   "event_raw": "Marburg viru disease",
+   "event_raw": "Marburg virus disease",
    "grade": "Grade 2",
    "date_notified": "9-Dec-24",
    "reporting_start": "10-Dec-24",
@@ -1057,7 +1057,7 @@
   },
   {
    "country_raw": "Uganda",
-   "event_raw": "Sudan virus di",
+   "event_raw": "Sudan virus disease",
    "grade": "Grade 2",
    "date_notified": "30-Jan-25",
    "reporting_start": "29-Jan-25",
@@ -1070,7 +1070,7 @@
   },
   {
    "country_raw": "Zambia",
-   "event_raw": "Drought/foo insecurity",
+   "event_raw": "Drought/food insecurity",
    "grade": "Ungraded",
    "date_notified": "8-Mar-24",
    "reporting_start": "15-Jan-24",
@@ -1109,7 +1109,7 @@
   },
   {
    "country_raw": "Zimbabwe",
-   "event_raw": "Drought/foo insecurity",
+   "event_raw": "Drought/food insecurity",
    "grade": "Ungraded",
    "date_notified": "5-Apr-24",
    "reporting_start": "5-Apr-24",

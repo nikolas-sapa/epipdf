@@ -30,7 +30,7 @@
   },
   {
    "country_raw": "Burkina Faso",
-   "event_raw": "Humanitarian crisi (Sahel Region)",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "1-Jan-19",
    "reporting_start": "1-Jan-19",
@@ -43,7 +43,7 @@
   },
   {
    "country_raw": "Burundi",
-   "event_raw": "Complex Humanitarian crisi",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Ungraded",
    "date_notified": "1-Sep-23",
    "reporting_start": "1-Jan-24",
@@ -95,7 +95,7 @@
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "Humanitarian crisi (Noth-West & South-West )",
+   "event_raw": "Humanitarian crisis (Noth-West & South-West )",
    "grade": "Protracted 2",
    "date_notified": "1-Oct-16",
    "reporting_start": "27-Jun-18",
@@ -108,7 +108,7 @@
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "Humanitarian crisi (Sahel Region)",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "31-Dec-13",
    "reporting_start": "27-Jun-17",
@@ -134,7 +134,7 @@
   },
   {
    "country_raw": "Central African Republic",
-   "event_raw": "Complex Humanitarian crisi",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Protracted 2",
    "date_notified": "11-Dec-13",
    "reporting_start": "11-Dec-13",
@@ -524,7 +524,7 @@
   },
   {
    "country_raw": "Madagascar",
-   "event_raw": "Malnutrition crisi",
+   "event_raw": "Malnutrition crisis",
    "grade": "Protracted 2",
    "date_notified": "1-Jul-21",
    "reporting_start": "1-Jan-21",

@@ -576,7 +576,7 @@
   },
   {
    "country_raw": "Ethiopia",
-   "event_raw": "Food insecurity (Horn of Africa crisis",
+   "event_raw": "Food insecurity (Horn of Africa crisis)",
    "grade": "Grade 3",
    "date_notified": "17-Feb-22",
    "reporting_start": "1-Jan-22",
@@ -1421,7 +1421,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "Food insecurit (Horn of Afric crisis)",
+   "event_raw": "Food insecurity (Horn of Africa crisis)",
    "grade": "Grade 3",
    "date_notified": "18-Dec-20",
    "reporting_start": "5-Apr-21",
@@ -1447,7 +1447,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "Impact of Sudan crisis i South Sudan",
+   "event_raw": "Impact of Sudan crisis in South Sudan",
    "grade": "Grade 3",
    "date_notified": "15-Apr-23",
    "reporting_start": "1-May-23",

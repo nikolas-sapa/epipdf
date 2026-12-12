@@ -86,6 +86,7 @@ def find_table_lines(text):
             break
     if start is None:
         return [], -1
+    lines = repair_page_header_overlaps(lines)
     end = len(lines)
     for i in range(start + 20, len(lines)):
         stripped = lines[i].strip().lower()
@@ -166,7 +167,7 @@ def infer_numeric_offsets(lines, centers, slash_style):
         for start, end, text in tail_chunks(line, end_date.end()):
             offsets.append((start + end) / 2 - date_center)
 
-    clusters = cluster_positions(offsets, gap=6.0) if offsets else []
+    clusters = cluster_positions(offsets, gap=3.0) if offsets else []
     clusters = sorted(clusters, key=lambda c: c[0], reverse=True)[:4]
     if len(clusters) == 4:
         return sorted(c[1] for c in clusters)
@@ -269,6 +270,37 @@ def detect_geometry(lines):
         "numeric_offsets": infer_numeric_offsets(lines, centers, slash_style),
         "header_idx": header_idx,
     }
+
+
+def repair_page_header_overlaps(lines):
+    months = "JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER"
+    overlay_re = re.compile(r"^\s*([A-Z][A-Za-zÀ-ÿ' .&-]+?)\s+\d+:\s*\d+\s+TO\s+\d+\s+(.+?)\s*$")
+    month_re = re.compile(r"^\s*(?:" + months + r")\s+\d{4}\s+")
+    for i in range(len(lines) - 2):
+        if lines[i].strip().upper() != "WEEK":
+            continue
+        overlay = overlay_re.match(lines[i + 1])
+        if not overlay:
+            continue
+        month = month_re.match(lines[i + 2])
+        if not month:
+            continue
+        grade = GRADE_RE.search(lines[i + 2], month.end())
+        if not grade:
+            continue
+        source = lines[i + 2]
+        rebuilt = [" "] * len(source)
+        for text, pos in ((overlay.group(1), overlay.start(1)), (overlay.group(2), overlay.start(2))):
+            if pos < grade.start():
+                for k, ch in enumerate(text.strip()):
+                    if pos + k < grade.start():
+                        rebuilt[pos + k] = ch
+        tail = source[grade.start():]
+        rebuilt[grade.start():grade.start() + len(tail)] = tail
+        lines[i] = ""
+        lines[i + 1] = ""
+        lines[i + 2] = "".join(rebuilt)
+    return lines
 
 
 def is_furniture(line):
@@ -426,7 +458,9 @@ def adjusted_country_end(line, base_end):
         start = base_end - 1
         while start > 0 and line[start - 1].isalpha():
             start -= 1
-        if base_end - start <= 5:
+        prefix = clean_cell_text(line[:start])
+        score, match_type, _ = country_score(prefix)
+        if base_end - start <= 5 and (match_type in ("exact", "compact") or score >= 90.0):
             return start
     return base_end
 
@@ -514,6 +548,14 @@ def assemble_row(lines, anchor_idx, geometry):
         selected_entries.append(entry)
 
     event = clean_cell_text(" ".join(e["event"] for e in selected_entries if e["event"]))
+    country_words = country.split()
+    if len(country_words) > 1 and event:
+        last_word = country_words[-1]
+        for cut in range(1, len(last_word)):
+            suffix = last_word[cut:]
+            if event.startswith(suffix + " "):
+                event = clean_cell_text(event[len(suffix):])
+                break
 
     total_cell, confirmed_cell, deaths_cell = numeric_cells(anchor, dates.get(2), geometry["numeric_offsets"])
     total, total_state = parse_int_cell(total_cell)

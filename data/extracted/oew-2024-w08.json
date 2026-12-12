@@ -25,7 +25,7 @@
    "total_cases": 3,
    "confirmed_cases": 3,
    "deaths": 0,
-   "raw": "                    Poliomyelitis\n    Zimbabwe                            Grade 2           2/21/2024             2/22/2024           2/27/2024              3                3                  0               0.0%\n                     (cVDPV2)",
+   "raw": "  Atsinanana, Analanjirofo, and Analamanga\n                    Poliomyelitis\n    Zimbabwe                            Grade 2           2/21/2024             2/22/2024           2/27/2024              3                3                  0               0.0%\n                     (cVDPV2)",
    "x_parse_confidence": "high"
   },
   {
@@ -1044,7 +1044,7 @@
   },
   {
    "country_raw": "Mozambique",
-   "event_raw": "Poliomyelitis G (cVDPV1)",
+   "event_raw": "Poliomyelitis (cVDPV1)",
    "grade": "Grade 2",
    "date_notified": "5/17/2022",
    "reporting_start": "5/18/2022",

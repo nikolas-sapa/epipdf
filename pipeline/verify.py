@@ -12,7 +12,7 @@ import sys
 import unicodedata
 import urllib.request
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from io import StringIO
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -75,7 +75,7 @@ WHO_CHOLERA_CSV = {
 }
 WHO_SOURCE = "WHO Global Cholera and AWD dashboard public CSV, ArcGIS item download"
 WHO_DOWNLOAD_PAGE = "https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/pages/data-download"
-LIVE_GT_TOLERANCE_PCT = 10.0
+LIVE_GT_TOLERANCE_PCT = 2.0
 
 
 def clean_space(value):
@@ -175,6 +175,16 @@ def bulletin_sort_key(item):
     if year is None:
         return (1, 0, 0, str(item.get("bulletin") or ""))
     return (0, year, week or 0, str(item.get("bulletin") or ""))
+
+
+def bulletin_weeks_ahead(year, week, count):
+    try:
+        start = date.fromisocalendar(year, week, 1)
+    except ValueError:
+        return None
+    target = start + timedelta(weeks=count)
+    iso = target.isocalendar()
+    return (iso.year, iso.week)
 
 
 def row_ref(bulletin, index):
@@ -472,31 +482,78 @@ def longitudinal_checks(bulletins, flag_map):
     }, presence, display
 
 
+def input_coverage_gaps(bulletins):
+    gaps = []
+    for previous, current in zip(bulletins, bulletins[1:]):
+        prev_year, prev_week = bulletin_year_week(previous["bulletin"])
+        curr_year, curr_week = bulletin_year_week(current["bulletin"])
+        if not (prev_year and prev_week and curr_year and curr_week):
+            continue
+        expected = bulletin_weeks_ahead(prev_year, prev_week, 1)
+        if expected == (curr_year, curr_week):
+            continue
+        try:
+            prev_date = date.fromisocalendar(prev_year, prev_week, 1)
+            curr_date = date.fromisocalendar(curr_year, curr_week, 1)
+            weeks_apart = int((curr_date - prev_date).days / 7)
+        except ValueError:
+            weeks_apart = None
+        gaps.append({
+            "from": previous["bulletin"],
+            "to": current["bulletin"],
+            "weeks_apart": weeks_apart,
+            "missing_bulletin_files_estimate": (weeks_apart - 1) if weeks_apart and weeks_apart > 1 else None,
+        })
+    return gaps
+
+
 def detect_silences(bulletins, presence, display, flag_map):
     silences = []
     count = len(bulletins)
+    position_by_week = {}
+    for index, bulletin in enumerate(bulletins):
+        year, week = bulletin_year_week(bulletin["bulletin"])
+        if year and week:
+            position_by_week[(year, week)] = index
+
     for key in sorted(presence):
         occurrences = presence[key]
         positions = sorted(occurrences)
         for position in positions:
-            if position + 2 >= count:
-                continue
-            if position + 1 in occurrences or position + 2 in occurrences:
+            year, week = bulletin_year_week(bulletins[position]["bulletin"])
+            next_positions = []
+            if year and week:
+                complete_coverage = True
+                for step in (1, 2):
+                    next_key = bulletin_weeks_ahead(year, week, step)
+                    next_position = position_by_week.get(next_key)
+                    if next_position is None:
+                        complete_coverage = False
+                        break
+                    next_positions.append(next_position)
+                if not complete_coverage:
+                    continue
+            else:
+                if position + 2 >= count:
+                    continue
+                next_positions = [position + 1, position + 2]
+            if any(next_position in occurrences for next_position in next_positions):
                 continue
             row_index, row = occurrences[position]
             last_bid = bulletins[position]["bulletin"]
-            reappears = any(p > position + 2 for p in positions)
+            after_gap = max(next_positions)
+            reappears = any(p > after_gap for p in positions)
             entry = {
                 "country": display[key]["country"],
                 "event": display[key]["event"],
                 "last_seen": last_bid,
                 "last_seen_row_ref": row_ref(last_bid, row_index),
-                "missing_bulletins": [bulletins[position + 1]["bulletin"], bulletins[position + 2]["bulletin"]],
+                "missing_bulletins": [bulletins[next_position]["bulletin"] for next_position in next_positions],
                 "reappeared": reappears,
                 "type": "temporary_reporting_gap" if reappears else "reporting_stopped_or_closed",
             }
             if reappears:
-                next_position = min(p for p in positions if p > position + 2)
+                next_position = min(p for p in positions if p > after_gap)
                 entry["next_seen"] = bulletins[next_position]["bulletin"]
             silences.append(entry)
             add_flag(flag_map, last_bid, row_index, "reporting_silence", "info")
@@ -1129,7 +1186,7 @@ def evaluate_manual_groundtruth(bulletins, path):
             continue
         if disease not in aggregates_cache:
             aggregates_cache[disease] = aggregate_disease_counts(bulletins, disease)
-        scope = (entry.get("scope") or ("country" if entry.get("country") else "all")).casefold()
+        scope = str(entry.get("scope") or ("country" if entry.get("country") else "all")).casefold()
         if scope in {"africa", "who_african_region", "continent", "all", "global"}:
             scope = "all"
         elif scope != "country":
@@ -1261,7 +1318,7 @@ def evaluate_live_who_groundtruth(bulletins, max_countries=3):
     return results, errors, status
 
 
-def groundtruth_checks(bulletins, groundtruth_path, offline=False, force_live=False):
+def groundtruth_checks(bulletins, groundtruth_path, offline=False):
     manual_results, manual_errors = evaluate_manual_groundtruth(bulletins, groundtruth_path)
     live_results = []
     live_errors = []
@@ -1382,15 +1439,16 @@ def console_report(audit, out_path):
     print("\n".join(lines))
 
 
-def verify(extracted_dir, out_path, groundtruth_path, offline=False, force_live=False, strict_dir=None, loose_dir=None):
+def verify(extracted_dir, out_path, groundtruth_path, offline=False, strict_dir=None, loose_dir=None):
     bulletins, input_errors = load_extracted(extracted_dir)
     flag_map = defaultdict(list)
+    coverage_gaps = input_coverage_gaps(bulletins)
 
     arithmetic, cells_total = arithmetic_checks(bulletins, flag_map)
     longitudinal, presence, display = longitudinal_checks(bulletins, flag_map)
     silences = detect_silences(bulletins, presence, display, flag_map)
     agreement_pct, agreement = dual_parse_agreement(extracted_dir, strict_dir, loose_dir)
-    groundtruth = groundtruth_checks(bulletins, groundtruth_path, offline, force_live)
+    groundtruth = groundtruth_checks(bulletins, groundtruth_path, offline)
     flag_groundtruth_mismatches(groundtruth, flag_map)
     flagged_details = build_flagged_rows(flag_map, bulletins)
     flagged = [item["ref"] for item in flagged_details]
@@ -1418,6 +1476,10 @@ def verify(extracted_dir, out_path, groundtruth_path, offline=False, force_live=
         "flagged_rows": flagged,
         "flagged_row_details": flagged_details,
         "input_errors": input_errors,
+        "input_coverage": {
+            "gaps": coverage_gaps,
+            "silence_note": "reporting silence is evaluated only when the next two consecutive week-numbered bulletin files are present; gaps are listed here",
+        },
         "summary_text": summary,
     }
 
@@ -1436,7 +1498,6 @@ def build_parser():
     parser.add_argument("--out", default=DEFAULT_AUDIT_PATH)
     parser.add_argument("--groundtruth-file", default=DEFAULT_GROUNDTRUTH_PATH)
     parser.add_argument("--offline", action="store_true", help="do not fetch live WHO groundtruth data")
-    parser.add_argument("--live-groundtruth", action="store_true", help="accepted for compatibility; live WHO cholera CSV checks are already default unless --offline is used")
     parser.add_argument("--strict-dir", default=None, help="directory of strict-parse JSON files for dual-parse comparison")
     parser.add_argument("--loose-dir", default=None, help="directory of loose-parse JSON files for dual-parse comparison")
     return parser
@@ -1449,7 +1510,6 @@ def main(argv=None):
         out_path=args.out,
         groundtruth_path=args.groundtruth_file,
         offline=args.offline,
-        force_live=args.live_groundtruth,
         strict_dir=args.strict_dir,
         loose_dir=args.loose_dir,
     )

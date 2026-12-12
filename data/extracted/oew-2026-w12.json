@@ -602,7 +602,7 @@
   },
   {
    "country_raw": "Malawi",
-   "event_raw": "Vaccine-derived poliovirus type (VDPV2)",
+   "event_raw": "Vaccine-derived poliovirus type 2 (VDPV2)",
    "grade": "Grade 2",
    "date_notified": "26-Jan-26",
    "reporting_start": "12-Jan-26",
@@ -615,7 +615,7 @@
   },
   {
    "country_raw": "Mali",
-   "event_raw": "Diphtheria Humanitarian cris",
+   "event_raw": "Diphtheria Humanitarian crisis",
    "grade": "Grade 2",
    "date_notified": "23-Nov-24",
    "reporting_start": "1-Jan-25",
@@ -628,7 +628,7 @@
   },
   {
    "country_raw": "Mali",
-   "event_raw": "Humanitarian cris (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "11-Sep-17",
    "reporting_start": "11-Sep-17",
@@ -771,7 +771,7 @@
   },
   {
    "country_raw": "Niger",
-   "event_raw": "(Sahel region",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "1-Feb-15",
    "reporting_start": "1-Feb-15",
@@ -779,7 +779,7 @@
    "total_cases": 3100000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "           Niger                                      Protracted 2     1-Feb-15             1-Feb-15            1-Mar-25          3 100 000             -             -           -\n                                  (Sahel region)",
+   "raw": "                                Humanitarian crisis\n           Niger                                      Protracted 2     1-Feb-15             1-Feb-15            1-Mar-25          3 100 000             -             -           -\n                                  (Sahel region)",
    "x_parse_confidence": "high"
   },
   {
@@ -797,7 +797,7 @@
   },
   {
    "country_raw": "Nigeria",
-   "event_raw": "(Sahel region",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "10-Oct-16",
    "reporting_start": "10-Oct-16",
@@ -805,7 +805,7 @@
    "total_cases": 5900000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "          Nigeria                                     Protracted 2     10-Oct-16            10-Oct-16           22-Jan-25         5 900 000             -             -           -\n                                  (Sahel region)",
+   "raw": "                                Humanitarian crisis\n          Nigeria                                     Protracted 2     10-Oct-16            10-Oct-16           22-Jan-25         5 900 000             -             -           -\n                                  (Sahel region)",
    "x_parse_confidence": "high"
   },
   {
@@ -836,7 +836,7 @@
   },
   {
    "country_raw": "Nigeria",
-   "event_raw": "Poliomyeliti (cVDPV2)",
+   "event_raw": "Poliomyelitis (cVDPV2)",
    "grade": "Grade 2",
    "date_notified": "1-Jun-18",
    "reporting_start": "1-Jan-25",
@@ -901,7 +901,7 @@
   },
   {
    "country_raw": "Sierra Leone",
-   "event_raw": "Cutaneous Ulce",
+   "event_raw": "Cutaneous Ulcer",
    "grade": "Ungraded",
    "date_notified": "24-Nov-25",
    "reporting_start": "17-Nov-25",
@@ -1092,7 +1092,7 @@
    "confirmed_cases": null,
    "deaths": 18,
    "raw": "        Zambia                 Cholera          Protracted 3        30-Dec-24            25-Dec-24          14-Dec-25              1 094                    -     18        1.60%",
-   "x_parse_confidence": "high"
+   "x_parse_confidence": "low"
   },
   {
    "country_raw": "Zambia",

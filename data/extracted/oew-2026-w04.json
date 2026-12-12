@@ -17,7 +17,7 @@
   },
   {
    "country_raw": "Senegal",
-   "event_raw": "Crimean-Congo Haemorrhagic Fev",
+   "event_raw": "Crimean-Congo Haemorrhagic Fever",
    "grade": "Ungraded",
    "date_notified": "19-Jan-26",
    "reporting_start": "10-Jan-26",
@@ -56,7 +56,7 @@
   },
   {
    "country_raw": "Burkina Faso",
-   "event_raw": "(Sahel Region)",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "1-Jan-19",
    "reporting_start": "1-Jan-19",
@@ -64,7 +64,7 @@
    "total_cases": 4400000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "       Burkina Faso                                  Protracted 2       1-Jan-19           1-Jan-19           31-Dec-25         4 400 000              -            -            -\n                                 (Sahel Region)",
+   "raw": "                               Humanitarian crisis\n       Burkina Faso                                  Protracted 2       1-Jan-19           1-Jan-19           31-Dec-25         4 400 000              -            -            -\n                                 (Sahel Region)",
    "x_parse_confidence": "high"
   },
   {
@@ -82,7 +82,7 @@
   },
   {
    "country_raw": "Burundi",
-   "event_raw": "Complex",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Grade 3",
    "date_notified": "1-Sep-23",
    "reporting_start": "1-Jan-24",
@@ -90,7 +90,7 @@
    "total_cases": 1100000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "                                  Complex\n         Burundi                                       Grade 3          1-Sep-23           1-Jan-24           25-Jan-26         1 100 000              -            -            -",
+   "raw": "                                  Complex\n         Burundi                                       Grade 3          1-Sep-23           1-Jan-24           25-Jan-26         1 100 000              -            -            -\n                               Humanitarian crisis",
    "x_parse_confidence": "high"
   },
   {
@@ -121,7 +121,7 @@
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "(North-West & South-West)",
+   "event_raw": "Humanitarian crisis (North-West & South-West)",
    "grade": "Protracted 2",
    "date_notified": "1-Oct-16",
    "reporting_start": "27-Jun-18",
@@ -129,12 +129,12 @@
    "total_cases": 1800000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "        Cameroon                 (North-West &       Protracted 2       1-Oct-16           27-Jun-18           8-Jan-26         1 800 000              -            -            -\n                                  South-West)",
+   "raw": "                               Humanitarian crisis\n        Cameroon                 (North-West &       Protracted 2       1-Oct-16           27-Jun-18           8-Jan-26         1 800 000              -            -            -\n                                  South-West)",
    "x_parse_confidence": "high"
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "(Sahel Region)",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "31-Dec-13",
    "reporting_start": "27-Jun-17",
@@ -142,7 +142,7 @@
    "total_cases": 476000,
    "confirmed_cases": null,
    "deaths": null,
-   "raw": "        Cameroon                                     Protracted 2      31-Dec-13           27-Jun-17          16-Jan-26           476 000              -            -            -\n                                 (Sahel Region)",
+   "raw": "                               Humanitarian crisis\n        Cameroon                                     Protracted 2      31-Dec-13           27-Jun-17          16-Jan-26           476 000              -            -            -\n                                 (Sahel Region)",
    "x_parse_confidence": "high"
   },
   {
@@ -160,7 +160,7 @@
   },
   {
    "country_raw": "Central African Republic",
-   "event_raw": "Complex Humanitarian cris",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Protracted 2",
    "date_notified": "11-Dec-13",
    "reporting_start": "11-Dec-13",
@@ -238,7 +238,7 @@
   },
   {
    "country_raw": "Chad",
-   "event_raw": "Humanitarian cris (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "11-Feb-22",
    "reporting_start": "1-Mar-16",
@@ -303,7 +303,7 @@
   },
   {
    "country_raw": "Democratic Republic of the Congo",
-   "event_raw": "Complex Humanitarian cris",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Grade 3",
    "date_notified": "20-Dec-16",
    "reporting_start": "17-Apr-17",
@@ -537,7 +537,7 @@
   },
   {
    "country_raw": "Mali",
-   "event_raw": "Humanitarian cris (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "11-Sep-17",
    "reporting_start": "11-Sep-17",
@@ -563,7 +563,7 @@
   },
   {
    "country_raw": "Mauritania",
-   "event_raw": "Rift Valley feve",
+   "event_raw": "Rift Valley fever",
    "grade": "Grade 2",
    "date_notified": "27-Sep-25",
    "reporting_start": "27-Sep-25",
@@ -667,7 +667,7 @@
   },
   {
    "country_raw": "Niger",
-   "event_raw": "Humanitarian cris (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "1-Feb-15",
    "reporting_start": "1-Feb-15",
@@ -719,7 +719,7 @@
   },
   {
    "country_raw": "Nigeria",
-   "event_raw": "Humanitarian cris (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "10-Oct-16",
    "reporting_start": "10-Oct-16",
@@ -810,7 +810,7 @@
   },
   {
    "country_raw": "Senegal",
-   "event_raw": "Rift Valley fev",
+   "event_raw": "Rift Valley fever",
    "grade": "Grade 2",
    "date_notified": "26-Sep-25",
    "reporting_start": "13-Sep-25",

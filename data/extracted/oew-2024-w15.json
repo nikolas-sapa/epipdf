@@ -30,7 +30,7 @@
   },
   {
    "country_raw": "Burkina Faso",
-   "event_raw": "o Measles",
+   "event_raw": "Measles",
    "grade": "Ungraded",
    "date_notified": "6-Feb-24",
    "reporting_start": "14-Jan-24",
@@ -641,7 +641,7 @@
   },
   {
    "country_raw": "Kenya",
-   "event_raw": "Food insecurity (Horn of Africa crisis",
+   "event_raw": "Food insecurity (Horn of Africa crisis)",
    "grade": "Grade 3",
    "date_notified": "17-Feb-22",
    "reporting_start": "1-Jan-22",

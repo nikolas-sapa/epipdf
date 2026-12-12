@@ -342,7 +342,7 @@
   },
   {
    "country_raw": "Democratic Republic of the Congo",
-   "event_raw": "Complex Humanitarian cri",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Grade 3",
    "date_notified": "20-Dec-16",
    "reporting_start": "17-Apr-17",
@@ -394,7 +394,7 @@
   },
   {
    "country_raw": "Ethiopia",
-   "event_raw": "Complex Humanitarian cri ETH",
+   "event_raw": "Complex Humanitarian crisis- ETH",
    "grade": "Protracted 2",
    "date_notified": "4-Nov-20",
    "reporting_start": "4-Nov-20",
@@ -589,7 +589,7 @@
   },
   {
    "country_raw": "Malawi",
-   "event_raw": "Vaccine-derived poliovirus type (VDPV2)",
+   "event_raw": "Vaccine-derived poliovirus type 2 (VDPV2)",
    "grade": "Grade 2",
    "date_notified": "26-Jan-26",
    "reporting_start": "12-Jan-26",
@@ -615,7 +615,7 @@
   },
   {
    "country_raw": "Mali",
-   "event_raw": "Humanitarian cris (Sahel region)",
+   "event_raw": "Humanitarian crisis (Sahel region)",
    "grade": "Protracted 2",
    "date_notified": "11-Sep-17",
    "reporting_start": "11-Sep-17",
@@ -1116,7 +1116,7 @@
    "reporting_end": "14-Dec-25",
    "total_cases": 1094,
    "confirmed_cases": null,
-   "deaths": null,
+   "deaths": 18,
    "raw": "        Zambia                 Cholera          Protracted 3        30-Dec-24            25-Dec-24          14-Dec-25             1 094                     -    18        1.60%",
    "x_parse_confidence": "low"
   },
@@ -1129,9 +1129,9 @@
    "reporting_end": "1-Feb-26",
    "total_cases": 398,
    "confirmed_cases": 398,
-   "deaths": 308,
+   "deaths": 3,
    "raw": "         Zambia                 Mpox            Protracted 2       8-Oct-24            8-Oct-24           1-Feb-26           398              398           3        0.80%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Zimbabwe",
@@ -1142,9 +1142,9 @@
    "reporting_end": "28-Jan-26",
    "total_cases": 6,
    "confirmed_cases": 3,
-   "deaths": 116,
+   "deaths": 1,
    "raw": "       Zimbabwe                Cholera          Protracted 3       26-Jan-26           21-Jan-26         28-Jan-26                 6             3            1      16.7%",
-   "x_parse_confidence": "low"
+   "x_parse_confidence": "high"
   }
  ]
 }

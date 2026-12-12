@@ -82,7 +82,7 @@
   },
   {
    "country_raw": "Burkina Faso",
-   "event_raw": "Humanitarian crisi (Sahel Region)",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "1-Jan-19",
    "reporting_start": "1-Jan-19",
@@ -95,7 +95,7 @@
   },
   {
    "country_raw": "Burundi",
-   "event_raw": "Complex Humanitarian crisi",
+   "event_raw": "Complex Humanitarian crisis",
    "grade": "Ungraded",
    "date_notified": "1-Sep-23",
    "reporting_start": "1-Jan-24",
@@ -147,7 +147,7 @@
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "Humanitarian crisi (Noth-West & South-West )",
+   "event_raw": "Humanitarian crisis (Noth-West & South-West )",
    "grade": "Protracted 2",
    "date_notified": "1-Oct-16",
    "reporting_start": "27-Jun-18",
@@ -160,7 +160,7 @@
   },
   {
    "country_raw": "Cameroon",
-   "event_raw": "Humanitarian crisi (Sahel Region)",
+   "event_raw": "Humanitarian crisis (Sahel Region)",
    "grade": "Protracted 2",
    "date_notified": "31-Dec-13",
    "reporting_start": "27-Jun-17",
@@ -628,7 +628,7 @@
   },
   {
    "country_raw": "Madagascar",
-   "event_raw": "Malnutrition crisi",
+   "event_raw": "Malnutrition crisis",
    "grade": "Protracted 2",
    "date_notified": "1-Jul-21",
    "reporting_start": "1-Jan-21",
@@ -953,7 +953,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "Humanitarian cr",
+   "event_raw": "Humanitarian crisis",
    "grade": "Protracted 3",
    "date_notified": "15-Aug-16",
    "reporting_start": "15-Aug-16",
@@ -966,7 +966,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "Impact of Suda crisis",
+   "event_raw": "Impact of Sudan crisis",
    "grade": "Grade 3",
    "date_notified": "15-Apr-23",
    "reporting_start": "1-May-23",
@@ -1018,7 +1018,7 @@
   },
   {
    "country_raw": "South Sudan",
-   "event_raw": "Poliomyeliti (cVDPV2)",
+   "event_raw": "Poliomyelitis (cVDPV2)",
    "grade": "Grade 2",
    "date_notified": "26-Feb-24",
    "reporting_start": "1-Jan-23",
@@ -1096,7 +1096,7 @@
   },
   {
    "country_raw": "Uganda",
-   "event_raw": "Sudan virus dis",
+   "event_raw": "Sudan virus disease",
    "grade": "Grade 2",
    "date_notified": "30-Jan-25",
    "reporting_start": "29-Jan-25",

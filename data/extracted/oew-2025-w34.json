@@ -536,8 +536,8 @@
    "x_parse_confidence": "low"
   },
   {
-   "country_raw": "",
-   "event_raw": "AUGUST 2025 Grade 3",
+   "country_raw": "Ghana",
+   "event_raw": "Mpox",
    "grade": "Grade 3",
    "date_notified": "04-Mar-25",
    "reporting_start": "21-Feb-25",
@@ -545,8 +545,8 @@
    "total_cases": 282,
    "confirmed_cases": 282,
    "deaths": 1,
-   "raw": "                            AUGUST 2025 Grade 3                        04-Mar-25            21-Feb-25           25-Jul-25           282               282            1         0.4%",
-   "x_parse_confidence": "low"
+   "raw": "          Ghana              Mpox       Grade 3                        04-Mar-25            21-Feb-25           25-Jul-25           282               282            1         0.4%",
+   "x_parse_confidence": "high"
   },
   {
    "country_raw": "Guinea",
@@ -654,7 +654,7 @@
   },
   {
    "country_raw": "Madagascar",
-   "event_raw": "Malnutrition crisi",
+   "event_raw": "Malnutrition crisis",
    "grade": "Ungraded",
    "date_notified": "01-Jul-21",
    "reporting_start": "01-Jan-21",
