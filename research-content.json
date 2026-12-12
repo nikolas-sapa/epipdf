@@ -1,0 +1,108 @@
+{
+  "methodology": [
+    {
+      "step": 1,
+      "title": "Bulletin acquisition",
+      "body": "EpiPDF uses WHO AFRO's public Weekly Bulletin on Outbreak and other Emergencies series, with PDFs enumerated and downloaded through WHO IRIS. The audit snapshot contains 111 bulletin files, each keyed by week and year so extracted rows can be traced to a specific source document."
+    },
+    {
+      "step": 2,
+      "title": "Table extraction",
+      "body": "For each PDF, the text layer is reconstructed with pdftotext -layout and the events table is segmented into fields for country, event, grade, reporting dates, total cases, confirmed cases, deaths, and CFR. Two independent implementations are run: a layout-aware row parser and a positional parser anchored on country names and numeric tails."
+    },
+    {
+      "step": 3,
+      "title": "Verification",
+      "body": "Verification combines arithmetic checks, longitudinal checks for unexplained decreases in cumulative series, reporting-silence detection, field-level comparison of the two parses, and ground-truth tests. The audit snapshot reports 27,138 numeric cells, a 95.9% row-level arithmetic pass rate, 56.75% dual-parse agreement, and 5/5 manual ground-truth checks. A live cross-check against WHO cholera data is implemented but was marked skipped_offline in this audit run."
+    },
+    {
+      "step": 4,
+      "title": "Publication and exclusions",
+      "body": "The publication step builds timestamped JSON series by country and disease, retaining bulletin provenance for each point. Rows with error-severity arithmetic flags (268 unique rows in this audit) are excluded from the public dataset; warning- and information-level flags are disclosed rather than silently corrected, with all 1,212 flagged rows enumerated in the audit. Humanitarian events are outside the published disease-series scope."
+    }
+  ],
+  "citations": [
+    {
+      "n": 1,
+      "id": "who-afro-cholera-2024",
+      "text": "WHO Regional Office for Africa (December 2024). \"Monthly Regional Cholera Bulletin: December 2024.\" Reports WHO AFRO-scope 2024 totals of 169,801 cholera cases and 3,056 deaths (CFR 1.8%) across 18 countries as of 31 December; in its year-on-year comparison, the same bulletin reports deaths rising 3.1% from 2,964 to 3,055 while cases fell 12.0%.",
+      "url": "https://www.afro.who.int/publications/monthly-regional-cholera-bulletin-december-2024"
+    },
+    {
+      "n": 2,
+      "id": "africa-cdc-cholera-2024",
+      "text": "Africa Centres for Disease Control and Prevention (3 May 2025). \"Epidemic Intelligence Weekly Report.\" Reports Africa CDC-scope 2024 totals of 236,874 cholera cases and 4,182 deaths (CFR 1.78%) across 20 African Union Member States, including Sudan; these figures are distinct from the WHO AFRO regional total.",
+      "url": "https://khub.africacdc.org/records/resource/epidemic-intelligence-weekly-report-3"
+    },
+    {
+      "n": 3,
+      "id": "who-mpox-pheic",
+      "text": "World Health Organization (2024-2025). \"Mpox IHR Emergency Committee 2024.\" Records that the WHO Director-General determined the mpox upsurge to constitute a public health emergency of international concern on 14 August 2024 and determined on 5 September 2025 that it no longer constituted a PHEIC.",
+      "url": "https://www.who.int/groups/mpox-ihr-emergency-committee-2024"
+    },
+    {
+      "n": 4,
+      "id": "ap-malawi-cholera-2023",
+      "text": "Associated Press (12 January 2023). \"Worst cholera outbreak in decades kills 750 people in Malawi.\" Documents the Malawi outbreak at 750 reported deaths in January 2023.",
+      "url": "https://apnews.com/article/health-lilongwe-malawi-blantyre-world-organization-56cc50059d0b7e89cb4c7539d68af137"
+    },
+    {
+      "n": 5,
+      "id": "reuters-malawi-cholera-2023",
+      "text": "Reuters (9 February 2023). \"Malawi cholera death toll crosses 1,300: health official.\" Reports 40,284 cases and 1,316 deaths in Malawi since March 2022.",
+      "url": "https://www.reuters.com/world/africa/malawi-cholera-death-toll-crosses-1300-health-official-2023-02-09/"
+    },
+    {
+      "n": 6,
+      "id": "warigon-media-review-2025",
+      "text": "Warigon, C. (17 November 2025). \"Media reporting trends on disease outbreaks of COVID-19, polio, and cholera in Nigeria: a scoping review.\" BMC Public Health 25:4005. Of 79 accessible studies, 90% focused on COVID-19, 6% on cholera, and 4% on polio.",
+      "url": "https://doi.org/10.1186/s12889-025-24974-5"
+    },
+    {
+      "n": 7,
+      "id": "geotone-gdelt-attention",
+      "text": "Geotone / GDELT (accessed 12 December 2026). \"Cholera — Regional: Outbreak Timeline and News Attention.\" Derived GDELT media-attention analytics for cholera coverage; used as contextual evidence of attention volume, not as a primary epidemiological source or a standalone media-decline study.",
+      "url": "https://geotone.news/outbreaks/cholera-region-2025"
+    },
+    {
+      "n": 8,
+      "id": "globaldothealth-extractor",
+      "text": "globaldothealth (created 24 October 2022). \"who-report-extractor.\" GitHub repository extracting information from WHO AFRO Outbreaks and Emergencies bulletin PDFs.",
+      "url": "https://github.com/globaldothealth/who-report-extractor"
+    },
+    {
+      "n": 9,
+      "id": "ceri-krisp-who-afro-text",
+      "text": "CERI-KRISP (created 27 June 2023). \"WHO-AFRO-weekly-reports-on-public-health-emergencies-txt.\" GitHub repository for text conversions of WHO AFRO weekly reports on public-health emergencies.",
+      "url": "https://github.com/CERI-KRISP/WHO-AFRO-weekly-reports-on-public-health-emergencies-txt"
+    },
+    {
+      "n": 10,
+      "id": "who-afro-bulletin-archive",
+      "text": "WHO Regional Office for Africa (accessed 12 December 2026). \"Weekly bulletins on outbreaks and other emergencies.\" Archive and download page for the Weekly Bulletin on Outbreak and other Emergencies series.",
+      "url": "https://www.afro.who.int/health-topics/disease-outbreaks/outbreaks-and-other-emergencies-updates"
+    }
+  ],
+  "prior_art": [
+    {
+      "name": "globaldothealth/who-report-extractor",
+      "url": "https://github.com/globaldothealth/who-report-extractor",
+      "status": "Public prototype for extracting WHO AFRO bulletin PDFs into CSV, created in October 2022. The last observed code push was October 2022; it is not a maintained, verified, longitudinal dataset."
+    },
+    {
+      "name": "CERI-KRISP/WHO-AFRO-weekly-reports-on-public-health-emergencies-txt",
+      "url": "https://github.com/CERI-KRISP/WHO-AFRO-weekly-reports-on-public-health-emergencies-txt",
+      "status": "Text-conversion project for WHO AFRO weekly public-health emergency reports, created in June 2023. The repository has a single observed commit and does not provide a verified row-level longitudinal dataset."
+    }
+  ],
+  "limitations": [
+    "Independent dual-parse agreement across comparable fields is 56.75%. A substantial fraction of extracted values therefore requires further review, and the audit exposes this metric rather than treating either parser as authoritative.",
+    "Mpox rows use WHO AFRO confirmed-case semantics: total_cases often equals confirmed cases, so mpox series are not directly comparable with diseases whose totals include both suspected and confirmed cases.",
+    "The scanned Africa CDC bulletin archive has not yet been ingested. The current dataset is primarily a WHO AFRO extraction and does not yet have independent cross-source verification.",
+    "The ingested WHO bulletin snapshot has missing-input intervals for 2025 W01-W03, 2025 W38-W52, 2026 W13-W20, and 2026 W22-W29. These are gaps in the local input corpus and should not be interpreted as proof that no bulletin exists for those weeks.",
+    "Humanitarian-crisis rows are excluded from the published disease-series scope even though they appear in the bulletins. The dataset is not a complete record of all events monitored by WHO AFRO.",
+    "Subnational detail present in narrative paragraphs is not extracted. Published series are country-level and lose province, district, and affected-population detail.",
+    "The audit snapshot was generated with the live WHO cholera cross-check skipped offline. Ground-truth validation in this snapshot therefore consists of the 5 manual checks, not a completed live comparison.",
+    "No hard quantitative media-decline study was identified. The media-attention framing is triangulated from peak-coverage examples, a Nigeria-focused scoping review, and derived GDELT analytics, and should not be treated as a direct causal measurement."
+  ]
+}
