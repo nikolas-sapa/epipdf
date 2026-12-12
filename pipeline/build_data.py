@@ -156,11 +156,15 @@ def main():
     audit = {"cells_total": 0, "agreement_pct": 0, "flagged": 0, "groundtruth_check": {"disease": "cholera", "match_pct": 0}}
     if os.path.exists(AUDIT):
         a = json.load(open(AUDIT))
+        gt = a.get("checks", {}).get("groundtruth", {})
+        nchecks = gt.get("checks", 0)
+        nmatch = gt.get("match", 0)
         audit = {
             "cells_total": a.get("cells_total", 0),
             "agreement_pct": a.get("agreement_pct", 0),
             "flagged": len(a.get("flagged_rows", [])),
-            "groundtruth_check": {"disease": "cholera", "match_pct": 0},
+            "pass_rate": float(str(a.get("summary_text", "")).split("%")[0].split()[-1]) if "%" in a.get("summary_text", "") else 0,
+            "groundtruth_check": {"disease": "cholera", "match_pct": round(100.0 * nmatch / nchecks, 1) if nchecks else 0, "checks": nchecks, "passed": nmatch},
         }
 
     out = {

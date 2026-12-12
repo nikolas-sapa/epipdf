@@ -399,6 +399,7 @@ def longitudinal_checks(bulletins, flag_map):
     suspect = 0
     skipped = 0
     transitions = []
+    consistent_samples = []
 
     for key in sorted(presence):
         occurrences = presence[key]
@@ -426,11 +427,12 @@ def longitudinal_checks(bulletins, flag_map):
                 continue
             if curr_total >= prev_total:
                 consistent += 1
-                transitions.append({
-                    **base,
-                    "classification": "consistent",
-                    "delta": curr_total - prev_total,
-                })
+                if len(consistent_samples) < 20:
+                    consistent_samples.append({
+                        **base,
+                        "classification": "consistent",
+                        "delta": curr_total - prev_total,
+                    })
                 continue
             classification, reason = classify_decrease(prev_total, curr_total, prev_row, curr_row)
             drop = prev_total - curr_total
@@ -463,6 +465,8 @@ def longitudinal_checks(bulletins, flag_map):
         "suspect": suspect,
         "skipped_missing_total": skipped,
         "transitions": transitions,
+        "consistent_samples": consistent_samples,
+        "transition_detail_note": "transitions lists only decreases (revisions/suspect); up to 20 consistent examples are retained in consistent_samples",
         "decrease_classification_note": "decreases are revisions only when explicit correction language exists or the drop is small (<=2%, or <=10 cases and <=5%); larger unexplained decreases are suspect",
     }, presence, display
 
@@ -752,7 +756,7 @@ def disease_matches(row, disease):
     return bool(wanted and wanted in norm_text(row.get("event_raw")))
 
 
-def aggregate_disease_counts(bulletins, disease):
+def aggregate_disease_counts(bulletins, disease, same_year_start_only=False):
     event_groups = defaultdict(list)
     for bulletin_index, bulletin in enumerate(bulletins):
         bid = bulletin["bulletin"]
@@ -763,6 +767,10 @@ def aggregate_disease_counts(bulletins, disease):
             event = canonical_event(row.get("event_raw")) or "unknown_event"
             year = infer_row_year(row, bid)
             if not country or not year:
+                continue
+            start_date = parse_date_value(row.get("reporting_start"))
+            start_year = start_date[0] if start_date else None
+            if same_year_start_only and start_year != year:
                 continue
             total, total_err = parse_number(row.get("total_cases"))
             deaths, deaths_err = parse_number(row.get("deaths"))
@@ -791,6 +799,7 @@ def aggregate_disease_counts(bulletins, disease):
             "deaths": death_entries[-1]["deaths"] if death_entries else None,
             "confirmed_cases": confirmed_entries[-1]["confirmed_cases"] if confirmed_entries else None,
             "latest_bulletin": latest["bulletin"],
+            "latest_row_ref": latest["row_ref"],
             "row_refs": [e["row_ref"] for e in entries],
             "numeric_errors": sorted({err for e in entries for err in e["numeric_errors"]}),
         }
@@ -809,6 +818,7 @@ def aggregate_disease_counts(bulletins, disease):
                 "cases_missing_events": 0,
                 "deaths_missing_events": 0,
                 "row_refs": [],
+                "evidence_row_refs": [],
                 "event_keys": [],
                 "numeric_errors": [],
             }
@@ -825,6 +835,7 @@ def aggregate_disease_counts(bulletins, disease):
         if summary["confirmed_cases"] is not None:
             target["confirmed_cases"] += summary["confirmed_cases"]
         target["row_refs"].extend(summary["row_refs"])
+        target["evidence_row_refs"].append(summary["latest_row_ref"])
         target["event_keys"].append(event)
         target["numeric_errors"].extend(summary["numeric_errors"])
     for target in country_years.values():
@@ -897,6 +908,7 @@ def observed_for_scope(aggregates, disease, year, scope, country=None):
         "cases_missing_events": 0,
         "deaths_missing_events": 0,
         "row_refs": [],
+        "evidence_row_refs": [],
         "event_keys": [],
         "numeric_errors": [],
         "cases_incomplete": False,
@@ -910,6 +922,7 @@ def observed_for_scope(aggregates, disease, year, scope, country=None):
         for field in ("cases", "deaths", "confirmed_cases", "events", "cases_missing_events", "deaths_missing_events"):
             totals[field] += values[field]
         totals["row_refs"].extend(values["row_refs"])
+        totals["evidence_row_refs"].extend(values["evidence_row_refs"])
         totals["event_keys"].extend(values["event_keys"])
         totals["numeric_errors"].extend(values["numeric_errors"])
     if not found:
@@ -1137,6 +1150,7 @@ def evaluate_manual_groundtruth(bulletins, path):
                 "cases_incomplete": observed.get("cases_incomplete") if observed else True,
                 "deaths_incomplete": observed.get("deaths_incomplete") if observed else True,
                 "row_refs": (observed.get("row_refs") or [])[:30] if observed else [],
+                "evidence_row_refs": (observed.get("evidence_row_refs") or []) if observed else [],
             },
         })
     return results, errors
@@ -1167,13 +1181,13 @@ def fetch_who_cholera_year(year, timeout=8):
 
 
 def evaluate_live_who_groundtruth(bulletins, max_countries=3):
-    aggregates = aggregate_disease_counts(bulletins, "cholera")
+    aggregates = aggregate_disease_counts(bulletins, "cholera", same_year_start_only=True)
     candidates = [
         (key, values) for key, values in aggregates.items()
         if key[1] in WHO_CHOLERA_CSV and values.get("cases")
     ]
     if not candidates:
-        return [], [], "no_extracted_cholera_rows"
+        return [], [], "no_extracted_same_year_cholera_rows"
     candidates.sort(key=lambda item: (item[0][1], item[1].get("cases") or 0), reverse=True)
     selected = candidates[:max_countries]
     cache = {}
@@ -1225,8 +1239,9 @@ def evaluate_live_who_groundtruth(bulletins, max_countries=3):
                 "cases_incomplete": observed.get("cases_incomplete"),
                 "deaths_incomplete": observed.get("deaths_incomplete"),
                 "row_refs": (observed.get("row_refs") or [])[:30],
+                "evidence_row_refs": observed.get("evidence_row_refs") or [],
             },
-            "scope_caveat": "WHO totals are calendar-year country totals; bulletin totals may be cumulative since outbreak start, so a mismatch can be a scope difference rather than an extraction error",
+            "scope_caveat": "comparison is restricted to events whose reporting_start year matches the WHO calendar-year total; residual mismatches can still reflect reporting corrections or overlapping events",
         })
     status = "completed" if results and not errors else ("unavailable" if errors and not results else "completed_with_errors" if errors else "no_reference_matches")
     return results, errors, status
@@ -1263,9 +1278,33 @@ def groundtruth_checks(bulletins, groundtruth_path, offline=False, force_live=Fa
         "live_status": live_status,
         "details": results,
         "errors": errors,
-        "method_note": "extracted cholera totals are the sum, across distinct events in a country/year, of the latest cumulative value for each event",
+        "method_note": "extracted cholera totals are the sum, across distinct events in a country/year, of the latest cumulative value for each event; live WHO comparisons use only events whose reporting_start year matches the reference year",
         "who_source_url": WHO_DOWNLOAD_PAGE,
     }
+
+
+def row_ref_parts(ref):
+    bulletin, sep, number = str(ref or "").rpartition("#row-")
+    if not sep:
+        return None
+    try:
+        return bulletin, int(number) - 1
+    except ValueError:
+        return None
+
+
+def flag_groundtruth_mismatches(groundtruth, flag_map):
+    for result in groundtruth.get("details", []):
+        if not result.get("counted") or result.get("match"):
+            continue
+        observed_meta = result.get("observed_meta") or {}
+        refs = observed_meta.get("evidence_row_refs") or observed_meta.get("row_refs") or result.get("row_refs") or []
+        for ref in refs[:5]:
+            parts = row_ref_parts(ref)
+            if not parts:
+                continue
+            bulletin, row_index = parts
+            add_flag(flag_map, bulletin, row_index, "groundtruth_mismatch:%s" % result.get("id"), "warning")
 
 
 def build_flagged_rows(flag_map, bulletins):
@@ -1337,6 +1376,7 @@ def verify(extracted_dir, out_path, groundtruth_path, offline=False, force_live=
     silences = detect_silences(bulletins, presence, display, flag_map)
     agreement_pct, agreement = dual_parse_agreement(extracted_dir, strict_dir, loose_dir)
     groundtruth = groundtruth_checks(bulletins, groundtruth_path, offline, force_live)
+    flag_groundtruth_mismatches(groundtruth, flag_map)
     flagged = build_flagged_rows(flag_map, bulletins)
 
     rows_total = arithmetic["rows_total"]

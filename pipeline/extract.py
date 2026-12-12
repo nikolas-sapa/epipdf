@@ -137,6 +137,46 @@ def numeric_bounds(lines, header_idx, modern):
     return tuple(bounds)
 
 
+def tail_chunks(line, start):
+    chunks = []
+    pos = start
+    for piece in re.split(r"(\s{2,})", line[start:]):
+        if not piece:
+            continue
+        if piece.isspace():
+            pos += len(piece)
+            continue
+        leading = len(piece) - len(piece.lstrip(" "))
+        right = len(piece.rstrip(" "))
+        text = piece.strip(" ")
+        if text:
+            chunks.append((pos + leading, pos + right, text))
+        pos += len(piece)
+    return chunks
+
+
+def infer_numeric_offsets(lines, centers, slash_style):
+    offsets = []
+    for line in lines:
+        dates = list(DATE_RE.finditer(line))
+        if len(dates) < 2 or not GRADE_RE.search(line):
+            continue
+        end_date = dates[-1]
+        date_center = (end_date.start() + end_date.end()) / 2
+        for start, end, text in tail_chunks(line, end_date.end()):
+            offsets.append((start + end) / 2 - date_center)
+
+    clusters = cluster_positions(offsets, gap=6.0) if offsets else []
+    clusters = sorted(clusters, key=lambda c: c[0], reverse=True)[:4]
+    if len(clusters) == 4:
+        return sorted(c[1] for c in clusters)
+    if centers[0] > 66.0:
+        return [17.8, 35.2, 49.5, 61.0]
+    if slash_style or centers[2] > 98.0:
+        return [18.0, 35.5, 54.5, 72.2]
+    return [20.8, 41.0, 58.3, 75.4]
+
+
 def infer_numeric_bounds(anchor_lines, third_date_center, fallback):
     counts = {
         x: sum(x < len(line) and line[x] != " " for line in anchor_lines)
@@ -191,7 +231,7 @@ def detect_geometry(lines):
                     else:
                         hyphen_count += 1
 
-    clusters = cluster_positions(date_values) if date_values else []
+    clusters = cluster_positions(date_values, gap=5.0) if date_values else []
     clusters = sorted(clusters, key=lambda c: c[0], reverse=True)[:3]
     centers = sorted(c[1] for c in clusters)
 
@@ -226,6 +266,7 @@ def detect_geometry(lines):
         "country_end": country_end,
         "event_end": event_end,
         "numeric_bounds": infer_numeric_bounds(seed_anchor_lines, centers[2], fallback_bounds),
+        "numeric_offsets": infer_numeric_offsets(lines, centers, slash_style),
         "header_idx": header_idx,
     }
 
@@ -362,11 +403,22 @@ def parse_int_cell(cell):
     return None, "uncertain"
 
 
-def numeric_cells(line, bounds):
-    total = line[bounds[0]:bounds[1]] if len(line) > bounds[0] else ""
-    confirmed = line[bounds[1]:bounds[2]] if len(line) > bounds[1] else ""
-    deaths = line[bounds[2]:bounds[3]] if len(line) > bounds[2] else ""
-    return total, confirmed, deaths
+def numeric_cells(line, end_date_match, offsets):
+    if end_date_match is None:
+        return "", "", ""
+    date_center = (end_date_match.start() + end_date_match.end()) / 2
+    assigned = {}
+    for start, end, text in tail_chunks(line, end_date_match.end()):
+        offset = (start + end) / 2 - date_center
+        distances = [abs(offset - expected) for expected in offsets]
+        col = min(range(4), key=lambda k: distances[k])
+        if distances[col] <= 6.0 and (col not in assigned or distances[col] < assigned[col][1]):
+            assigned[col] = (text, distances[col])
+    return (
+        assigned.get(0, ("", 0))[0],
+        assigned.get(1, ("", 0))[0],
+        assigned.get(2, ("", 0))[0],
+    )
 
 
 def collect_row_lines(lines, anchor_idx, geometry):
@@ -446,7 +498,7 @@ def assemble_row(lines, anchor_idx, geometry):
     first_date_start = min(m.start() for m in dates.values()) if dates else len(anchor)
     grade = canonical_grade(anchor[:first_date_start])
 
-    total_cell, confirmed_cell, deaths_cell = numeric_cells(anchor, geometry["numeric_bounds"])
+    total_cell, confirmed_cell, deaths_cell = numeric_cells(anchor, dates.get(2), geometry["numeric_offsets"])
     total, total_state = parse_int_cell(total_cell)
     confirmed, confirmed_state = parse_int_cell(confirmed_cell)
     deaths, deaths_state = parse_int_cell(deaths_cell)

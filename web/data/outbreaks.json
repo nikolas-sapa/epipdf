@@ -1,14 +1,17 @@
 {
  "meta": {
-  "generated": "2026-12-12T20:10:00.829929Z",
+  "generated": "2026-12-12T20:15:36.889361Z",
   "bulletins_processed": 110,
   "audit": {
    "cells_total": 22962,
-   "agreement_pct": 0.0,
+   "agreement_pct": 55.84,
    "flagged": 2666,
+   "pass_rate": 84.7,
    "groundtruth_check": {
     "disease": "cholera",
-    "match_pct": 0
+    "match_pct": 80.0,
+    "checks": 5,
+    "passed": 4
    }
   }
  },
