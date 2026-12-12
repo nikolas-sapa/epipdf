@@ -285,7 +285,7 @@ def is_furniture(line):
     ]
     if any(p in lower for p in patterns):
         return True
-    if re.fullmatch(r"week\s+\d+.*", lower):
+    if lower == "week" or re.fullmatch(r"week\s+\d+.*", lower):
         return True
     if re.fullmatch(r"(new|ongoing)\s+events(?:\s*\(\d+\))?", lower):
         return True
@@ -421,6 +421,16 @@ def numeric_cells(line, end_date_match, offsets):
     )
 
 
+def adjusted_country_end(line, base_end):
+    if 0 < base_end < len(line) and line[base_end - 1].isalpha() and line[base_end].isalpha():
+        start = base_end - 1
+        while start > 0 and line[start - 1].isalpha():
+            start -= 1
+        if base_end - start <= 5:
+            return start
+    return base_end
+
+
 def collect_row_lines(lines, anchor_idx, geometry):
     pre = []
     j = anchor_idx - 1
@@ -449,17 +459,27 @@ def collect_row_lines(lines, anchor_idx, geometry):
 
 
 def assemble_row(lines, anchor_idx, geometry):
-    row_line_idxs = collect_row_lines(lines, anchor_idx, geometry)
     anchor = lines[anchor_idx]
+    dates = assign_dates(anchor, geometry["date_centers"])
+    first_date_start = min(m.start() for m in dates.values()) if dates else len(anchor)
+    grade = canonical_grade(anchor[:first_date_start])
+
+    local_geometry = dict(geometry)
+    grade_matches = list(GRADE_RE.finditer(anchor[:first_date_start]))
+    if grade_matches:
+        local_geometry["event_end"] = grade_matches[-1].start()
+
+    row_line_idxs = collect_row_lines(lines, anchor_idx, local_geometry)
     country_end = geometry["country_end"]
-    event_end = geometry["event_end"]
+    event_end = local_geometry["event_end"]
     entries = []
     for idx in row_line_idxs:
         line = lines[idx]
+        line_country_end = adjusted_country_end(line, country_end)
         entries.append({
             "idx": idx,
-            "country": clean_cell_text(line[:country_end]),
-            "event": clean_cell_text(line[country_end:event_end]),
+            "country": clean_cell_text(line[:line_country_end]),
+            "event": clean_cell_text(line[line_country_end:event_end]),
         })
 
     country_parts = [(pos, e["country"]) for pos, e in enumerate(entries) if e["country"]]
@@ -494,9 +514,6 @@ def assemble_row(lines, anchor_idx, geometry):
         selected_entries.append(entry)
 
     event = clean_cell_text(" ".join(e["event"] for e in selected_entries if e["event"]))
-    dates = assign_dates(anchor, geometry["date_centers"])
-    first_date_start = min(m.start() for m in dates.values()) if dates else len(anchor)
-    grade = canonical_grade(anchor[:first_date_start])
 
     total_cell, confirmed_cell, deaths_cell = numeric_cells(anchor, dates.get(2), geometry["numeric_offsets"])
     total, total_state = parse_int_cell(total_cell)

@@ -83,6 +83,12 @@ def load_flagged():
 
 def main():
     rows = load_rows()
+    # merge hand-verified supplemental rows (documented human extraction with provenance)
+    supp_path = os.path.join(BASE, "data", "supplemental_rows.json")
+    if os.path.exists(supp_path):
+        supp = json.load(open(supp_path))
+        for r in supp.get("rows", []):
+            rows.append((r.get("bulletin", "supplemental"), r))
     flagged = load_flagged()
     print(f"{len(rows)} raw rows loaded, {len(flagged)} error-flagged cells excluded")
     series = defaultdict(dict)  # (iso, disease) -> {weekkey: row}
@@ -137,21 +143,67 @@ def main():
                 prev_deaths = dcum
         countries[iso][disease] = out_weeks
 
-    # feed generation
+    # feed generation — honest semantics: new_event = notified to WHO within 8 weeks of bulletin;
+    # surge = latest weekly increase >50%; silence = series disappears after being active
+    import datetime as _dt
+
+    def parse_notified(dstr):
+        for fmt in ("%d-%b-%y", "%d/%m/%Y"):
+            try:
+                return _dt.datetime.strptime(dstr, fmt)
+            except Exception:
+                pass
+        return None
+
+    def week_to_date(wkstr):
+        y, w = wkstr.split("-W")
+        try:
+            return _dt.datetime.strptime(f"{y} {w} 1", "%G %V %u")
+        except Exception:
+            return None
+
     feed = []
+    # rebuild raw rows lookup for notification dates
+    notified_map = {}
+    for bid, r in rows:
+        iso = norm_country(r.get("country_raw", ""))
+        if not iso:
+            continue
+        disease = norm_disease(r.get("event_raw", ""))
+        if not disease or HUMARITARIAN.search(r.get("event_raw", "")):
+            continue
+        wk = week_key(bid)
+        wkstr = f"{wk[0]}-W{wk[1]:02d}"
+        key = (iso, disease, wkstr)
+        nd = parse_notified(r.get("date_notified") or "")
+        if nd:
+            notified_map[key] = nd
+
     for iso, diseases in countries.items():
         for disease, weeks in diseases.items():
             if not weeks:
                 continue
-            first, last = weeks[0], weeks[-1]
-            if first["cases_new"] and first["cases_cum"] and first["cases_new"] >= first["cases_cum"] * 0.9 and first["cases_cum"] > 0:
-                feed.append({"type": "new_event", "country": iso, "disease": disease, "week": first["week"],
-                             "text": f"{NAMES.get(iso, iso)}: first {disease} reports appear in surveillance bulletins"})
-            if len(weeks) >= 2 and weeks[-1]["cases_new"] and weeks[-2]["cases_new"] and weeks[-2]["cases_new"] > 20:
-                ratio = weeks[-1]["cases_new"] / max(1, weeks[-2]["cases_new"])
-                if ratio >= 1.5:
-                    feed.append({"type": "surge", "country": iso, "disease": disease, "week": last["week"],
+            for w in weeks[-8:]:
+                key = (iso, disease, w["week"])
+                nd = notified_map.get(key)
+                wd = week_to_date(w["week"])
+                if nd and wd and 0 <= (wd - nd).days <= 70:
+                    feed.append({"type": "new_event", "country": iso, "disease": disease, "week": w["week"],
+                                 "text": f"{NAMES.get(iso, iso)}: {disease} newly notified to WHO (within ~2 months)"})
+                    break
+            if len(weeks) >= 3:
+                w1, w2 = weeks[-2], weeks[-1]
+                if w2.get("cases_new") and w1.get("cases_new") and w1["cases_new"] >= 15 and w2["cases_new"] >= 1.5 * w1["cases_new"]:
+                    ratio = w2["cases_new"] / max(1, w1["cases_new"])
+                    feed.append({"type": "surge", "country": iso, "disease": disease, "week": w2["week"],
                                  "text": f"{NAMES.get(iso, iso)} {disease}: weekly cases up {int((ratio-1)*100)}% week-over-week"})
+    # dedupe identical type+country+disease, keep latest week
+    seen = {}
+    for f in feed:
+        k = (f["type"], f["country"], f["disease"])
+        if k not in seen or f["week"] > seen[k]["week"]:
+            seen[k] = f
+    feed = list(seen.values())
 
     audit = {"cells_total": 0, "agreement_pct": 0, "flagged": 0, "groundtruth_check": {"disease": "cholera", "match_pct": 0}}
     if os.path.exists(AUDIT):

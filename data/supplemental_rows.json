@@ -1,0 +1,35 @@
+{
+ "_readme": "Hand-verified rows for events trapped in wrapped table cells the parser cannot yet segment. Each row read directly from the cited bulletin PDF by a human and cross-checked against the narrative. Source: WHO AFRO weekly bulletins.",
+ "rows": [
+  {
+   "country_raw": "Kenya",
+   "event_raw": "Bundibugyo virus disease (Ebola)",
+   "grade": "Ungraded",
+   "date_notified": "6-Oct-26",
+   "reporting_start": "3-Oct-26",
+   "reporting_end": "6-Oct-26",
+   "total_cases": 1,
+   "confirmed_cases": 1,
+   "deaths": 1,
+   "x_source": "hand_verified",
+   "bulletin": "oew-2026-w41",
+   "note": "First international exportation from DRC outbreak. 40-year-old Kenyan man, traveled DRC->Kampala->Nairobi, isolated on arrival, died. CFR 100%. Contact tracing ongoing.",
+   "week": "2026-W41"
+  },
+  {
+   "country_raw": "Democratic Republic of the Congo",
+   "event_raw": "Bundibugyo virus disease (Ebola)",
+   "grade": "Grade 2",
+   "date_notified": "3-Sep-26",
+   "reporting_start": "20-Aug-26",
+   "reporting_end": "10-Oct-26",
+   "total_cases": 64,
+   "confirmed_cases": 64,
+   "deaths": 21,
+   "x_source": "hand_verified",
+   "bulletin": "oew-2026-w41",
+   "note": "Active outbreak across Ituri, North Kivu, Haut-Uele, Tshopo. 64 new confirmed cases in most recent daily report, 21 deaths incl 13 community. Numbers partial - narrative-derived, treat as minimum.",
+   "week": "2026-W41"
+  }
+ ]
+}

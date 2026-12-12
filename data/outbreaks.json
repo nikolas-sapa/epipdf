@@ -1,17 +1,17 @@
 {
  "meta": {
-  "generated": "2026-12-12T20:15:36.889361Z",
+  "generated": "2026-12-12T20:22:03.782367Z",
   "bulletins_processed": 110,
   "audit": {
-   "cells_total": 22962,
-   "agreement_pct": 55.84,
-   "flagged": 2666,
-   "pass_rate": 84.7,
+   "cells_total": 25474,
+   "agreement_pct": 0.0,
+   "flagged": 1688,
+   "pass_rate": 94.8,
    "groundtruth_check": {
     "disease": "cholera",
-    "match_pct": 80.0,
-    "checks": 5,
-    "passed": 4
+    "match_pct": 75.0,
+    "checks": 8,
+    "passed": 6
    }
   }
  },
@@ -15461,6 +15461,24 @@
        "sources": [
         {
          "bulletin": "oew-2024-w42",
+         "page": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "disease": "ebola",
+     "weeks": [
+      {
+       "week": "2026-W41",
+       "cases_new": 64,
+       "cases_cum": 64,
+       "deaths_new": 21,
+       "deaths_cum": 21,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w41",
          "page": null
         }
        ]
@@ -35177,6 +35195,24 @@
        "sources": [
         {
          "bulletin": "oew-2026-w38",
+         "page": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "disease": "ebola",
+     "weeks": [
+      {
+       "week": "2026-W41",
+       "cases_new": 1,
+       "cases_cum": 1,
+       "deaths_new": 1,
+       "deaths_cum": 1,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w41",
          "page": null
         }
        ]
@@ -93214,353 +93250,353 @@
  "feed": [
   {
    "type": "new_event",
+   "country": "COD",
+   "disease": "ebola",
+   "week": "2026-W41",
+   "text": "DR Congo: ebola newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
    "country": "LSO",
    "disease": "measles",
+   "week": "2026-W40",
+   "text": "Lesotho: measles newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "KEN",
+   "disease": "cholera",
    "week": "2026-W39",
-   "text": "Lesotho: first measles reports appear in surveillance bulletins"
+   "text": "Kenya: cholera newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "ZMB",
+   "disease": "cholera",
+   "week": "2026-W39",
+   "text": "Zambia: cholera newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "GHA",
    "disease": "yellow fever",
-   "week": "2026-W37",
-   "text": "Ghana: first yellow fever reports appear in surveillance bulletins"
+   "week": "2026-W38",
+   "text": "Ghana: yellow fever newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "TCD",
+   "disease": "cholera",
+   "week": "2026-W34",
+   "text": "Chad: cholera newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "SEN",
    "disease": "diphtheria",
-   "week": "2026-W33",
-   "text": "Senegal: first diphtheria reports appear in surveillance bulletins"
+   "week": "2026-W34",
+   "text": "Senegal: diphtheria newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
-   "country": "NER",
-   "disease": "hepatitis",
-   "week": "2026-W31",
-   "text": "Niger: first hepatitis reports appear in surveillance bulletins"
+   "country": "ZAF",
+   "disease": "cholera",
+   "week": "2026-W34",
+   "text": "South Africa: cholera newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
-   "country": "SYC",
-   "disease": "chikungunya",
-   "week": "2026-W30",
-   "text": "Seychelles: first chikungunya reports appear in surveillance bulletins"
+   "country": "RWA",
+   "disease": "cholera",
+   "week": "2026-W34",
+   "text": "Rwanda: cholera newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "SLE",
+   "disease": "lassa fever",
+   "week": "2026-W12",
+   "text": "Sierra Leone: lassa fever newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "SLE",
+   "disease": "dengue",
+   "week": "2026-W12",
+   "text": "Sierra Leone: dengue newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "LBR",
    "disease": "dengue",
    "week": "2026-W11",
-   "text": "Liberia: first dengue reports appear in surveillance bulletins"
+   "text": "Liberia: dengue newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
-   "country": "SLE",
-   "disease": "dengue",
-   "week": "2026-W11",
-   "text": "Sierra Leone: first dengue reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "MLI",
-   "disease": "mpox",
+   "country": "BFA",
+   "disease": "measles",
    "week": "2026-W07",
-   "text": "Mali: first mpox reports appear in surveillance bulletins"
+   "text": "Burkina Faso: measles newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "MDG",
    "disease": "chikungunya",
-   "week": "2026-W06",
-   "text": "Madagascar: first chikungunya reports appear in surveillance bulletins"
+   "week": "2026-W07",
+   "text": "Madagascar: chikungunya newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "MWI",
+   "disease": "cholera",
+   "week": "2026-W05",
+   "text": "Malawi: cholera newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "MWI",
+   "disease": "polio",
+   "week": "2026-W05",
+   "text": "Malawi: polio newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "ZWE",
+   "disease": "cholera",
+   "week": "2026-W05",
+   "text": "Zimbabwe: cholera newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "COM",
    "disease": "mpox",
-   "week": "2026-W04",
-   "text": "Comoros: first mpox reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "MLI",
-   "disease": "diphtheria",
-   "week": "2026-W03",
-   "text": "Mali: first diphtheria reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "MRT",
-   "disease": "rift valley fever",
-   "week": "2026-W01",
-   "text": "Mauritania: first rift valley fever reports appear in surveillance bulletins"
+   "week": "2026-W05",
+   "text": "Comoros: mpox newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "MDG",
    "disease": "mpox",
-   "week": "2026-W01",
-   "text": "Madagascar: first mpox reports appear in surveillance bulletins"
+   "week": "2026-W05",
+   "text": "Madagascar: mpox newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
-   "country": "AGO",
+   "country": "NAM",
+   "disease": "malaria",
+   "week": "2026-W05",
+   "text": "Namibia: malaria newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "BDI",
    "disease": "measles",
-   "week": "2025-W36",
-   "text": "Angola: first measles reports appear in surveillance bulletins"
+   "week": "2026-W04",
+   "text": "Burundi: measles newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
-   "country": "SEN",
-   "disease": "mpox",
-   "week": "2025-W32",
-   "text": "Senegal: first mpox reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "TCD",
-   "disease": "cholera",
-   "week": "2025-W30",
-   "text": "Chad: first cholera reports appear in surveillance bulletins"
+   "country": "NGA",
+   "disease": "dengue",
+   "week": "2026-W01",
+   "text": "Nigeria: dengue newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "COG",
    "disease": "cholera",
-   "week": "2025-W30",
-   "text": "Congo: first cholera reports appear in surveillance bulletins"
+   "week": "2025-W35",
+   "text": "Congo: cholera newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "SEN",
+   "disease": "mpox",
+   "week": "2025-W35",
+   "text": "Senegal: mpox newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "GMB",
    "disease": "mpox",
-   "week": "2025-W30",
-   "text": "Gambia: first mpox reports appear in surveillance bulletins"
+   "week": "2025-W31",
+   "text": "Gambia: mpox newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
-   "country": "MOZ",
+   "country": "UGA",
+   "disease": "cholera",
+   "week": "2025-W30",
+   "text": "Uganda: cholera newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "CIV",
+   "disease": "cholera",
+   "week": "2025-W29",
+   "text": "C\u00f4te d'Ivoire: cholera newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "ETH",
    "disease": "mpox",
-   "week": "2025-W28",
-   "text": "Mozambique: first mpox reports appear in surveillance bulletins"
+   "week": "2025-W29",
+   "text": "Ethiopia: mpox newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "MRT",
+   "disease": "dengue",
+   "week": "2025-W29",
+   "text": "Mauritania: dengue newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "AGO",
+   "disease": "yellow fever",
+   "week": "2025-W29",
+   "text": "Angola: yellow fever newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "RWA",
    "disease": "measles",
    "week": "2025-W26",
-   "text": "Rwanda: first measles reports appear in surveillance bulletins"
+   "text": "Rwanda: measles newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "KEN",
+   "disease": "chikungunya",
+   "week": "2025-W24",
+   "text": "Kenya: chikungunya newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "LBR",
    "disease": "yellow fever",
    "week": "2025-W24",
-   "text": "Liberia: first yellow fever reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "MRT",
-   "disease": "dengue",
-   "week": "2025-W24",
-   "text": "Mauritania: first dengue reports appear in surveillance bulletins"
+   "text": "Liberia: yellow fever newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "MOZ",
    "disease": "malaria",
    "week": "2025-W24",
-   "text": "Mozambique: first malaria reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "ZWE",
-   "disease": "malaria",
-   "week": "2025-W24",
-   "text": "Zimbabwe: first malaria reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "CIV",
-   "disease": "cholera",
-   "week": "2025-W23",
-   "text": "C\u00f4te d'Ivoire: first cholera reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "KEN",
-   "disease": "chikungunya",
-   "week": "2025-W23",
-   "text": "Kenya: first chikungunya reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "RWA",
-   "disease": "cholera",
-   "week": "2025-W23",
-   "text": "Rwanda: first cholera reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "AGO",
-   "disease": "yellow fever",
-   "week": "2025-W23",
-   "text": "Angola: first yellow fever reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "ETH",
-   "disease": "mpox",
-   "week": "2025-W22",
-   "text": "Ethiopia: first mpox reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "TGO",
-   "disease": "mpox",
-   "week": "2025-W20",
-   "text": "Togo: first mpox reports appear in surveillance bulletins"
+   "text": "Mozambique: malaria newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "BFA",
    "disease": "zika",
    "week": "2025-W16",
-   "text": "Burkina Faso: first zika reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "MWI",
-   "disease": "mpox",
-   "week": "2025-W16",
-   "text": "Malawi: first mpox reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "UGA",
-   "disease": "cchf",
-   "week": "2025-W13",
-   "text": "Uganda: first cchf reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "MUS",
-   "disease": "chikungunya",
-   "week": "2025-W12",
-   "text": "Mauritius: first chikungunya reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "TZA",
-   "disease": "mpox",
-   "week": "2025-W11",
-   "text": "Tanzania: first mpox reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "NAM",
-   "disease": "cholera",
-   "week": "2025-W11",
-   "text": "Namibia: first cholera reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "TCD",
-   "disease": "diphtheria",
-   "week": "2025-W10",
-   "text": "Chad: first diphtheria reports appear in surveillance bulletins"
+   "text": "Burkina Faso: zika newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "COM",
    "disease": "dengue",
-   "week": "2025-W10",
-   "text": "Comoros: first dengue reports appear in surveillance bulletins"
+   "week": "2025-W16",
+   "text": "Comoros: dengue newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
-   "country": "SLE",
-   "disease": "lassa fever",
-   "week": "2025-W10",
-   "text": "Sierra Leone: first lassa fever reports appear in surveillance bulletins"
+   "country": "SEN",
+   "disease": "rift valley fever",
+   "week": "2025-W14",
+   "text": "Senegal: rift valley fever newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "SEN",
+   "disease": "west nile fever",
+   "week": "2025-W11",
+   "text": "Senegal: west nile fever newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "GHA",
    "disease": "meningitis",
    "week": "2025-W09",
-   "text": "Ghana: first meningitis reports appear in surveillance bulletins"
+   "text": "Ghana: meningitis newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
-   "country": "SSD",
-   "disease": "mpox",
+   "country": "TGO",
+   "disease": "meningitis",
+   "week": "2025-W09",
+   "text": "Togo: meningitis newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "SEN",
+   "disease": "chikungunya",
    "week": "2025-W06",
-   "text": "South Sudan: first mpox reports appear in surveillance bulletins"
+   "text": "Senegal: chikungunya newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "TZA",
    "disease": "marburg",
    "week": "2025-W05",
-   "text": "Tanzania: first marburg reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "SEN",
-   "disease": "rift valley fever",
-   "week": "2025-W04",
-   "text": "Senegal: first rift valley fever reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "ZAF",
-   "disease": "diphtheria",
-   "week": "2025-W04",
-   "text": "South Africa: first diphtheria reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "TGO",
-   "disease": "meningitis",
-   "week": "2025-W04",
-   "text": "Togo: first meningitis reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "UGA",
-   "disease": "rift valley fever",
-   "week": "2025-W04",
-   "text": "Uganda: first rift valley fever reports appear in surveillance bulletins"
+   "text": "Tanzania: marburg newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "AGO",
-   "disease": "cholera",
-   "week": "2025-W04",
-   "text": "Angola: first cholera reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "SLE",
    "disease": "mpox",
    "week": "2025-W04",
-   "text": "Sierra Leone: first mpox reports appear in surveillance bulletins"
-  },
-  {
-   "type": "new_event",
-   "country": "NAM",
-   "disease": "malaria",
-   "week": "2024-W52",
-   "text": "Namibia: first malaria reports appear in surveillance bulletins"
+   "text": "Angola: mpox newly notified to WHO (within ~2 months)"
   },
   {
    "type": "new_event",
    "country": "KEN",
    "disease": "malaria",
    "week": "2024-W51",
-   "text": "Kenya: first malaria reports appear in surveillance bulletins"
+   "text": "Kenya: malaria newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "CMR",
+   "disease": "cholera",
+   "week": "2024-W46",
+   "text": "Cameroon: cholera newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "ZWE",
+   "disease": "mpox",
+   "week": "2024-W46",
+   "text": "Zimbabwe: mpox newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "GIN",
+   "disease": "yellow fever",
+   "week": "2024-W45",
+   "text": "Guinea: yellow fever newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "MWI",
+   "disease": "measles",
+   "week": "2024-W45",
+   "text": "Malawi: measles newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "NER",
+   "disease": "dengue",
+   "week": "2024-W45",
+   "text": "Niger: dengue newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
+   "country": "NER",
+   "disease": "cholera",
+   "week": "2024-W45",
+   "text": "Niger: cholera newly notified to WHO (within ~2 months)"
   }
  ]
 }

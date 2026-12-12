@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T20:15:53Z",
+  "generated_at": "2026-12-12T20:18:12Z",
   "files_processed": 111,
   "rows_total": 12082,
   "cells_total": 25474,
@@ -26742,6 +26742,7 @@
     "groundtruth": {
       "checks": 8,
       "match": 6,
+      "match_pct": 75.0,
       "status": "manual_and_live",
       "live_status": "completed",
       "details": [

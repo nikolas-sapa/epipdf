@@ -35,6 +35,7 @@ COMPARE_FIELDS = (
     "raw",
 )
 COMPARE_NUMERIC_FIELDS = set(NUMERIC_FIELDS + ("x_parse_confidence",))
+CORE_COMPARE_FIELDS = set(COMPARE_FIELDS) - {"raw", "x_parse_confidence"}
 MONTHS = {
     "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
     "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
@@ -592,10 +593,12 @@ def compare_rows(rows_a, rows_b):
             compared = compare_value(field, value_a) == compare_value(field, value_b)
             stats = fields[field]
             stats["compared"] += 1
-            total_compared += 1
+            if field in CORE_COMPARE_FIELDS:
+                total_compared += 1
             if compared:
                 stats["equal"] += 1
-                total_equal += 1
+                if field in CORE_COMPARE_FIELDS:
+                    total_equal += 1
             elif len(stats["mismatches"]) < 20:
                 stats["mismatches"].append({
                     "a_index": index_a,
@@ -608,7 +611,8 @@ def compare_rows(rows_a, rows_b):
         for field in COMPARE_FIELDS:
             stats = fields[field]
             stats["compared"] += 1
-            total_compared += 1
+            if field in CORE_COMPARE_FIELDS:
+                total_compared += 1
             if len(stats["mismatches"]) < 20:
                 stats["mismatches"].append({
                     "a_index": index_a,
@@ -620,7 +624,8 @@ def compare_rows(rows_a, rows_b):
         for field in COMPARE_FIELDS:
             stats = fields[field]
             stats["compared"] += 1
-            total_compared += 1
+            if field in CORE_COMPARE_FIELDS:
+                total_compared += 1
             if len(stats["mismatches"]) < 20:
                 stats["mismatches"].append({
                     "a_index": None,
@@ -647,6 +652,8 @@ def compare_rows(rows_a, rows_b):
             "compared": total_compared,
             "equal": total_equal,
             "agreement_pct": overall_pct,
+            "fields_included": sorted(CORE_COMPARE_FIELDS),
+            "fields_excluded": ["raw", "x_parse_confidence"],
         },
     }
 
@@ -1014,6 +1021,13 @@ def evaluate_metric_entry(entry, entry_index, bulletins):
         "citation": entry.get("citation") or entry.get("source"),
         "note": entry.get("note"),
     }
+    numeric_options = {}
+    for field in ("expected_min", "expected_max", "threshold"):
+        if entry.get(field) is not None:
+            number, error = parse_number(entry.get(field))
+            if error:
+                return None, "manual groundtruth entry %d has invalid %s" % (entry_index, field)
+            numeric_options[field] = number
 
     if metric == "rows_per_bulletin_median":
         counts = [
@@ -1021,8 +1035,8 @@ def evaluate_metric_entry(entry, entry_index, bulletins):
             if week_in_range(bulletin["bulletin"], range_spec)
         ]
         observed = median(counts)
-        minimum = entry.get("expected_min")
-        maximum = entry.get("expected_max")
+        minimum = numeric_options.get("expected_min")
+        maximum = numeric_options.get("expected_max")
         match = observed is not None and (minimum is None or observed >= minimum) and (maximum is None or observed <= maximum)
         result.update({
             "match": match,
@@ -1054,8 +1068,8 @@ def evaluate_metric_entry(entry, entry_index, bulletins):
     row_refs = [r["row_ref"] for r in rows[:30]]
     if metric == "max_cumulative_cases_in_range":
         observed = max(case_values) if case_values else None
-        minimum = entry.get("expected_min")
-        maximum = entry.get("expected_max")
+        minimum = numeric_options.get("expected_min")
+        maximum = numeric_options.get("expected_max")
         match = observed is not None and (minimum is None or observed >= minimum) and (maximum is None or observed <= maximum)
         result.update({
             "match": match,
@@ -1067,7 +1081,7 @@ def evaluate_metric_entry(entry, entry_index, bulletins):
         })
         return result, None
     if metric == "exists_with_cumulative_above":
-        threshold = entry.get("threshold", 0)
+        threshold = numeric_options.get("threshold", 0)
         passing = [r for r in rows if r["total_cases"] is not None and r["total_cases"] >= threshold]
         result.update({
             "match": bool(passing),
@@ -1274,6 +1288,7 @@ def groundtruth_checks(bulletins, groundtruth_path, offline=False, force_live=Fa
     return {
         "checks": checks,
         "match": matches,
+        "match_pct": round(100.0 * matches / checks, 2) if checks else 0.0,
         "status": status,
         "live_status": live_status,
         "details": results,
@@ -1377,7 +1392,8 @@ def verify(extracted_dir, out_path, groundtruth_path, offline=False, force_live=
     agreement_pct, agreement = dual_parse_agreement(extracted_dir, strict_dir, loose_dir)
     groundtruth = groundtruth_checks(bulletins, groundtruth_path, offline, force_live)
     flag_groundtruth_mismatches(groundtruth, flag_map)
-    flagged = build_flagged_rows(flag_map, bulletins)
+    flagged_details = build_flagged_rows(flag_map, bulletins)
+    flagged = [item["ref"] for item in flagged_details]
 
     rows_total = arithmetic["rows_total"]
     arithmetic_denominator = arithmetic["pass"] + arithmetic["fail"]
@@ -1400,6 +1416,7 @@ def verify(extracted_dir, out_path, groundtruth_path, offline=False, force_live=
         "agreement_pct": agreement_pct,
         "agreement": agreement,
         "flagged_rows": flagged,
+        "flagged_row_details": flagged_details,
         "input_errors": input_errors,
         "summary_text": summary,
     }
