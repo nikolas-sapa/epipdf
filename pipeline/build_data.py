@@ -34,6 +34,10 @@ DISEASE_MAP = [
  (r"chikungunya", "chikungunya"), (r"influenza|flu\b", "influenza"), (r"diphtheria", "diphtheria"),
  (r"hepatitis", "hepatitis"), (r"shigell", "shigellosis"), (r"rotavirus", "rotavirus"),
  (r"leishmaniasis", "leishmaniasis"), (r"pertussis|whooping", "pertussis"), (r"tetanus", "tetanus"),
+ (r"leptospirosis", "leptospirosis"), (r"dysentery", "dysentery"), (r"cutaneous ulcer|buruli", "buruli ulcer"),
+ (r"MVD\b", "marburg"), (r"heavy metal", "heavy metal poisoning"), (r"undetermined", "undiagnosed illness"),
+ (r"varicella|chickenpox", "varicella"), (r"mumps", "mumps"), (r"rubella", "rubella"), (r"norovirus", "norovirus"),
+ (r"salmonell", "salmonellosis"), (r"e\. ?coli|escherichia", "e. coli"), (r"scabies", "scabies"),
  (r"crimen|crimean|cchf", "cchf"), (r"west nile", "west nile fever"), (r"ors\b|unknown", "unknown illness"),
 ]
 HUMARITARIAN = re.compile(r"umanitaria|crisis|flood|drought|food insecurity|displacement|cyclone|earthquake|conflict|sudan|sahel|impact of", re.I)

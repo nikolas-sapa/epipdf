@@ -412,7 +412,7 @@ def numeric_cells(line, end_date_match, offsets):
         offset = (start + end) / 2 - date_center
         distances = [abs(offset - expected) for expected in offsets]
         col = min(range(4), key=lambda k: distances[k])
-        if distances[col] <= 6.0 and (col not in assigned or distances[col] < assigned[col][1]):
+        if distances[col] <= 7.5 and (col not in assigned or distances[col] < assigned[col][1]):
             assigned[col] = (text, distances[col])
     return (
         assigned.get(0, ("", 0))[0],

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-12T20:22:03.782367Z",
+  "generated": "2026-12-12T20:24:14.565644Z",
   "bulletins_processed": 110,
   "audit": {
    "cells_total": 25474,
@@ -49027,6 +49027,232 @@
      ]
     },
     {
+     "disease": "leptospirosis",
+     "weeks": [
+      {
+       "week": "2024-W18",
+       "cases_new": 24,
+       "cases_cum": 24,
+       "deaths_new": 20,
+       "deaths_cum": 20,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w18",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W19",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 20,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w19",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W20",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 20,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w20",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W21",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 20,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w21",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W22",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 20,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w22",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W23",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 20,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w23",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W24",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 20,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w24",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W25",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w25",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W26",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w26",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W27",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w27",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W28",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w28",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W29",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w29",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W30",
+       "cases_new": 31,
+       "cases_cum": 55,
+       "deaths_new": 0,
+       "deaths_cum": 9,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w30",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W31",
+       "cases_new": 0,
+       "cases_cum": 55,
+       "deaths_new": 0,
+       "deaths_cum": 9,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w31",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W32",
+       "cases_new": 0,
+       "cases_cum": 55,
+       "deaths_new": 0,
+       "deaths_cum": 9,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w32",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W33",
+       "cases_new": 0,
+       "cases_cum": 55,
+       "deaths_new": 0,
+       "deaths_cum": 9,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w33",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W34",
+       "cases_new": 0,
+       "cases_cum": 55,
+       "deaths_new": 0,
+       "deaths_cum": 9,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w34",
+         "page": null
+        }
+       ]
+      }
+     ]
+    },
+    {
      "disease": "mpox",
      "weeks": [
       {
@@ -54918,6 +55144,310 @@
      ]
     },
     {
+     "disease": "heavy metal poisoning",
+     "weeks": [
+      {
+       "week": "2024-W24",
+       "cases_new": 24,
+       "cases_cum": 24,
+       "deaths_new": 14,
+       "deaths_cum": 14,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w24",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W25",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 14,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w25",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W26",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 14,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w26",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W27",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 14,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w27",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W28",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 14,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w28",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W29",
+       "cases_new": 0,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 14,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w29",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W30",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w30",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W31",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w31",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W32",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w32",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W33",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w33",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W34",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w34",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W35",
+       "cases_new": 10,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 14,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w35",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W36",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w36",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W37",
+       "cases_new": 10,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 14,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w37",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W38",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w38",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W39",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w39",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W40",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w40",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W41",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w41",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W43",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w43",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W44",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w44",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W45",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w45",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W46",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w46",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W47",
+       "cases_new": 0,
+       "cases_cum": 14,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w47",
+         "page": null
+        }
+       ]
+      }
+     ]
+    },
+    {
      "disease": "hepatitis",
      "weeks": [
       {
@@ -56655,6 +57185,310 @@
        "sources": [
         {
          "bulletin": "oew-2026-w30",
+         "page": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "disease": "undiagnosed illness",
+     "weeks": [
+      {
+       "week": "2025-W15",
+       "cases_new": 253,
+       "cases_cum": 253,
+       "deaths_new": 8,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w15",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W16",
+       "cases_new": 0,
+       "cases_cum": 253,
+       "deaths_new": 0,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w16",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W17",
+       "cases_new": 0,
+       "cases_cum": 253,
+       "deaths_new": 0,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w17",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W18",
+       "cases_new": 0,
+       "cases_cum": 253,
+       "deaths_new": 0,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w18",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W19",
+       "cases_new": 0,
+       "cases_cum": 253,
+       "deaths_new": 0,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w19",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W20",
+       "cases_new": 0,
+       "cases_cum": 253,
+       "deaths_new": 0,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w20",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W21",
+       "cases_new": 0,
+       "cases_cum": 253,
+       "deaths_new": 0,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w21",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W22",
+       "cases_new": 0,
+       "cases_cum": 253,
+       "deaths_new": 0,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w22",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W23",
+       "cases_new": 93,
+       "cases_cum": 346,
+       "deaths_new": 2,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w23",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W24",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w24",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W25",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w25",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W26",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w26",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W27",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w27",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W28",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w28",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W29",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w29",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W30",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w30",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W31",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w31",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W32",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w32",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W33",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w33",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W34",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w34",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W35",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w35",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W36",
+       "cases_new": 0,
+       "cases_cum": 346,
+       "deaths_new": 0,
+       "deaths_cum": 10,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w36",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W37",
+       "cases_new": 0,
+       "cases_cum": 253,
+       "deaths_new": 0,
+       "deaths_cum": 8,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w37",
          "page": null
         }
        ]
@@ -63752,6 +64586,310 @@
        ]
       }
      ]
+    },
+    {
+     "disease": "undiagnosed illness",
+     "weeks": [
+      {
+       "week": "2025-W15",
+       "cases_new": 820,
+       "cases_cum": 820,
+       "deaths_new": 24,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w15",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W16",
+       "cases_new": 0,
+       "cases_cum": 820,
+       "deaths_new": 0,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w16",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W17",
+       "cases_new": 0,
+       "cases_cum": 820,
+       "deaths_new": 0,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w17",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W18",
+       "cases_new": 0,
+       "cases_cum": 820,
+       "deaths_new": 0,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w18",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W19",
+       "cases_new": 0,
+       "cases_cum": 820,
+       "deaths_new": 0,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w19",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W20",
+       "cases_new": 0,
+       "cases_cum": 820,
+       "deaths_new": 0,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w20",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W21",
+       "cases_new": 0,
+       "cases_cum": 820,
+       "deaths_new": 0,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w21",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W22",
+       "cases_new": 0,
+       "cases_cum": 820,
+       "deaths_new": 0,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w22",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W23",
+       "cases_new": 0,
+       "cases_cum": 1,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w23",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W24",
+       "cases_new": 0,
+       "cases_cum": 1,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w24",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W25",
+       "cases_new": 29,
+       "cases_cum": 30,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w25",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W26",
+       "cases_new": 0,
+       "cases_cum": 30,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w26",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W27",
+       "cases_new": 0,
+       "cases_cum": 30,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w27",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W28",
+       "cases_new": 92,
+       "cases_cum": 122,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w28",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W29",
+       "cases_new": 0,
+       "cases_cum": 122,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w29",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W30",
+       "cases_new": 0,
+       "cases_cum": 2,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w30",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W31",
+       "cases_new": 120,
+       "cases_cum": 122,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w31",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W32",
+       "cases_new": 0,
+       "cases_cum": 122,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w32",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W33",
+       "cases_new": 0,
+       "cases_cum": 122,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w33",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W34",
+       "cases_new": 0,
+       "cases_cum": 122,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w34",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W35",
+       "cases_new": 0,
+       "cases_cum": 122,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w35",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W36",
+       "cases_new": 0,
+       "cases_cum": 122,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w36",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2025-W37",
+       "cases_new": 698,
+       "cases_cum": 820,
+       "deaths_new": 0,
+       "deaths_cum": 24,
+       "sources": [
+        {
+         "bulletin": "oew-2025-w37",
+         "page": null
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -69116,6 +70254,167 @@
    "iso3": "SLE",
    "name": "Sierra Leone",
    "diseases": [
+    {
+     "disease": "buruli ulcer",
+     "weeks": [
+      {
+       "week": "2026-W01",
+       "cases_new": 303,
+       "cases_cum": 303,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w01",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W02",
+       "cases_new": 75,
+       "cases_cum": 378,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w02",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W03",
+       "cases_new": 8,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w03",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W04",
+       "cases_new": 0,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w04",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W05",
+       "cases_new": 0,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w05",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W06",
+       "cases_new": 0,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w06",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W07",
+       "cases_new": 0,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w07",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W08",
+       "cases_new": 0,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w08",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W09",
+       "cases_new": 0,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w09",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W10",
+       "cases_new": 0,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w10",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W11",
+       "cases_new": 0,
+       "cases_cum": 386,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w11",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W12",
+       "cases_new": 68,
+       "cases_cum": 454,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w12",
+         "page": null
+        }
+       ]
+      }
+     ]
+    },
     {
      "disease": "covid-19",
      "weeks": [
@@ -92845,6 +94144,180 @@
      ]
     },
     {
+     "disease": "dysentery",
+     "weeks": [
+      {
+       "week": "2024-W37",
+       "cases_new": 24,
+       "cases_cum": 24,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w37",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W39",
+       "cases_new": 482,
+       "cases_cum": 506,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w39",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W40",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": null,
+       "deaths_cum": null,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w40",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W41",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w41",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W43",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w43",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W44",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w44",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W45",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w45",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W46",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w46",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W47",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w47",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W48",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w48",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W49",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w49",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W51",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w51",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2024-W52",
+       "cases_new": 0,
+       "cases_cum": 506,
+       "deaths_new": 0,
+       "deaths_cum": 0,
+       "sources": [
+        {
+         "bulletin": "oew-2024-w52",
+         "page": null
+        }
+       ]
+      }
+     ]
+    },
+    {
      "disease": "malaria",
      "weeks": [
       {
@@ -93390,6 +94863,13 @@
   },
   {
    "type": "new_event",
+   "country": "SLE",
+   "disease": "buruli ulcer",
+   "week": "2026-W05",
+   "text": "Sierra Leone: buruli ulcer newly notified to WHO (within ~2 months)"
+  },
+  {
+   "type": "new_event",
    "country": "BDI",
    "disease": "measles",
    "week": "2026-W04",
@@ -93590,13 +95070,6 @@
    "disease": "dengue",
    "week": "2024-W45",
    "text": "Niger: dengue newly notified to WHO (within ~2 months)"
-  },
-  {
-   "type": "new_event",
-   "country": "NER",
-   "disease": "cholera",
-   "week": "2024-W45",
-   "text": "Niger: cholera newly notified to WHO (within ~2 months)"
   }
  ]
 }
