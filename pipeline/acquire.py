@@ -56,12 +56,18 @@ def enumerate_bulletins():
     return items
 
 def find_pdf_bitstream(uuid):
-    data = get_json(f"{API}/core/items/{uuid}/bitstreams?size=20")
-    if not data:
+    bundles = get_json(f"{API}/core/items/{uuid}/bundles")
+    if not bundles:
         return None
-    for bs in data.get("_embedded", {}).get("bitstreams", []):
-        if bs.get("name", "").lower().endswith(".pdf"):
-            return bs.get("uuid"), bs.get("name")
+    for b in bundles.get("_embedded", {}).get("bundles", []):
+        if b.get("name") != "ORIGINAL":
+            continue
+        bs = get_json(f"{API}/core/bundles/{b['uuid']}/bitstreams")
+        if not bs:
+            continue
+        for s in bs.get("_embedded", {}).get("bitstreams", []):
+            if s.get("name", "").lower().endswith(".pdf"):
+                return s.get("uuid"), s.get("name")
     return None
 
 def download(bs_uuid, dest):
