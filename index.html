@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EpiPDF — Africa's outbreak data, after the headlines</title>
+    <meta name="description" content="Verified outbreak intelligence reconstructed from WHO AFRO weekly bulletins.">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/500.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/700.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="EpiPDF home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M6 8.5C6 6.6 7.6 5 9.5 5h13C24.4 5 26 6.6 26 8.5v15c0 1.9-1.6 3.5-3.5 3.5h-13C7.6 27 6 25.4 6 23.5v-15Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 11h10M11 16h6M11 21h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>EpiPDF</span>
+      </a>
+      <nav class="topnav" aria-label="Dashboard sections">
+        <a href="#verification">Verification</a>
+        <a href="#map-section">Map</a>
+        <a href="#ghana-spotlight">Ghana</a>
+        <a href="#weekly-feed">Feed</a>
+      </nav>
+      <div class="dataset-pill" id="dataset-status">
+        <span class="status-dot is-loading" aria-hidden="true"></span>
+        <span>Loading dataset</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="data-error hidden" id="data-error" role="alert">
+        <strong>Outbreak dataset unavailable.</strong>
+        <span>Expected <code>data/outbreaks.json</code>. Serve this folder over HTTP, then reload.</span>
+      </div>
+
+      <section class="hero section-shell" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-pulse" aria-hidden="true"></span>
+            Blind Spot Hackathon · 24 hour build
+          </div>
+          <h1 id="page-title">Africa's outbreak data, <span>after the headlines</span>.</h1>
+          <p class="hero-lede">
+            EpiPDF reconstructs weekly outbreak curves from WHO AFRO PDF bulletins, verifies every extracted cell twice, and keeps the provenance attached to each number.
+          </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button button-primary" href="#map-section">Explore outbreak map</a>
+            <a class="button button-secondary" href="#ghana-spotlight">View Ghana reconstruction</a>
+          </div>
+          <dl class="hero-stats" aria-label="Dataset summary">
+            <div>
+              <dt>Countries</dt>
+              <dd id="summary-countries">—</dd>
+            </div>
+            <div>
+              <dt>Diseases</dt>
+              <dd id="summary-diseases">—</dd>
+            </div>
+            <div>
+              <dt>Latest week</dt>
+              <dd id="summary-week">—</dd>
+            </div>
+          </dl>
+        </div>
+
+        <section class="verification-panel" id="verification" aria-labelledby="verification-title">
+          <div class="panel-glow" aria-hidden="true"></div>
+          <div class="verification-head">
+            <div class="shield-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 3.8 26 7.6v7.2c0 6.1-4 10.3-10 13.4C10 25.1 6 20.9 6 14.8V7.6l10-3.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="m11.5 15.8 3.1 3.1 5.9-6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="section-kicker">Verification layer</p>
+              <h2 id="verification-title">Trust the curve.</h2>
+            </div>
+            <span class="trust-pill">Dual-pass audit</span>
+          </div>
+          <p class="verification-copy">Every number extracted twice independently; disagreements excluded.</p>
+
+          <div class="audit-grid">
+            <article class="audit-card agreement-card">
+              <div class="agreement-ring" id="agreement-ring">
+                <div>
+                  <strong id="audit-agreement">—</strong>
+                  <span>agreement</span>
+                </div>
+              </div>
+              <p>dual-pass extraction agreement</p>
+            </article>
+            <article class="audit-card">
+              <span class="audit-value" id="audit-cells">—</span>
+              <span class="audit-label">cells verified</span>
+            </article>
+            <article class="audit-card">
+              <span class="audit-value" id="audit-flagged">—</span>
+              <span class="audit-label">flagged for review</span>
+            </article>
+            <article class="audit-card audit-card-wide">
+              <span class="audit-value" id="audit-groundtruth">—</span>
+              <span class="audit-label" id="audit-groundtruth-label">ground-truth check</span>
+            </article>
+          </div>
+
+          <div class="verification-footer">
+            <span id="audit-bulletins">Bulletins processed: —</span>
+            <span id="audit-generated">Generated: —</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="map-section section-shell" id="map-section" aria-labelledby="map-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Live reconstruction</p>
+            <h2 id="map-title">Outbreak intensity across Africa</h2>
+          </div>
+          <p>Choropleth uses the latest reported week for each disease series, summed by country on a log scale.</p>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-card">
+            <div class="map-toolbar">
+              <div>
+                <strong>Weekly new cases</strong>
+                <span id="map-note">Click a country for the disease-level curve.</span>
+              </div>
+              <span class="scale-note">log scale</span>
+            </div>
+            <div class="map-frame">
+              <div id="africa-map" class="africa-map" aria-label="Interactive choropleth map of African outbreak intensity"></div>
+              <div class="map-legend" aria-label="Outbreak intensity legend">
+                <span>Low</span>
+                <div class="legend-gradient" aria-hidden="true"></div>
+                <span>High</span>
+              </div>
+              <div class="map-error hidden" id="map-error" role="alert">
+                <strong>Map geometry unavailable.</strong>
+                <span>Check network access to the GeoJSON CDN, then reload.</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="drilldown-panel" aria-labelledby="drilldown-title">
+            <div class="panel-empty" id="country-empty">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <path d="M20 4.5c6.9 0 12.5 5.5 12.5 12.4 0 8.7-10 17.6-11.7 19a1.2 1.2 0 0 1-1.6 0c-1.7-1.4-11.7-10.3-11.7-19C7.5 10 13.1 4.5 20 4.5Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M20 22.5a5.3 5.3 0 1 0 0-10.6 5.3 5.3 0 0 0 0 10.6Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <h3>Select a country</h3>
+              <p>Click the map to inspect weekly cases, cumulative growth, deaths, and source references.</p>
+            </div>
+
+            <div class="panel-content hidden" id="country-content">
+              <div class="drilldown-head">
+                <div>
+                  <p class="section-kicker">Country drilldown</p>
+                  <h3 id="drilldown-title"><span id="country-name">—</span></h3>
+                </div>
+                <button class="panel-clear" id="clear-selection" type="button">Clear</button>
+              </div>
+
+              <div class="country-stat-grid" aria-label="Selected disease summary">
+                <div>
+                  <span class="stat-label">Latest new cases</span>
+                  <strong id="country-new-cases">—</strong>
+                </div>
+                <div>
+                  <span class="stat-label">Cumulative cases</span>
+                  <strong id="country-cum-cases">—</strong>
+                </div>
+                <div>
+                  <span class="stat-label">Cumulative deaths</span>
+                  <strong id="country-cum-deaths">—</strong>
+                </div>
+              </div>
+
+              <div class="chart-controls">
+                <div class="disease-tabs" id="disease-tabs" role="tablist" aria-label="Disease selector"></div>
+                <label class="deaths-toggle" for="deaths-toggle">
+                  <input type="checkbox" id="deaths-toggle" checked>
+                  <span aria-hidden="true"></span>
+                  Deaths
+                </label>
+              </div>
+
+              <div class="chart-shell">
+                <div id="detail-chart" class="detail-chart" aria-label="Country disease time series"></div>
+              </div>
+              <p class="source-line" id="country-sources">Source references unavailable.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="ghana-section section-shell" id="ghana-spotlight" aria-labelledby="ghana-title">
+        <div class="spotlight-card">
+          <div class="spotlight-copy">
+            <p class="section-kicker">Featured reconstruction</p>
+            <h2 id="ghana-title">Ghana's cholera outbreak, reconstructed</h2>
+            <p class="spotlight-narrative" id="ghana-narrative">Loading Ghana cholera series.</p>
+            <div class="spotlight-stats" aria-label="Ghana cholera summary">
+              <div>
+                <span class="stat-label">Weeks tracked</span>
+                <strong id="ghana-weeks">—</strong>
+              </div>
+              <div>
+                <span class="stat-label">Latest cumulative</span>
+                <strong id="ghana-total">—</strong>
+              </div>
+              <div>
+                <span class="stat-label">Deaths recorded</span>
+                <strong id="ghana-deaths">—</strong>
+              </div>
+            </div>
+            <a class="data-link" href="data/outbreaks.json">Inspect the structured dataset</a>
+          </div>
+          <div class="spotlight-chart-panel">
+            <div class="chart-panel-head">
+              <div>
+                <strong>Weekly incidence and cumulative curve</strong>
+                <span>WHO AFRO bulletin extraction</span>
+              </div>
+              <span class="chart-badge">GHA · cholera</span>
+            </div>
+            <div id="ghana-chart" class="ghana-chart" aria-label="Ghana cholera time series"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feed-section section-shell" id="weekly-feed" aria-labelledby="feed-title">
+        <div class="feed-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="section-kicker">Change detection</p>
+              <h2 id="feed-title">New this week</h2>
+            </div>
+            <p>Signals emitted when bulletin tables change, surge, or go silent.</p>
+          </div>
+          <div class="feed-list" id="feed-list" aria-live="polite">
+            <div class="feed-empty">Loading feed.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="explainer-section section-shell" aria-labelledby="explainer-title">
+        <div class="section-heading compact">
+          <div>
+            <p class="section-kicker">Plain language</p>
+            <h2 id="explainer-title">What these diseases signal</h2>
+          </div>
+        </div>
+        <div class="explainer-strip">
+          <article class="explainer-card cholera">
+            <span class="disease-line" aria-hidden="true"></span>
+            <h3>Cholera</h3>
+            <p>Cholera is a fast-moving bacterial diarrhoeal disease spread through contaminated water. It can kill within hours, yet most deaths are preventable with rapid rehydration and basic care.</p>
+          </article>
+          <article class="explainer-card mpox">
+            <span class="disease-line" aria-hidden="true"></span>
+            <h3>Mpox</h3>
+            <p>Mpox is a viral illness spread through close contact, often causing fever, rash, and lesions. Outbreak tracking depends on careful case confirmation because symptoms can resemble other diseases.</p>
+          </article>
+          <article class="explainer-card measles">
+            <span class="disease-line" aria-hidden="true"></span>
+            <h3>Measles</h3>
+            <p>Measles is one of the most contagious viruses known and thrives where vaccination coverage drops. Even small clusters can signal wider immunity gaps.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Data: WHO AFRO weekly bulletins, extracted and verified. Built in 24h for Blind Spot Hackathon.</p>
+      <p>Boundaries are simplified for visualization and do not imply political endorsement.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
