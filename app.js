@@ -5,10 +5,10 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const TRAILING_WEEKS = 6;
 const FEED_VISIBLE_LIMIT = 8;
 const GEOJSON_SOURCES = [
+  "data/africa.geojson",
   "https://cdn.jsdelivr.net/gh/codeforgermany/click_that_hood@main/public/data/africa.geojson",
   "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson",
-  "https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json",
-  "data/africa.geojson"
+  "https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json"
 ];
 
 const AFRICA_ISO3 = new Set([
@@ -357,14 +357,11 @@ function trailingSeriesWeeks(weeks) {
   const validWeeks = sortedWeeks.filter(week => parseIsoWeek(week.week));
   if (!validWeeks.length) return sortedWeeks.slice(-TRAILING_WEEKS);
 
-  const firstWeek = validWeeks[0]?.week;
   const latestValue = weekSortValue(validWeeks[validWeeks.length - 1].week);
   const windowStart = latestValue - ((TRAILING_WEEKS - 1) * WEEK_MS);
   return validWeeks.filter(week => {
     const value = weekSortValue(week.week);
-    const withinWindow = value >= windowStart && value <= latestValue;
-    const seedLikeBaseline = week.week === firstWeek && week.cases_new !== null && week.cases_new === week.cases_cum;
-    return withinWindow && !seedLikeBaseline;
+    return value >= windowStart && value <= latestValue;
   });
 }
 

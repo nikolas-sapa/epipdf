@@ -218,7 +218,16 @@ code {
 }
 
 .hero-copy {
+  min-width: 0;
   padding-bottom: 16px;
+}
+
+.verification-panel,
+.map-card,
+.drilldown-panel,
+.spotlight-copy,
+.spotlight-chart-panel {
+  min-width: 0;
 }
 
 .eyebrow,
@@ -1211,7 +1220,6 @@ code {
 .feed-list {
   position: relative;
   padding: 8px 14px 14px;
-  scrollbar-color: rgba(0, 107, 255, 0.38) rgba(255, 255, 255, 0.04);
 }
 
 .feed-list.is-truncated::after {
@@ -1468,6 +1476,37 @@ code {
   }
 }
 
+@media (max-width: 1280px) {
+  .hero {
+    gap: 28px;
+  }
+
+  .verification-panel {
+    padding: 23px;
+  }
+
+  .agreement-card {
+    gap: 12px;
+  }
+
+  .agreement-ring {
+    width: 116px;
+  }
+
+  .map-layout {
+    gap: 18px;
+  }
+
+  .panel-content {
+    padding: 20px;
+  }
+
+  .spotlight-card {
+    gap: 22px;
+    padding: 24px;
+  }
+}
+
 @media (max-width: 1120px) {
   .hero {
     grid-template-columns: 1fr;
@@ -1585,9 +1624,11 @@ code {
     grid-template-columns: 10px minmax(0, 1fr);
   }
 
-  .feed-type {
+  .feed-side {
     grid-column: 2;
-    justify-self: start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
   }
 
   .ghana-chart {
