@@ -1,302 +1,249 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EpiPDF — Africa's outbreak data, after the headlines</title>
-    <meta name="description" content="Verified outbreak intelligence reconstructed from WHO AFRO weekly bulletins.">
-    <meta name="theme-color" content="#05070d">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/400.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/500.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/600.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.1/700.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <div class="page-noise" aria-hidden="true"></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EpiPDF — Africa's outbreak record, reconstructed</title>
+  <meta name="description" content="Verified outbreak data reconstructed from WHO AFRO weekly bulletins. Every number carries its source.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif@5.2.6/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif@5.2.6/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif@5.2.6/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.6/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.6/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.6/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.6/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.6/500.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="EpiPDF home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <path d="M6 8.5C6 6.6 7.6 5 9.5 5h13C24.4 5 26 6.6 26 8.5v15c0 1.9-1.6 3.5-3.5 3.5h-13C7.6 27 6 25.4 6 23.5v-15Z" stroke="currentColor" stroke-width="2"/>
-            <path d="M11 11h10M11 16h6M11 21h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span>EpiPDF</span>
-      </a>
-      <nav class="topnav" aria-label="Dashboard sections">
-        <a href="#verification">Verification</a>
-        <a href="#map-section">Map</a>
-        <a href="#ghana-spotlight">Ghana</a>
-        <a href="#weekly-feed">Feed</a>
-      </nav>
-      <div class="dataset-pill" id="dataset-status">
-        <span class="status-dot is-loading" aria-hidden="true"></span>
-        <span>Loading dataset</span>
-      </div>
-    </header>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-rule-top" aria-hidden="true"></div>
+    <div class="masthead-row">
+      <span class="running-head">EpiPDF — outbreak data of record</span>
+      <span class="dateline" id="dateline">Reconstructed through bulletin week —</span>
+    </div>
+    <div class="masthead-title-row">
+      <h1 class="wordmark">EpiPDF</h1>
+      <p class="tagline">Africa's outbreak record,<br>liberated from PDFs.</p>
+    </div>
+    <nav class="masthead-nav" aria-label="Sections">
+      <a href="#lede">The problem</a>
+      <a href="#ledger">Verification</a>
+      <a href="#ghana">Ghana, reconstructed</a>
+      <a href="#atlas">The atlas</a>
+      <a href="#wire">The wire</a>
+      <a href="#method">Method</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <div class="masthead-rule-bottom" aria-hidden="true"></div>
+  </div>
+</header>
 
-    <main id="top">
-      <div class="data-error hidden" id="data-error" role="alert">
-        <strong>Outbreak dataset unavailable.</strong>
-        <span>Expected <code>data/outbreaks.json</code>. Serve this folder over HTTP, then reload.</span>
-      </div>
+<main>
 
-      <section class="hero section-shell" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-pulse" aria-hidden="true"></span>
-            Blind Spot Hackathon · 24 hour build
-          </div>
-          <h1 id="page-title">Africa's outbreak data, <span>after the headlines.</span></h1>
-          <p class="hero-lede">
-            EpiPDF reconstructs weekly outbreak curves from WHO AFRO PDF bulletins, verifies every extracted cell twice, and keeps the provenance attached to each number.
+  <section class="section lede-section" id="lede">
+    <div class="section-inner">
+      <div class="section-label"><span class="section-num">01</span><span class="section-name">The problem</span></div>
+      <div class="lede-grid">
+        <div class="lede-prose">
+          <p class="lede-first">
+            In 2022 and 2023, cholera in Africa was front-page news. Then the cameras left. The dying did not stop: 2024 was worse than the years that made the headlines, with more than two hundred thousand cases and four thousand deaths across the continent<sup class="fnref"><a href="#fn1">1</a></sup> — and the week-by-week record of it exists only as PDF bulletins, some of them scans of printed paper, published by WHO's Africa office and effectively unreadable by machine.<sup class="fnref"><a href="#fn2">2</a></sup>
           </p>
-          <div class="hero-actions" aria-label="Primary actions">
-            <a class="button button-primary" href="#map-section">Explore outbreak map</a>
-            <a class="button button-secondary" href="#ghana-spotlight">View Ghana reconstruction</a>
+          <p>
+            No API serves this data. No public dataset reconstructs a single country's outbreak curve. Anyone — researcher, journalist, ministry, responder — who wants to know how an outbreak actually progressed must hand-copy numbers from over a hundred weekly PDFs. EpiPDF is the missing data layer: an extraction and verification pipeline that reads those bulletins, audits every number it extracts, and publishes the result openly — with the exact source page attached to each figure.
+          </p>
+        </div>
+        <dl class="data-strip" aria-label="Dataset summary">
+          <div class="strip-row"><dt>Bulletins read</dt><dd id="stat-bulletins">—</dd></div>
+          <div class="strip-row"><dt>Countries</dt><dd id="stat-countries">—</dd></div>
+          <div class="strip-row"><dt>Outbreak series</dt><dd id="stat-series">—</dd></div>
+          <div class="strip-row"><dt>Cells verified</dt><dd id="stat-cells">—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ledger-section" id="ledger">
+    <div class="section-inner">
+      <div class="section-label"><span class="section-num">02</span><span class="section-name">The verification ledger</span></div>
+      <h2 class="section-title">We do not ask you to trust it.<br>Here is the audit.</h2>
+      <div class="ledger-grid">
+        <div class="ledger-main">
+          <table class="ledger-table" aria-label="Verification audit results">
+            <thead>
+              <tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col" class="ledger-note-col">Note</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Arithmetic consistency</td>
+                <td class="mono" id="ledger-arith">—</td>
+                <td class="ledger-note">Deaths never exceed cases; confirmed never exceed total.</td>
+              </tr>
+              <tr>
+                <td>Longitudinal consistency</td>
+                <td class="mono" id="ledger-longitudinal">—</td>
+                <td class="ledger-note">Cumulative totals compared week over week; decreases investigated.</td>
+              </tr>
+              <tr>
+                <td>Revisions detected</td>
+                <td class="mono" id="ledger-revisions">—</td>
+                <td class="ledger-note">WHO corrects its own figures; revisions are preserved, not hidden.</td>
+              </tr>
+              <tr>
+                <td>Independent re-extraction agreement</td>
+                <td class="mono" id="ledger-agreement">—</td>
+                <td class="ledger-note">Two independent parsers compared cell by cell; disagreement is diagnostic, not hidden.</td>
+              </tr>
+              <tr>
+                <td>Manual ground-truth checks</td>
+                <td class="mono" id="ledger-groundtruth">—</td>
+                <td class="ledger-note">Hand-verified figures read directly from source PDFs, including Ghana's peak.</td>
+              </tr>
+              <tr>
+                <td>Live WHO cross-check</td>
+                <td class="mono" id="ledger-live">—</td>
+                <td class="ledger-note">Compared against WHO's own cholera dashboard; matches within tolerance, divergences flagged.</td>
+              </tr>
+              <tr>
+                <td>Rows excluded before publication</td>
+                <td class="mono" id="ledger-excluded">—</td>
+                <td class="ledger-note">Every flagged row is removed from public data and listed in the audit.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="ledger-footnote">
+            The verifier itself was tested: synthetic bulletins with deliberately corrupted figures were fed through the pipeline and every planted error was caught. The full audit — including every flagged row — is published at <a href="data/audit.json">data/audit.json</a>.
+          </p>
+        </div>
+        <aside class="ledger-aside">
+          <div class="passrate-block">
+            <span class="passrate-num mono" id="passrate">—</span>
+            <span class="passrate-label">of <span id="passrate-cells">—</span> numeric cells passed verification</span>
           </div>
-          <dl class="hero-stats" aria-label="Dataset summary">
-            <div>
-              <dt>Countries</dt>
-              <dd id="summary-countries">—</dd>
-            </div>
-            <div>
-              <dt>Diseases</dt>
-              <dd id="summary-diseases">—</dd>
-            </div>
-            <div>
-              <dt>Latest week</dt>
-              <dd id="summary-week">—</dd>
-            </div>
+          <div class="silence-block" id="silence-block">
+            <h3 class="aside-title">Detected reporting silences</h3>
+            <p class="aside-copy">When a country stops appearing in the bulletins while its outbreak continues, the numbers freeze — and the world stops hearing anything at all. The pipeline detects these silences. They are themselves data.</p>
+            <p class="silence-count mono" id="silence-count">—</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ghana-section" id="ghana">
+    <div class="section-inner">
+      <div class="section-label"><span class="section-num">03</span><span class="section-name">The reconstruction</span></div>
+      <div class="ghana-grid">
+        <div class="ghana-prose">
+          <h2 class="section-title">Ghana's cholera outbreak, week by week.</h2>
+          <p>
+            In late August 2024, twenty-four suspected cholera cases appeared in Ada, in Ghana's Greater Accra region.<sup class="fnref"><a href="#fn3">3</a></sup> It was a local story, briefly. Then the numbers froze — not because the outbreak stopped, but because reporting did. When the record resumed in 2025, the outbreak exploded: four hundred and seventy-five cases one week, five thousand the next.
+          </p>
+          <p>
+            By its plateau, the outbreak had reached <strong id="ghana-peak-cases">—</strong> recorded cases and <strong id="ghana-peak-deaths">—</strong> deaths.<sup class="fnref"><a href="#fn4">4</a></sup> None of this arc — the silence, the explosion, the plateau — was visible anywhere as data until now. It was spread across forty-three weekly PDFs.
+          </p>
+          <dl class="ghana-facts">
+            <div><dt>Weeks in the record</dt><dd class="mono" id="ghana-weeks-n">—</dd></div>
+            <div><dt>First bulletin</dt><dd class="mono">2024-W43</dd></div>
+            <div><dt>Hand-verified</dt><dd class="mono">peak matches WHO figure</dd></div>
           </dl>
         </div>
+        <figure class="ghana-figure">
+          <figcaption class="figure-cap">
+            <span class="figure-num">Fig. 1</span> Ghana, cholera — cumulative confirmed and suspected cases, August 2024 onward, as reported in WHO AFRO weekly bulletins. The flat segments are reporting silence, not zero transmission.
+          </figcaption>
+          <div id="ghana-chart" class="ghana-chart" role="img" aria-label="Annotated line chart of Ghana cholera cumulative cases"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-        <section class="verification-panel" id="verification" aria-labelledby="verification-title">
-          <div class="panel-glow" aria-hidden="true"></div>
-          <div class="verification-head">
-            <div class="shield-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M16 3.8 26 7.6v7.2c0 6.1-4 10.3-10 13.4C10 25.1 6 20.9 6 14.8V7.6l10-3.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                <path d="m11.5 15.8 3.1 3.1 5.9-6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div>
-              <p class="section-kicker">Verification layer</p>
-              <h2 id="verification-title">Trust the curve.</h2>
-            </div>
-            <span class="trust-pill">Dual-pass audit</span>
-          </div>
-          <p class="verification-copy">Every number extracted twice independently; disagreements excluded.</p>
-
-          <div class="audit-grid">
-            <article class="audit-card agreement-card">
-              <div class="agreement-ring" id="agreement-ring">
-                <div>
-                  <strong id="audit-agreement">—</strong>
-                  <span>agreement</span>
-                </div>
-              </div>
-              <p>dual-pass extraction agreement</p>
-            </article>
-            <article class="audit-card">
-              <span class="audit-value" id="audit-cells">—</span>
-              <span class="audit-label">cells verified</span>
-            </article>
-            <article class="audit-card">
-              <span class="audit-value" id="audit-flagged">—</span>
-              <span class="audit-label">flagged for review</span>
-            </article>
-            <article class="audit-card audit-card-wide">
-              <span class="audit-value" id="audit-groundtruth">—</span>
-              <span class="audit-label" id="audit-groundtruth-label">ground-truth check</span>
-            </article>
-          </div>
-
-          <div class="verification-footer">
-            <span id="audit-bulletins">Bulletins processed: —</span>
-            <span id="audit-generated">Generated: —</span>
-          </div>
-        </section>
-      </section>
-
-      <section class="map-section section-shell" id="map-section" aria-labelledby="map-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Live reconstruction</p>
-            <h2 id="map-title">Outbreak intensity across Africa</h2>
-          </div>
-          <p>Choropleth sums new cases across diseases over each series' trailing 6 weeks, using a log scale.</p>
-        </div>
-
-        <div class="map-layout">
-          <div class="map-card">
-            <div class="map-toolbar">
-              <div>
-                <strong>New cases, trailing 6 weeks</strong>
-                <span id="map-note">Click a country for the disease-level curve.</span>
-              </div>
-              <span class="scale-note">log scale</span>
-            </div>
-            <div class="map-frame">
-              <div id="africa-map" class="africa-map" aria-label="Interactive choropleth map of African outbreak intensity"></div>
-              <div class="map-legend" aria-label="Outbreak intensity legend">
-                <div class="legend-scale">
-                  <span>Low</span>
-                  <div class="legend-gradient" aria-hidden="true"></div>
-                  <span>High</span>
-                </div>
-                <span class="legend-note">trailing 6 weeks, log scale</span>
-              </div>
-              <div class="map-error hidden" id="map-error" role="alert">
-                <strong>Map geometry unavailable.</strong>
-                <span>Check network access to the GeoJSON CDN, then reload.</span>
-              </div>
-            </div>
-          </div>
-
-          <aside class="drilldown-panel" aria-labelledby="drilldown-title">
-            <div class="panel-empty" id="country-empty">
-              <div class="empty-icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" fill="none">
-                  <path d="M20 4.5c6.9 0 12.5 5.5 12.5 12.4 0 8.7-10 17.6-11.7 19a1.2 1.2 0 0 1-1.6 0c-1.7-1.4-11.7-10.3-11.7-19C7.5 10 13.1 4.5 20 4.5Z" stroke="currentColor" stroke-width="2"/>
-                  <path d="M20 22.5a5.3 5.3 0 1 0 0-10.6 5.3 5.3 0 0 0 0 10.6Z" stroke="currentColor" stroke-width="2"/>
-                </svg>
-              </div>
-              <h3>Select a country</h3>
-              <p>Click the map to inspect weekly cases, cumulative growth, deaths, and source references.</p>
-            </div>
-
-            <div class="panel-content hidden" id="country-content">
-              <div class="drilldown-head">
-                <div>
-                  <p class="section-kicker">Country drilldown</p>
-                  <h3 id="drilldown-title"><span id="country-name">—</span></h3>
-                </div>
-                <button class="panel-clear" id="clear-selection" type="button">Clear</button>
-              </div>
-
-              <div class="country-stat-grid" aria-label="Selected disease summary">
-                <div>
-                  <span class="stat-label">Latest new cases</span>
-                  <strong id="country-new-cases">—</strong>
-                </div>
-                <div>
-                  <span class="stat-label">Cumulative cases</span>
-                  <strong id="country-cum-cases">—</strong>
-                </div>
-                <div>
-                  <span class="stat-label">Cumulative deaths</span>
-                  <strong id="country-cum-deaths">—</strong>
-                </div>
-              </div>
-
-              <div class="chart-controls">
-                <div class="disease-tabs" id="disease-tabs" role="tablist" aria-label="Disease selector"></div>
-                <label class="deaths-toggle" for="deaths-toggle">
-                  <input type="checkbox" id="deaths-toggle" checked>
-                  <span aria-hidden="true"></span>
-                  Deaths
-                </label>
-              </div>
-
-              <div class="chart-shell">
-                <div id="detail-chart" class="detail-chart" aria-label="Country disease time series"></div>
-              </div>
-              <p class="source-line" id="country-sources">Source references unavailable.</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="ghana-section section-shell" id="ghana-spotlight" aria-labelledby="ghana-title">
-        <div class="spotlight-card">
-          <div class="spotlight-copy">
-            <p class="section-kicker">Featured reconstruction</p>
-            <h2 id="ghana-title">Ghana's cholera outbreak, reconstructed</h2>
-            <p class="spotlight-narrative" id="ghana-narrative">Loading Ghana cholera series.</p>
-            <div class="spotlight-stats" aria-label="Ghana cholera summary">
-              <div>
-                <span class="stat-label">Weeks tracked</span>
-                <strong id="ghana-weeks">—</strong>
-              </div>
-              <div>
-                <span class="stat-label">Latest cumulative</span>
-                <strong id="ghana-total">—</strong>
-              </div>
-              <div>
-                <span class="stat-label">Deaths recorded</span>
-                <strong id="ghana-deaths">—</strong>
-              </div>
-            </div>
-            <a class="data-link" href="data/outbreaks.json">Inspect the structured dataset</a>
-          </div>
-          <div class="spotlight-chart-panel">
-            <div class="chart-panel-head">
-              <div>
-                <strong>Weekly incidence and cumulative curve</strong>
-                <span>WHO AFRO bulletin extraction</span>
-              </div>
-              <span class="chart-badge">GHA · cholera</span>
-            </div>
-            <div id="ghana-chart" class="ghana-chart" aria-label="Ghana cholera time series"></div>
+  <section class="section atlas-section" id="atlas">
+    <div class="section-inner">
+      <div class="section-label"><span class="section-num">04</span><span class="section-name">The atlas</span></div>
+      <h2 class="section-title">Forty-seven countries, one outbreak record.</h2>
+      <p class="section-intro">Colour shows newly reported cases in the most recent weeks of each country's series, log scale. Select a country for the disease-level record.</p>
+      <div class="atlas-grid">
+        <div class="atlas-map-wrap">
+          <div id="atlas-map" class="atlas-map" role="img" aria-label="Map of African outbreak intensity"></div>
+          <div class="atlas-legend" aria-hidden="true">
+            <span class="legend-lo">fewer</span>
+            <span class="legend-ramp"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="legend-hi">more</span>
+            <span class="legend-note">new cases, recent weeks, log scale</span>
           </div>
         </div>
-      </section>
-
-      <section class="feed-section section-shell" id="weekly-feed" aria-labelledby="feed-title">
-        <div class="feed-panel">
-          <div class="section-heading compact">
-            <div>
-              <p class="section-kicker">Change detection</p>
-              <h2 id="feed-title">New this week</h2>
+        <aside class="atlas-panel" id="atlas-panel">
+          <div class="panel-empty" id="panel-empty">
+            <p class="empty-kicker">No country selected</p>
+            <p>Select a country on the map to read its outbreak record — weekly incidence, cumulative curves, deaths, and the bulletin page behind every number.</p>
+          </div>
+          <div class="panel-content hidden" id="panel-content">
+            <div class="panel-head">
+              <h3 id="panel-country">—</h3>
+              <button id="panel-clear" type="button" class="panel-clear">clear</button>
             </div>
-            <p>Signals emitted when bulletin tables change, surge, or go silent.</p>
+            <div class="disease-tabs" id="disease-tabs" role="tablist" aria-label="Disease"></div>
+            <dl class="panel-stats">
+              <div><dt>New cases, latest week</dt><dd class="mono" id="p-new">—</dd></div>
+              <div><dt>Cumulative cases</dt><dd class="mono" id="p-cum">—</dd></div>
+              <div><dt>Cumulative deaths</dt><dd class="mono" id="p-deaths">—</dd></div>
+            </dl>
+            <div id="detail-chart" class="detail-chart" role="img" aria-label="Weekly incidence chart"></div>
+            <p class="panel-sources" id="p-sources"></p>
           </div>
-          <div class="feed-list" id="feed-list" aria-live="polite">
-            <div class="feed-empty">Loading feed.</div>
-          </div>
-        </div>
-      </section>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-      <section class="explainer-section section-shell" aria-labelledby="explainer-title">
-        <div class="section-heading compact">
-          <div>
-            <p class="section-kicker">Plain language</p>
-            <h2 id="explainer-title">What these diseases signal</h2>
-          </div>
-        </div>
-        <div class="explainer-strip">
-          <article class="explainer-card cholera">
-            <span class="disease-line" aria-hidden="true"></span>
-            <h3>Cholera</h3>
-            <p>Cholera is a fast-moving bacterial diarrhoeal disease spread through contaminated water. It can kill within hours, yet most deaths are preventable with rapid rehydration and basic care.</p>
-          </article>
-          <article class="explainer-card mpox">
-            <span class="disease-line" aria-hidden="true"></span>
-            <h3>Mpox</h3>
-            <p>Mpox is a viral illness spread through close contact, often causing fever, rash, and lesions. Outbreak tracking depends on careful case confirmation because symptoms can resemble other diseases.</p>
-          </article>
-          <article class="explainer-card measles">
-            <span class="disease-line" aria-hidden="true"></span>
-            <h3>Measles</h3>
-            <p>Measles is one of the most contagious viruses known and thrives where vaccination coverage drops. Even small clusters can signal wider immunity gaps.</p>
-          </article>
-        </div>
-      </section>
-    </main>
+  <section class="section wire-section" id="wire">
+    <div class="section-inner">
+      <div class="section-label"><span class="section-num">05</span><span class="section-name">The wire</span></div>
+      <h2 class="section-title">What changed in the latest bulletins.</h2>
+      <p class="section-intro">Epidemiological change detected automatically: new notifications to WHO, surges against trailing baselines, and silences where reporting stopped.</p>
+      <ol class="wire-list" id="wire-list" aria-live="polite"></ol>
+    </div>
+  </section>
 
-    <footer class="site-footer">
-      <p>Data: WHO AFRO weekly bulletins, extracted and verified. Built in 24h for Blind Spot Hackathon.</p>
-      <p>Boundaries are simplified for visualization and do not imply political endorsement.</p>
-    </footer>
+  <section class="section method-section" id="method">
+    <div class="section-inner">
+      <div class="section-label"><span class="section-num">06</span><span class="section-name">The method</span></div>
+      <h2 class="section-title">From scanned paper to verified dataset.</h2>
+      <ol class="method-list" id="method-list"></ol>
+    </div>
+  </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
-    <script src="app.js" defer></script>
-  </body>
+  <section class="section sources-section" id="sources">
+    <div class="section-inner">
+      <div class="section-label"><span class="section-num">07</span><span class="section-name">Sources, prior art, and limitations</span></div>
+      <div class="sources-grid">
+        <div class="sources-col">
+          <h3 class="sources-head">References</h3>
+          <ol class="footnote-list" id="footnote-list"></ol>
+        </div>
+        <div class="sources-col">
+          <h3 class="sources-head">Prior art, acknowledged</h3>
+          <div id="prior-art-list"></div>
+          <h3 class="sources-head limitations-head">Known limitations</h3>
+          <ul class="limitations-list" id="limitations-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <div class="section-inner">
+    <p><strong>EpiPDF</strong> — built in 24 hours for the Blind Spot Hackathon, December 2026. Theme: <em>after the headlines</em>. Data extracted from WHO AFRO Weekly Bulletins on Outbreaks and Other Emergencies; WHO bears no responsibility for this reconstruction. All extracted data, the audit, and the pipeline are public: <a href="https://github.com/nikolas-sapa/epipdf">github.com/nikolas-sapa/epipdf</a>.</p>
+    <p class="colophon-small">Map geometry: Natural Earth (public domain), simplified. Boundaries do not imply political endorsement. Type: IBM Plex.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
 </html>
