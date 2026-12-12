@@ -5,146 +5,461 @@ Output: data/extracted/{bulletin_id}.json — raw rows + provenance
 Table format (aligned columns): Country Event Grade date1 date2 date3 total confirmed deaths CFR
 Rows may wrap across lines; each row is followed by a narrative paragraph.
 """
-import json, os, re, subprocess, sys, unicodedata
+import difflib
+import json
+import os
+import re
+import subprocess
+import sys
+import unicodedata
 
 RAW_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "raw", "bulletins")
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "extracted")
+PDFTOTEXT = "/opt/homebrew/bin/pdftotext" if os.path.exists("/opt/homebrew/bin/pdftotext") else "pdftotext"
 
 GRADES = ["Grade 3", "Grade 2", "Grade 1", "Protracted 3", "Protracted 2", "Protracted 1", "Ungraded"]
-DATE_RE = re.compile(r"\b\d{1,2}-[A-Z][a-z]{2}-\d{2}\b")
-NUM_RE = re.compile(r"^[\d,]+$")
+DATE_RE = re.compile(r"(?<![\d/])(?:\d{1,2}-[A-Za-z]{3}-\d{2,4}|\d{1,2}/\d{1,2}/\d{2,4})(?![\d/])")
+GRADE_RE = re.compile(r"\b(?:Grade\s*[123]|Protracted\s*[123]|Ungraded)\b", re.IGNORECASE)
+
+COUNTRIES = [
+    "Algeria", "Angola", "Benin", "Botswana", "Burkina Faso", "Burundi", "Cabo Verde", "Cape Verde",
+    "Cameroon", "Central African Republic", "Chad", "Comoros", "Congo", "Côte d'Ivoire", "Ivory Coast",
+    "Democratic Republic of the Congo", "DR Congo", "Equatorial Guinea", "Eritrea", "Eswatini", "Ethiopia",
+    "Gabon", "Gambia", "Ghana", "Guinea", "Guinea-Bissau", "Kenya", "Lesotho", "Liberia", "Madagascar",
+    "Malawi", "Mali", "Mauritania", "Mauritius", "Mozambique", "Namibia", "Niger", "Nigeria", "Rwanda",
+    "Sao Tome and Principe", "Senegal", "Seychelles", "Sierra Leone", "South Africa", "South Sudan", "Tanzania",
+    "United Republic of Tanzania", "Togo", "Uganda", "Zambia", "Zimbabwe",
+]
+
+
+def strip_accents(s):
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+
+
+def country_key(s):
+    s = strip_accents(s).lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def compact_country_key(s):
+    return country_key(s).replace(" ", "")
+
+
+COUNTRY_BY_KEY = {}
+COUNTRY_BY_COMPACT = {}
+for country in COUNTRIES:
+    COUNTRY_BY_KEY.setdefault(country_key(country), country)
+    COUNTRY_BY_COMPACT.setdefault(compact_country_key(country), country)
+for alias, canonical in {
+    "democratic republic of congo": "Democratic Republic of the Congo",
+    "republic of the congo": "Congo",
+    "republic of congo": "Congo",
+    "cabo verde": "Cabo Verde",
+    "cape verde": "Cape Verde",
+    "sao tome principe": "Sao Tome and Principe",
+    "tanzania": "Tanzania",
+}.items():
+    COUNTRY_BY_KEY.setdefault(country_key(alias), canonical)
+    COUNTRY_BY_COMPACT.setdefault(compact_country_key(alias), canonical)
+
 
 def norm(s):
-    return unicodedata.normalize("NFKC", s).replace("\u00a0", " ")
+    return unicodedata.normalize("NFKC", s).replace("\u00a0", " ").replace("\x0c", " ")
+
 
 def pdf_to_text(path):
     try:
-        r = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, timeout=60)
+        r = subprocess.run([PDFTOTEXT, "-layout", path, "-"], capture_output=True, timeout=90)
         return r.stdout.decode("utf-8", "ignore")
     except Exception:
         return ""
 
+
 def find_table_lines(text):
-    """Isolate the events-table region: after 'Ongoing Events' marker, before 'Closed events'."""
     lines = [norm(l) for l in text.splitlines()]
     start = None
-    for i, l in enumerate(lines):
-        if re.match(r"^\s*Ongoing Events\s*$", l):
+    for i, line in enumerate(lines):
+        if "all events currently being monitored" in line.lower():
             start = i + 1
             break
     if start is None:
-        # fallback: after the 'All events currently being monitored' header block
-        for i, l in enumerate(lines):
-            if "All events currently being monitored" in l:
-                start = i + 1
-    if start is None:
         return [], -1
     end = len(lines)
-    for i in range(start, len(lines)):
-        if re.search(r"closed events", lines[i], re.I) and i > start + 20:
+    for i in range(start + 20, len(lines)):
+        stripped = lines[i].strip().lower()
+        if re.fullmatch(r"closed(?:\s+events)?(?:\s*\(\d+\))?", stripped):
             end = i
             break
     return lines[start:end], start
 
-def looks_like_row_end(line):
-    return bool(DATE_RE.search(line)) and any(g in line for g in GRADES)
 
-def merge_wrapped(lines):
-    """Merge continuation lines into their row. A complete row ends with grade+dates+numbers."""
-    rows, buf = [], ""
-    for l in lines:
-        stripped = l.strip()
-        # skip page furniture
-        if not stripped or "Go to overview" in l or "WEEKLY BULLETIN" in l or re.match(r"^\s*WEEK\s+\d+", l) \
-           or "Health Emergency Information" in l or re.match(r"^\s*\d+\s*$", stripped):
-            continue
-        candidate = (buf + " " + stripped).strip() if buf else stripped
-        if looks_like_row_end(candidate):
-            rows.append(candidate)
-            buf = ""
+def cluster_positions(values, gap=8.0):
+    clusters = []
+    for value in sorted(values):
+        if not clusters or value - clusters[-1][-1] > gap:
+            clusters.append([value])
         else:
-            # narrative paragraph detection: long lowercase-heavy text with no dates
-            if len(stripped) > 90 and not DATE_RE.search(stripped) and buf == "":
-                continue  # narrative, skip
-            buf = candidate
-    return rows
+            clusters[-1].append(value)
+    return [(len(c), sum(c) / len(c), min(c), max(c)) for c in clusters]
 
-def parse_row(line):
-    """Split aligned row into fields. Returns dict or None."""
-    if not any(g in line for g in GRADES):
-        return None
-    dates = DATE_RE.findall(line)
-    # tokens split on 2+ spaces preserve column structure
-    parts = re.split(r"\s{2,}", line.strip())
-    parts = [p.strip() for p in parts if p.strip()]
-    if len(parts) < 4:
-        # fallback: single-space split reconstruction
-        return parse_row_loose(line, dates)
-    country, event, grade = "", "", ""
-    grade_idx = None
-    for i, p in enumerate(parts):
-        for g in GRADES:
-            if g in p:
-                grade = g
-                grade_idx = i
-                break
-        if grade:
+
+def numeric_bounds(lines, header_idx, modern):
+    if header_idx is None:
+        if modern:
+            return (119, 137, 154, 166)
+        return (108, 128, 147, 164)
+
+    header = lines[header_idx]
+    total = re.search(r"\bTotal\s+cases\b", header, re.IGNORECASE)
+    deaths = re.search(r"\bDeaths\b", header, re.IGNORECASE)
+    cfr = re.search(r"\bCFR\b", header, re.IGNORECASE)
+    confirmed = None
+    for j in range(max(0, header_idx - 3), min(len(lines), header_idx + 4)):
+        m = re.search(r"\bConfirmed\b", lines[j], re.IGNORECASE)
+        if m:
+            confirmed = m
             break
-    if grade_idx is None:
-        return None
-    country = parts[0] if grade_idx >= 1 else ""
-    event = " ".join(parts[1:grade_idx]) if grade_idx > 1 else (parts[grade_idx].replace(grade, "").strip())
-    # numbers: trailing numeric-ish columns after the dates
-    tail = parts[grade_idx + 1:]
-    nums = []
-    for p in tail:
-        cleaned = p.replace(",", "")
-        if re.match(r"^\d+$", cleaned):
-            nums.append(int(cleaned))
-        elif p in ("-", "–"):
-            nums.append(None)
-    # heuristic mapping: total_cases, confirmed, deaths are the first 3 numbers after dates
-    total = nums[0] if len(nums) > 0 else None
-    confirmed = nums[1] if len(nums) > 1 else None
-    deaths = nums[2] if len(nums) > 2 else None
+    if not (total and deaths and cfr and confirmed):
+        if modern:
+            return (119, 137, 154, 166)
+        return (108, 128, 147, 164)
+
+    start = max(0, total.start() - 4)
+    b1 = round((total.end() + confirmed.start()) / 2)
+    b2 = round((confirmed.end() + deaths.start()) / 2)
+    b3 = round((deaths.end() + cfr.start()) / 2)
+    bounds = [start, b1, b2, b3]
+    for i in range(3):
+        if bounds[i + 1] <= bounds[i]:
+            bounds[i + 1] = bounds[i] + 1
+    return tuple(bounds)
+
+
+def detect_geometry(lines):
+    date_values = []
+    slash_count = 0
+    hyphen_count = 0
+    for line in lines:
+        dates = list(DATE_RE.finditer(line))
+        if len(dates) >= 2 and GRADE_RE.search(line):
+            for m in dates:
+                date_values.append((m.start() + m.end()) / 2)
+                if "/" in m.group(0):
+                    slash_count += 1
+                else:
+                    hyphen_count += 1
+
+    if len(date_values) < 15:
+        date_values = []
+        slash_count = hyphen_count = 0
+        for line in lines:
+            dates = list(DATE_RE.finditer(line))
+            if len(dates) < 2:
+                continue
+            centers = [(m.start() + m.end()) / 2 for m in dates]
+            gaps = [b - a for a, b in zip(centers, centers[1:])]
+            if any(12 <= g <= 30 for g in gaps):
+                for m, center in zip(dates, centers):
+                    date_values.append(center)
+                    if "/" in m.group(0):
+                        slash_count += 1
+                    else:
+                        hyphen_count += 1
+
+    clusters = cluster_positions(date_values) if date_values else []
+    clusters = sorted(clusters, key=lambda c: c[0], reverse=True)[:3]
+    centers = sorted(c[1] for c in clusters)
+
+    header_idx = None
+    for i, line in enumerate(lines[:40]):
+        if "Country" in line and "Event" in line and "Grade" in line:
+            header_idx = i
+            break
+
+    if len(centers) != 3:
+        total_x = None
+        if header_idx is not None:
+            m = re.search(r"\bTotal\s+cases\b", lines[header_idx], re.IGNORECASE)
+            if m:
+                total_x = m.start()
+        modern = bool(total_x and total_x >= 119)
+        centers = [73.0, 94.0, 113.5] if modern else [60.5, 78.0, 95.0]
+    else:
+        modern = centers[0] > 66.0
+
+    slash_style = slash_count > hyphen_count
+    if modern:
+        country_end, event_end = 24, 47
+    else:
+        country_end, event_end = 17, 35
+
     return {
-        "country_raw": country, "event_raw": event, "grade": grade,
-        "date_notified": dates[0] if len(dates) > 0 else None,
-        "reporting_start": dates[1] if len(dates) > 1 else None,
-        "reporting_end": dates[2] if len(dates) > 2 else (dates[-1] if dates else None),
-        "total_cases": total, "confirmed_cases": confirmed, "deaths": deaths,
-        "raw": line[:300],
+        "date_centers": centers,
+        "modern": modern,
+        "slash_style": slash_style,
+        "country_end": country_end,
+        "event_end": event_end,
+        "numeric_bounds": numeric_bounds(lines, header_idx, modern),
+        "header_idx": header_idx,
     }
 
-def parse_row_loose(line, dates):
-    m = re.match(r"^\s*(.+?)\s{2,}(.+?)\s+(Grade \d|Protracted \d|Ungraded)\s+(.*)$", line)
-    if not m:
-        return None
-    country, event, grade, rest = m.groups()
-    nums = [int(n.replace(",", "")) for n in re.findall(r"(?<![\d.])(\d{1,3}(?:,\d{3})+|\d+)(?![\d.])", rest)]
+
+def is_furniture(line):
+    stripped = line.strip()
+    if not stripped:
+        return True
+    lower = stripped.lower()
+    if re.fullmatch(r"\d+", stripped):
+        return True
+    patterns = [
+        "go to overview", "go to map", "health emergency information", "weekly bulletin",
+        "all events currently being monitored", "by who afro", "country", "date notified",
+        "start of reporting", "end of", "wco",
+    ]
+    if any(p in lower for p in patterns):
+        return True
+    if re.fullmatch(r"week\s+\d+.*", lower):
+        return True
+    if re.fullmatch(r"(new|ongoing)\s+events(?:\s*\(\d+\))?", lower):
+        return True
+    if lower in ("new", "ongoing", "events", "ongoing events"):
+        return True
+    return False
+
+
+def fragment_line(line, geometry):
+    stripped = line.strip()
+    if not stripped or is_furniture(line):
+        return False
+    if DATE_RE.search(line) or GRADE_RE.search(line):
+        return False
+    if len(stripped) > 48:
+        return False
+    if len(line.rstrip()) > geometry["event_end"] + 2:
+        return False
+    if stripped.endswith((".", ",", ";", ":")):
+        return False
+    if "=" in stripped:
+        return False
+    words = re.findall(r"[A-Za-z]+", stripped)
+    if len(words) >= 5:
+        lowercase = sum(1 for w in words if w[0].islower())
+        if lowercase / len(words) > 0.7:
+            return False
+    return True
+
+
+def assign_dates(line, centers):
+    assigned = {}
+    for m in DATE_RE.finditer(line):
+        center = (m.start() + m.end()) / 2
+        distances = [abs(center - c) for c in centers]
+        col = min(range(3), key=lambda k: distances[k])
+        if distances[col] <= 8.5 and (col not in assigned or distances[col] < assigned[col][1]):
+            assigned[col] = (m, distances[col])
+    return {k: v[0] for k, v in assigned.items()}
+
+
+def canonical_grade(text):
+    matches = list(GRADE_RE.finditer(text))
+    if not matches:
+        return ""
+    value = re.sub(r"\s+", " ", matches[-1].group(0)).strip()
+    value = value[0].upper() + value[1:]
+    m = re.fullmatch(r"(Grade|Protracted)\s*([123])", value, re.IGNORECASE)
+    if m:
+        return f"{m.group(1).capitalize()} {m.group(2)}"
+    return "Ungraded" if value.lower() == "ungraded" else value
+
+
+def find_anchors(lines, geometry):
+    anchors = []
+    centers = geometry["date_centers"]
+    for i, line in enumerate(lines):
+        if is_furniture(line):
+            continue
+        dates = assign_dates(line, centers)
+        if 2 not in dates or not (0 in dates or 1 in dates):
+            continue
+        first_date_start = min(m.start() for m in dates.values())
+        prefix = line[:first_date_start]
+        grade = canonical_grade(prefix)
+        tail = line[dates[2].end():]
+        if grade or re.search(r"\d", tail):
+            anchors.append(i)
+    return anchors
+
+
+def clean_cell_text(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def country_score(candidate):
+    key = country_key(candidate)
+    compact = key.replace(" ", "")
+    if not key:
+        return (0.0, "none", "")
+    if key in COUNTRY_BY_KEY:
+        return (100.0, "exact", COUNTRY_BY_KEY[key])
+    if compact in COUNTRY_BY_COMPACT:
+        return (98.0, "compact", COUNTRY_BY_COMPACT[compact])
+    best_country = ""
+    best_ratio = 0.0
+    for country in COUNTRIES:
+        ratio = difflib.SequenceMatcher(None, compact, compact_country_key(country)).ratio()
+        if ratio > best_ratio:
+            best_ratio = ratio
+            best_country = country
+    return (best_ratio * 100.0, "fuzzy", best_country)
+
+
+def parse_int_cell(cell):
+    text = clean_cell_text(cell)
+    if not text:
+        return None, "empty"
+    if re.fullmatch(r"[-–—]+", text):
+        return None, "dash"
+    squashed = re.sub(r"[\s,\u202f']", "", text)
+    if re.fullmatch(r"\d+", squashed):
+        return int(squashed), "number"
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", squashed):
+        return int(squashed.replace(".", "")), "number"
+    if re.fullmatch(r"[\d.\s,\u202f']+", text):
+        digits = re.sub(r"\D", "", text)
+        if digits:
+            return int(digits), "uncertain"
+    return None, "uncertain"
+
+
+def numeric_cells(line, bounds):
+    total = line[bounds[0]:bounds[1]] if len(line) > bounds[0] else ""
+    confirmed = line[bounds[1]:bounds[2]] if len(line) > bounds[1] else ""
+    deaths = line[bounds[2]:bounds[3]] if len(line) > bounds[2] else ""
+    return total, confirmed, deaths
+
+
+def collect_row_lines(lines, anchor_idx, geometry):
+    pre = []
+    j = anchor_idx - 1
+    while j >= 0 and len(pre) < 4:
+        line = lines[j]
+        if not line.strip() or is_furniture(line):
+            break
+        if fragment_line(line, geometry):
+            pre.insert(0, j)
+            j -= 1
+        else:
+            break
+
+    post = []
+    j = anchor_idx + 1
+    while j < len(lines) and len(post) < 3:
+        line = lines[j]
+        if not line.strip() or is_furniture(line):
+            break
+        if fragment_line(line, geometry):
+            post.append(j)
+            j += 1
+        else:
+            break
+    return pre + [anchor_idx] + post
+
+
+def assemble_row(lines, anchor_idx, geometry):
+    row_line_idxs = collect_row_lines(lines, anchor_idx, geometry)
+    anchor = lines[anchor_idx]
+    country_end = geometry["country_end"]
+    event_end = geometry["event_end"]
+    entries = []
+    for idx in row_line_idxs:
+        line = lines[idx]
+        entries.append({
+            "idx": idx,
+            "country": clean_cell_text(line[:country_end]),
+            "event": clean_cell_text(line[country_end:event_end]),
+        })
+
+    country_parts = [(pos, e["country"]) for pos, e in enumerate(entries) if e["country"]]
+    best = None
+    if country_parts:
+        for a in range(len(country_parts)):
+            for b in range(a, len(country_parts)):
+                selected = country_parts[a:b + 1]
+                candidate = " ".join(p[1] for p in selected)
+                score, match_type, canonical = country_score(candidate)
+                compact_len = len(candidate.replace(" ", ""))
+                coverage = (country_parts[b][0] - country_parts[a][0] + 1) / max(1, entries[-1]["idx"] - entries[0]["idx"] + 1)
+                rank = score + min(compact_len, 40) * 0.1 + coverage
+                if best is None or rank > best[0]:
+                    best = (rank, score, match_type, canonical, candidate, a, b)
+    if best and (best[1] >= 78.0 or best[2] in ("exact", "compact")):
+        _, score, match_type, canonical, candidate, a, b = best
+        country = canonical
+        first_pos = country_parts[a][0]
+        last_pos = country_parts[b][0]
+    else:
+        score, match_type = 0.0, "none"
+        candidate = " ".join(p[1] for p in country_parts)
+        country = candidate
+        first_pos = country_parts[0][0] if country_parts else 0
+        last_pos = country_parts[-1][0] if country_parts else len(entries) - 1
+
+    selected_entries = []
+    for pos, entry in enumerate(entries):
+        if entry["country"] and (pos < first_pos or pos > last_pos):
+            continue
+        selected_entries.append(entry)
+
+    event = clean_cell_text(" ".join(e["event"] for e in selected_entries if e["event"]))
+    dates = assign_dates(anchor, geometry["date_centers"])
+    first_date_start = min(m.start() for m in dates.values()) if dates else len(anchor)
+    grade = canonical_grade(anchor[:first_date_start])
+
+    total_cell, confirmed_cell, deaths_cell = numeric_cells(anchor, geometry["numeric_bounds"])
+    total, total_state = parse_int_cell(total_cell)
+    confirmed, confirmed_state = parse_int_cell(confirmed_cell)
+    deaths, deaths_state = parse_int_cell(deaths_cell)
+
+    low = False
+    if match_type in ("fuzzy", "compact", "none"):
+        low = True
+    if not grade:
+        low = True
+    if len(dates) < 3:
+        low = True
+    if "empty" in (total_state, confirmed_state, deaths_state) or "uncertain" in (total_state, confirmed_state, deaths_state):
+        low = True
+
+    raw = "\n".join(lines[idx] for idx in row_line_idxs).rstrip()
     return {
-        "country_raw": country.strip(), "event_raw": event.strip(), "grade": grade,
-        "date_notified": dates[0] if len(dates) > 0 else None,
-        "reporting_start": dates[1] if len(dates) > 1 else None,
-        "reporting_end": dates[2] if len(dates) > 2 else (dates[-1] if dates else None),
-        "total_cases": nums[0] if len(nums) > 0 else None,
-        "confirmed_cases": nums[1] if len(nums) > 1 else None,
-        "deaths": nums[2] if len(nums) > 2 else None,
-        "raw": line[:300],
+        "country_raw": country,
+        "event_raw": event,
+        "grade": grade,
+        "date_notified": dates.get(0).group(0) if 0 in dates else None,
+        "reporting_start": dates.get(1).group(0) if 1 in dates else None,
+        "reporting_end": dates.get(2).group(0) if 2 in dates else None,
+        "total_cases": total,
+        "confirmed_cases": confirmed,
+        "deaths": deaths,
+        "raw": raw,
+        "x_parse_confidence": "low" if low else "high",
     }
+
 
 def extract_bulletin(pdf_path, bulletin_id):
     text = pdf_to_text(pdf_path)
     if not text:
-        return {"bulletin": bulletin_id, "rows": [], "error": "no text"}
+        return {"bulletin": bulletin_id, "n_rows": 0, "rows": [], "error": "no text"}
     lines, start = find_table_lines(text)
-    merged = merge_wrapped(lines)
-    rows = []
-    for mline in merged:
-        r = parse_row(mline)
-        if r and (r["total_cases"] is not None or r["country_raw"]):
-            rows.append(r)
+    if not lines:
+        return {"bulletin": bulletin_id, "n_rows": 0, "rows": [], "error": "table not found"}
+    geometry = detect_geometry(lines)
+    anchors = find_anchors(lines, geometry)
+    rows = [assemble_row(lines, idx, geometry) for idx in anchors]
+    rows = [r for r in rows if r["country_raw"] or r["total_cases"] is not None]
     return {"bulletin": bulletin_id, "n_rows": len(rows), "rows": rows}
+
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -160,6 +475,7 @@ def main():
         summary.append((bid, res.get("n_rows", 0)))
         print(f"{bid}: {res.get('n_rows', 0)} rows")
     print(f"TOTAL: {sum(s[1] for s in summary)} rows across {len(summary)} bulletins")
+
 
 if __name__ == "__main__":
     main()

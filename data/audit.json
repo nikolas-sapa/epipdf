@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-12T20:04:26Z",
+  "files_processed": 0,
+  "rows_total": 0,
+  "cells_total": 0,
+  "checks": {
+    "arithmetic": {
+      "pass": 0,
+      "fail": 0,
+      "violations": [],
+      "rows_total": 0,
+      "rows_without_numeric_cells": 0
+    },
+    "longitudinal": {
+      "consistent": 0,
+      "revisions": 0,
+      "suspect": 0,
+      "skipped_missing_total": 0,
+      "transitions": [],
+      "decrease_classification_note": "decreases are revisions only when explicit correction language exists or the drop is small (<=2%, or <=10 cases and <=5%); larger unexplained decreases are suspect"
+    },
+    "silences": [],
+    "groundtruth": {
+      "checks": 5,
+      "match": 0,
+      "status": "manual",
+      "details": [
+        {
+          "id": "ghana-cholera-peak-cumulative",
+          "source_type": "manual_file",
+          "counted": true,
+          "metric": "max_cumulative_cases_in_range",
+          "country": "GHA",
+          "disease": "cholera",
+          "range": [
+            "2024-W43",
+            "2025-W20"
+          ],
+          "citation": "WHO AFRO / Ghana Health Service: 6,145 cases by 13 Feb 2025, final >7,000 cases",
+          "note": "extraction should show Ghana cholera cumulative growing into thousands in this window",
+          "match": false,
+          "observed": null,
+          "expected_min": 5000,
+          "expected_max": 8000,
+          "rows_seen": 0,
+          "row_refs": []
+        },
+        {
+          "id": "ghana-cholera-outbreak-start",
+          "source_type": "manual_file",
+          "counted": true,
+          "metric": "first_appearance_week",
+          "country": "GHA",
+          "disease": "cholera",
+          "range": null,
+          "citation": "WHO AFRO bulletin narrative: epidemiological alert 21 Aug 2024, Ada District",
+          "note": "first Ghana cholera row should appear no earlier than W34 and no later than W44 of 2024",
+          "match": false,
+          "observed": null,
+          "expected_range": [
+            "2024-W34",
+            "2024-W44"
+          ],
+          "row_refs": []
+        },
+        {
+          "id": "angola-cholera-2025-scale",
+          "source_type": "manual_file",
+          "counted": true,
+          "metric": "exists_with_cumulative_above",
+          "country": "AGO",
+          "disease": "cholera",
+          "range": [
+            "2025-W04",
+            "2025-W37"
+          ],
+          "citation": "WHO AFRO bulletins: Angola 13,818 cumulative cases / 500 deaths by late Apr 2025",
+          "note": "Angola's 2025 cholera outbreak was one of the continent's largest",
+          "match": false,
+          "observed": null,
+          "threshold": 10000,
+          "rows_seen": 0,
+          "row_refs": []
+        },
+        {
+          "id": "drc-mpox-ongoing-2025",
+          "source_type": "manual_file",
+          "counted": true,
+          "metric": "exists_in_range",
+          "country": "COD",
+          "disease": "mpox",
+          "range": [
+            "2025-W04",
+            "2025-W37"
+          ],
+          "citation": "WHO AFRO bulletins + post-PHEIC reporting: DRC mpox transmission continued through 2025-2026",
+          "note": "DRC mpox must appear in multiple 2025 bulletins",
+          "match": false,
+          "observed": 0,
+          "rows_seen": 0,
+          "row_refs": []
+        },
+        {
+          "id": "events-per-bulletin-scale",
+          "source_type": "manual_file",
+          "counted": true,
+          "metric": "rows_per_bulletin_median",
+          "country": null,
+          "disease": null,
+          "range": null,
+          "citation": "verified manual count: W9-2025 = 79 events, W10-2025 = 83 events",
+          "note": "bulletins yield ~80 event rows; far fewer = extraction failure, far more = over-parsing",
+          "match": false,
+          "observed": null,
+          "expected_min": 50,
+          "expected_max": 130,
+          "bulletin_row_counts": []
+        }
+      ],
+      "errors": [],
+      "method_note": "extracted cholera totals are the sum, across distinct events in a country/year, of the latest cumulative value for each event"
+    }
+  },
+  "agreement_pct": 0.0,
+  "agreement": {
+    "status": "not_run_no_dual_parse_inputs",
+    "pairs": 0,
+    "note": "create matching strict/loose JSON files, or use --strict-dir and --loose-dir; unknown agreement is scored 0 rather than assumed"
+  },
+  "flagged_rows": [],
+  "input_errors": [
+    {
+      "path": "/Users/nikolassapalidis/Developer/epipdf/data/extracted",
+      "error": "extracted directory does not exist"
+    }
+  ],
+  "summary_text": "0 cells extracted, 0.0% pass rate, 0 rows flagged for review"
+}
