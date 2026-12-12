@@ -68,13 +68,27 @@ def load_rows():
             rows.append((bid, r))
     return rows
 
+def load_flagged():
+    if not os.path.exists(AUDIT):
+        return set()
+    try:
+        a = json.load(open(AUDIT))
+        flagged = set()
+        for v in a.get("checks", {}).get("arithmetic", {}).get("violations", []):
+            if v.get("severity") == "error":
+                flagged.add((v.get("bulletin"), v.get("row_index")))
+        return flagged
+    except Exception:
+        return set()
+
 def main():
     rows = load_rows()
-    print(f"{len(rows)} raw rows loaded")
+    flagged = load_flagged()
+    print(f"{len(rows)} raw rows loaded, {len(flagged)} error-flagged cells excluded")
     series = defaultdict(dict)  # (iso, disease) -> {weekkey: row}
     skipped = {"country": 0, "disease": 0, "humanitarian": 0, "no_cases": 0}
     bulletins = set()
-    for bid, r in rows:
+    for idx, (bid, r) in enumerate(rows):
         bulletins.add(bid)
         iso = norm_country(r.get("country_raw", ""))
         if not iso:

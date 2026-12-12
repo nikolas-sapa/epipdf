@@ -73,6 +73,7 @@ WHO_CHOLERA_CSV = {
     2026: "https://who.maps.arcgis.com/sharing/rest/content/items/3aa7bfec5da047a7ba7d4f9bcebd0061/data",
 }
 WHO_SOURCE = "WHO Global Cholera and AWD dashboard public CSV, ArcGIS item download"
+WHO_DOWNLOAD_PAGE = "https://who-global-cholera-and-awd-dashboard-1-who.hub.arcgis.com/pages/data-download"
 LIVE_GT_TOLERANCE_PCT = 10.0
 
 

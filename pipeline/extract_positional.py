@@ -40,6 +40,8 @@ def numeric_tail(line):
     for t in toks:
         n = parse_num_token(t)
         if n is not None:
+            if n in (2022, 2023, 2024, 2025, 2026) and "," not in t and " " not in t.strip():
+                continue  # bare year token, not a count
             nums.append(n)
     return nums, dates
 

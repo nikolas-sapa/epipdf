@@ -1,11 +1,11 @@
 {
  "meta": {
-  "generated": "2026-12-12T20:07:13.804779Z",
+  "generated": "2026-12-12T20:10:00.829929Z",
   "bulletins_processed": 110,
   "audit": {
-   "cells_total": 0,
+   "cells_total": 22962,
    "agreement_pct": 0.0,
-   "flagged": 0,
+   "flagged": 2666,
    "groundtruth_check": {
     "disease": "cholera",
     "match_pct": 0
@@ -2497,8 +2497,8 @@
       },
       {
        "week": "2026-W31",
-       "cases_new": 364,
-       "cases_cum": 2026,
+       "cases_new": 0,
+       "cases_cum": 8,
        "deaths_new": 0,
        "deaths_cum": 1,
        "sources": [
@@ -2510,7 +2510,7 @@
       },
       {
        "week": "2026-W32",
-       "cases_new": 0,
+       "cases_new": 18,
        "cases_cum": 26,
        "deaths_new": 3,
        "deaths_cum": 4,

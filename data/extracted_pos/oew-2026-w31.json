@@ -22,8 +22,8 @@
    "date_notified": "1-Jan-23",
    "reporting_start": "14-Dec-22",
    "reporting_end": "14-Dec-22",
-   "total_cases": 2026,
-   "confirmed_cases": 8,
+   "total_cases": 8,
+   "confirmed_cases": null,
    "deaths": 1,
    "x_parse_confidence": "high",
    "raw": "Burundi                   Cholera          Grade 3           1-Jan-23            14-Dec-22          2026-08-01           1662                             4             1"

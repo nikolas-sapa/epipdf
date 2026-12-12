@@ -959,8 +959,8 @@
    "reporting_start": "26-Feb-24",
    "reporting_end": "26-Feb-24",
    "total_cases": 27,
-   "confirmed_cases": 2024,
-   "deaths": 10,
+   "confirmed_cases": 10,
+   "deaths": 2,
    "x_parse_confidence": "high",
    "raw": "Namibia            food             Ungraded         27-Feb-24         26-Feb-24       27/Feb/2024               10                                     2              20.00% poisoning"
   },
@@ -972,7 +972,7 @@
    "reporting_start": "1-Feb-15",
    "reporting_end": "1-Feb-15",
    "total_cases": 18,
-   "confirmed_cases": 2024,
+   "confirmed_cases": 0,
    "deaths": 0,
    "x_parse_confidence": "high",
    "raw": "Niger          crisis (Sahel        Grade 2          1-Feb-15          1-Feb-15       18/Apr/2024           4,300,000            4,300,000                            0.00% region)"
@@ -1037,7 +1037,7 @@
    "reporting_start": "10-Oct-16",
    "reporting_end": "10-Oct-16",
    "total_cases": 21,
-   "confirmed_cases": 2024,
+   "confirmed_cases": 0,
    "deaths": 0,
    "x_parse_confidence": "high",
    "raw": "Nigeria         crisis (Sahel       Grade 2          10-Oct-16        10-Oct-16       21/Mar/2024           8,300,000            8,300,000                            0.00% region)"

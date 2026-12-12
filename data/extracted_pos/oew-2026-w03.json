@@ -296,7 +296,7 @@
    "reporting_start": "2-Sep-24",
    "reporting_end": "4-Jan-26",
    "total_cases": 2024,
-   "confirmed_cases": 2024,
+   "confirmed_cases": null,
    "deaths": 5,
    "x_parse_confidence": "high",
    "raw": "Guinea                       Mpox              Grade 3       14-Jun-25             2-Sep-24            4-Jan-26              2 024          2024             5        0.20%"

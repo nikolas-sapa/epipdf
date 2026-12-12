@@ -59,6 +59,7 @@ for alias, canonical in {
     "cape verde": "Cape Verde",
     "sao tome principe": "Sao Tome and Principe",
     "tanzania": "Tanzania",
+    "tanzania united republic of": "United Republic of Tanzania",
 }.items():
     COUNTRY_BY_KEY.setdefault(country_key(alias), canonical)
     COUNTRY_BY_COMPACT.setdefault(compact_country_key(alias), canonical)
@@ -256,15 +257,20 @@ def fragment_line(line, geometry):
     stripped = line.strip()
     if not stripped or is_furniture(line):
         return False
+    if stripped.lower().startswith("see article"):
+        return False
     if DATE_RE.search(line) or GRADE_RE.search(line):
         return False
     if len(stripped) > 48:
         return False
     if len(line.rstrip()) > geometry["event_end"] + 2:
         return False
-    if stripped.endswith((".", ",", ";", ":")):
+    if stripped.endswith((".", ",", ";", ":")) or ":" in stripped:
         return False
     if "=" in stripped:
+        return False
+    first_alpha = re.search(r"[A-Za-zÀ-ÿ]", line)
+    if first_alpha and first_alpha.start() < geometry["country_end"] and first_alpha.group(0).islower():
         return False
     words = re.findall(r"[A-Za-z]+", stripped)
     if len(words) >= 5:
@@ -304,7 +310,7 @@ def find_anchors(lines, geometry):
         if is_furniture(line):
             continue
         dates = assign_dates(line, centers)
-        if 2 not in dates or not (0 in dates or 1 in dates):
+        if 2 not in dates:
             continue
         first_date_start = min(m.start() for m in dates.values())
         prefix = line[:first_date_start]
