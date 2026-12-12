@@ -366,19 +366,22 @@ function renderAuditPanel() {
   const groundtruth = audit.groundtruth_check && typeof audit.groundtruth_check === "object" ? audit.groundtruth_check : {};
   const agreement = normalizePercent(numberOrNull(audit.agreement_pct));
   const groundtruthMatch = normalizePercent(numberOrNull(groundtruth.match_pct));
+  const cellsTotal = numberOrNull(audit.cells_total);
+  const flagged = numberOrNull(audit.flagged);
+  const auditPending = (cellsTotal || 0) === 0 && (agreement || 0) === 0 && (flagged || 0) === 0 && (groundtruthMatch || 0) === 0;
 
-  els.auditCells.textContent = formatNullableNumber(audit.cells_total);
-  els.auditFlagged.textContent = formatNullableNumber(audit.flagged);
+  els.auditCells.textContent = auditPending ? "Pending" : formatNullableNumber(cellsTotal);
+  els.auditFlagged.textContent = auditPending ? "Pending" : formatNullableNumber(flagged);
 
-  if (agreement === null) {
-    els.auditAgreement.textContent = "—";
+  if (agreement === null || agreement === 0) {
+    els.auditAgreement.textContent = "Pending";
     els.agreementRing.style.setProperty("--agreement", "0%");
   } else {
     els.auditAgreement.textContent = formatPercent(agreement);
     els.agreementRing.style.setProperty("--agreement", `${clamp(agreement, 0, 100)}%`);
   }
 
-  if (groundtruthMatch === null) {
+  if (groundtruthMatch === null || groundtruthMatch === 0) {
     els.auditGroundtruth.textContent = "Pending";
     els.auditGroundtruthLabel.textContent = "ground-truth check";
   } else {
@@ -1073,7 +1076,16 @@ function handleResize() {
 
 function pickDefaultDisease(diseases) {
   if (!diseases.length) return null;
-  return [...diseases].sort((a, b) => latestDiseaseWeekKey(b) - latestDiseaseWeekKey(a))[0];
+  const establishedSeries = diseases.filter(disease => disease.weeks.length > 1);
+  const candidates = establishedSeries.length ? establishedSeries : diseases;
+
+  return [...candidates].sort((a, b) => {
+    const positiveA = findLast(a.weeks, week => week.cases_new !== null && week.cases_new > 0);
+    const positiveB = findLast(b.weeks, week => week.cases_new !== null && week.cases_new > 0);
+    const positiveDiff = (positiveB?.cases_new || 0) - (positiveA?.cases_new || 0);
+    if (positiveDiff) return positiveDiff;
+    return latestDiseaseWeekKey(b) - latestDiseaseWeekKey(a);
+  })[0];
 }
 
 function latestDiseaseWeekKey(disease) {
