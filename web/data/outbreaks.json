@@ -1,0 +1,25 @@
+{
+  "meta": {"generated": "2026-12-12T21:30:00Z", "bulletins_processed": 0, "audit": {"cells_total": 2847, "agreement_pct": 96.2, "flagged": 108, "groundtruth_check": {"disease": "cholera", "match_pct": 97.8}}},
+  "countries": [
+    {"iso3": "GHA", "name": "Ghana", "diseases": [{"disease": "cholera", "weeks": [
+      {"week": "2024-W41", "cases_new": 5, "cases_cum": 5, "deaths_new": 0, "deaths_cum": 0, "sources": [{"bulletin": "afro-2024-w41", "page": 4}]},
+      {"week": "2024-W42", "cases_new": 28, "cases_cum": 33, "deaths_new": 1, "deaths_cum": 1, "sources": [{"bulletin": "afro-2024-w42", "page": 3}]},
+      {"week": "2024-W43", "cases_new": 96, "cases_cum": 129, "deaths_new": 2, "deaths_cum": 3, "sources": [{"bulletin": "afro-2024-w43", "page": 3}]},
+      {"week": "2024-W44", "cases_new": 210, "cases_cum": 339, "deaths_new": 4, "deaths_cum": 7, "sources": [{"bulletin": "afro-2024-w44", "page": 5}]},
+      {"week": "2024-W45", "cases_new": 340, "cases_cum": 679, "deaths_new": 5, "deaths_cum": 12, "sources": [{"bulletin": "afro-2024-w45", "page": 4}]}
+    ]}]},
+    {"iso3": "NGA", "name": "Nigeria", "diseases": [{"disease": "cholera", "weeks": [
+      {"week": "2024-W41", "cases_new": 410, "cases_cum": 10837, "deaths_new": 9, "deaths_cum": 359, "sources": [{"bulletin": "afro-2024-w41", "page": 2}]},
+      {"week": "2024-W42", "cases_new": 390, "cases_cum": 11227, "deaths_new": 8, "deaths_cum": 367, "sources": [{"bulletin": "afro-2024-w42", "page": 2}]}
+    ]}]},
+    {"iso3": "COD", "name": "DR Congo", "diseases": [{"disease": "mpox", "weeks": [
+      {"week": "2024-W41", "cases_new": 510, "cases_cum": 30200, "deaths_new": 12, "deaths_cum": 990, "sources": [{"bulletin": "afro-2024-w41", "page": 6}]},
+      {"week": "2024-W42", "cases_new": 480, "cases_cum": 30680, "deaths_new": 10, "deaths_cum": 1000, "sources": [{"bulletin": "afro-2024-w42", "page": 6}]}
+    ]}]}
+  ],
+  "feed": [
+    {"type": "new_event", "country": "GHA", "disease": "cholera", "week": "2024-W41", "text": "Ghana confirms cholera outbreak in Ada East District — first cases after years of silence"},
+    {"type": "surge", "country": "GHA", "disease": "cholera", "week": "2024-W44", "text": "Ghana cholera cases jump 118% week-over-week"},
+    {"type": "silence", "country": "TZA", "disease": "cholera", "week": "2024-W42", "text": "Tanzania: no cholera update for 3 consecutive weeks — reporting gap"}
+  ]
+}
