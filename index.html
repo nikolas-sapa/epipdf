@@ -137,7 +137,7 @@
           <div class="map-card">
             <div class="map-toolbar">
               <div>
-                <strong>Weekly new cases</strong>
+                <strong>New cases, trailing 6 weeks</strong>
                 <span id="map-note">Click a country for the disease-level curve.</span>
               </div>
               <span class="scale-note">log scale</span>
@@ -145,9 +145,12 @@
             <div class="map-frame">
               <div id="africa-map" class="africa-map" aria-label="Interactive choropleth map of African outbreak intensity"></div>
               <div class="map-legend" aria-label="Outbreak intensity legend">
-                <span>Low</span>
-                <div class="legend-gradient" aria-hidden="true"></div>
-                <span>High</span>
+                <div class="legend-scale">
+                  <span>Low</span>
+                  <div class="legend-gradient" aria-hidden="true"></div>
+                  <span>High</span>
+                </div>
+                <span class="legend-note">trailing 6 weeks, log scale</span>
               </div>
               <div class="map-error hidden" id="map-error" role="alert">
                 <strong>Map geometry unavailable.</strong>
