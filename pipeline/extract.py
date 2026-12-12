@@ -136,13 +136,36 @@ def numeric_bounds(lines, header_idx, modern):
     return tuple(bounds)
 
 
+def infer_numeric_bounds(anchor_lines, third_date_center, fallback):
+    counts = {
+        x: sum(x < len(line) and line[x] != " " for line in anchor_lines)
+        for x in range(90, 185)
+    }
+    runs = []
+    current = []
+    for x in range(int(round(third_date_center + 4)), 183):
+        if counts.get(x, 0) == 0:
+            current.append(x)
+        elif current:
+            runs.append(current)
+            current = []
+    if current:
+        runs.append(current)
+    runs = [r for r in runs if len(r) >= 2]
+    if len(runs) < 4 or len(anchor_lines) < 10:
+        return fallback
+    return tuple(round((r[0] + r[-1]) / 2) for r in runs[:4])
+
+
 def detect_geometry(lines):
     date_values = []
     slash_count = 0
     hyphen_count = 0
+    seed_anchor_lines = []
     for line in lines:
         dates = list(DATE_RE.finditer(line))
         if len(dates) >= 2 and GRADE_RE.search(line):
+            seed_anchor_lines.append(line)
             for m in dates:
                 date_values.append((m.start() + m.end()) / 2)
                 if "/" in m.group(0):
@@ -194,13 +217,14 @@ def detect_geometry(lines):
     else:
         country_end, event_end = 17, 35
 
+    fallback_bounds = numeric_bounds(lines, header_idx, modern)
     return {
         "date_centers": centers,
         "modern": modern,
         "slash_style": slash_style,
         "country_end": country_end,
         "event_end": event_end,
-        "numeric_bounds": numeric_bounds(lines, header_idx, modern),
+        "numeric_bounds": infer_numeric_bounds(seed_anchor_lines, centers[2], fallback_bounds),
         "header_idx": header_idx,
     }
 

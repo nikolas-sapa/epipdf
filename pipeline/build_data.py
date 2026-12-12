@@ -3,7 +3,7 @@ import json, os, re, glob
 from collections import defaultdict
 
 BASE = os.path.join(os.path.dirname(__file__), "..")
-EXTRACTED = os.path.join(BASE, "data", "extracted")
+EXTRACTED = os.path.join(BASE, "data", "extracted_pos") if os.path.isdir(os.path.join(BASE, "data", "extracted_pos")) else os.path.join(BASE, "data", "extracted")
 AUDIT = os.path.join(BASE, "data", "audit.json")
 OUT_DATA = os.path.join(BASE, "data", "outbreaks.json")
 OUT_WEB = os.path.join(BASE, "web", "data", "outbreaks.json")

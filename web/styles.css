@@ -1054,6 +1054,17 @@ code {
   line-height: 1.5;
 }
 
+.chart-fallback {
+  display: grid;
+  height: 100%;
+  min-height: inherit;
+  place-items: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .spotlight-card {
   position: relative;
   display: grid;
