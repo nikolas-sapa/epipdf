@@ -1,10 +1,14 @@
 "use strict";
 
 const DATA_URL = "data/outbreaks.json";
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const TRAILING_WEEKS = 6;
+const FEED_VISIBLE_LIMIT = 8;
 const GEOJSON_SOURCES = [
   "https://cdn.jsdelivr.net/gh/codeforgermany/click_that_hood@main/public/data/africa.geojson",
   "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson",
-  "https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json"
+  "https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json",
+  "data/africa.geojson"
 ];
 
 const AFRICA_ISO3 = new Set([
@@ -325,14 +329,17 @@ function computeCountryMetrics(country) {
   }
 
   for (const disease of country.diseases) {
-    const latestWeekEntry = disease.weeks.find(week => weekSortValue(week.week) === latestWeekKey);
-    if (!latestWeekEntry || latestWeekEntry.cases_new === null) continue;
+    const trailingWeeks = trailingSeriesWeeks(disease.weeks);
+    const caseValues = trailingWeeks
+      .map(week => week.cases_new)
+      .filter(value => value !== null && value !== undefined);
+    if (!caseValues.length) continue;
 
     hasCaseValue = true;
     reportingSeries += 1;
-    const casesNew = Math.max(0, latestWeekEntry.cases_new);
-    totalNew += casesNew;
-    if (casesNew > 0) activeSeries += 1;
+    const seriesNew = caseValues.reduce((sum, value) => sum + Math.max(0, value), 0);
+    totalNew += seriesNew;
+    if (seriesNew > 0) activeSeries += 1;
   }
 
   return {
@@ -343,6 +350,19 @@ function computeCountryMetrics(country) {
     reportingSeries,
     diseaseCount: country.diseases.length
   };
+}
+
+function trailingSeriesWeeks(weeks) {
+  const sortedWeeks = [...(weeks || [])].sort(compareWeeks);
+  const validWeeks = sortedWeeks.filter(week => parseIsoWeek(week.week));
+  if (!validWeeks.length) return sortedWeeks.slice(-TRAILING_WEEKS);
+
+  const latestValue = weekSortValue(validWeeks[validWeeks.length - 1].week);
+  const windowStart = latestValue - ((TRAILING_WEEKS - 1) * WEEK_MS);
+  return validWeeks.filter(week => {
+    const value = weekSortValue(week.week);
+    return value >= windowStart && value <= latestValue;
+  });
 }
 
 function renderSummary() {
@@ -660,16 +680,16 @@ function styleForFeature(feature) {
 
   return {
     fillColor: colorForIntensity(value),
-    fillOpacity: selected ? 0.96 : value === null ? 0.58 : 0.82,
-    color: selected ? "#e6fbff" : value === null ? "rgba(104, 124, 153, 0.34)" : "rgba(141, 199, 255, 0.48)",
+    fillOpacity: selected ? 0.96 : value === null ? 0.5 : value === 0 ? 0.68 : 0.82,
+    color: selected ? "#e6fbff" : value === null ? "rgba(104, 124, 153, 0.38)" : value === 0 ? "rgba(127, 144, 168, 0.46)" : "rgba(141, 199, 255, 0.48)",
     weight: selected ? 2.2 : 0.85,
-    opacity: selected ? 1 : 0.82
+    opacity: selected ? 1 : 0.86
   };
 }
 
 function colorForIntensity(value) {
-  if (value === null || value === undefined) return "#0e1523";
-  if (value <= 0) return "#151f32";
+  if (value === null || value === undefined) return "#101827";
+  if (value <= 0) return "#1b2638";
 
   const scaleMax = Math.max(10, state.maxIntensity || 0);
   const t = clamp(Math.log1p(value) / Math.log1p(scaleMax), 0, 1);
@@ -696,7 +716,7 @@ function buildCountryTooltip(iso, fallbackName) {
 
   const diseaseLabel = metric.activeSeries === 1 ? "disease series" : "disease series";
   const weekText = metric.latestWeek ? ` · latest ${escapeHtml(formatWeekShort(metric.latestWeek))}` : "";
-  return `<span class="tooltip-title">${escapeHtml(name)}</span><span class="tooltip-row"><strong>${escapeHtml(formatNumber(metric.totalNew))}</strong> new cases</span><span class="tooltip-row">${escapeHtml(String(metric.activeSeries))} active ${diseaseLabel}${weekText}</span>`;
+  return `<span class="tooltip-title">${escapeHtml(name)}</span><span class="tooltip-row"><strong>${escapeHtml(formatNumber(metric.totalNew))}</strong> new cases · trailing 6 weeks</span><span class="tooltip-row">${escapeHtml(String(metric.activeSeries))} active ${diseaseLabel}${weekText}</span>`;
 }
 
 function renderGhanaSpotlight() {
@@ -739,13 +759,16 @@ function renderGhanaSpotlight() {
 
 function renderFeed() {
   const feed = [...(state.data?.feed || [])].sort((a, b) => weekSortValue(b.week) - weekSortValue(a.week));
+  els.feedList.classList.remove("is-truncated");
 
   if (!feed.length) {
     els.feedList.innerHTML = `<div class="feed-empty">No feed events in the current dataset.</div>`;
     return;
   }
 
-  els.feedList.innerHTML = feed.map(item => {
+  const visibleFeed = feed.slice(0, FEED_VISIBLE_LIMIT);
+  els.feedList.classList.toggle("is-truncated", feed.length > visibleFeed.length);
+  els.feedList.innerHTML = visibleFeed.map(item => {
     const type = sanitizeType(item.type);
     const typeLabel = type.replace(/_/g, " ");
     const country = state.countriesByIso.get(item.country)?.name || item.country || "Unknown country";
@@ -760,14 +783,94 @@ function renderFeed() {
             <span>${escapeHtml(country)}</span>
             <span aria-hidden="true">·</span>
             <span>${escapeHtml(disease)}</span>
-            <span aria-hidden="true">·</span>
-            <span>${escapeHtml(week)}</span>
           </div>
           <p class="feed-text">${escapeHtml(item.text || "No description provided.")}</p>
         </div>
-        <span class="feed-type feed-type-${escapeHtml(type)}">${escapeHtml(typeLabel)}</span>
+        <div class="feed-side">
+          <span class="feed-type feed-type-${escapeHtml(type)}">${escapeHtml(typeLabel)}</span>
+          <span class="feed-week">${escapeHtml(week)}</span>
+        </div>
       </article>`;
   }).join("");
+}
+
+function buildChartWeeks(weeks) {
+  const sortedWeeks = [...(weeks || [])].sort(compareWeeks);
+  const validWeeks = [];
+  const invalidWeeks = [];
+
+  for (const week of sortedWeeks) {
+    if (parseIsoWeek(week.week)) validWeeks.push(week);
+    else invalidWeeks.push(week);
+  }
+
+  if (validWeeks.length < 2) return sortedWeeks;
+
+  const weeksByKey = new Map();
+  for (const week of validWeeks) {
+    const key = parseIsoWeek(week.week)?.key;
+    if (key && !weeksByKey.has(key)) weeksByKey.set(key, week);
+  }
+
+  const firstValue = weekSortValue(validWeeks[0].week);
+  const lastValue = weekSortValue(validWeeks[validWeeks.length - 1].week);
+  const weekCount = Math.max(1, Math.round((lastValue - firstValue) / WEEK_MS) + 1);
+  const filledWeeks = [];
+  const cursor = new Date(firstValue);
+
+  for (let index = 0; index < weekCount; index += 1) {
+    const key = weekKeyFromDate(cursor);
+    filledWeeks.push(weeksByKey.get(key) || createMissingChartWeek(key));
+    cursor.setUTCDate(cursor.getUTCDate() + 7);
+  }
+
+  return filledWeeks.concat(invalidWeeks);
+}
+
+function createMissingChartWeek(week) {
+  return {
+    week,
+    cases_new: null,
+    cases_cum: null,
+    deaths_new: null,
+    deaths_cum: null,
+    sources: []
+  };
+}
+
+function hasLongFlatSegment(weeks, minimumLength = 4) {
+  let runLength = 0;
+  let previousValue = null;
+
+  for (const week of [...(weeks || [])].sort(compareWeeks)) {
+    const value = week.cases_cum;
+    if (value === null || value === undefined) {
+      runLength = 0;
+      previousValue = null;
+      continue;
+    }
+
+    runLength = previousValue !== null && value === previousValue ? runLength + 1 : 1;
+    if (runLength >= minimumLength) return true;
+    previousValue = value;
+  }
+
+  return false;
+}
+
+function firstPeakIndex(values) {
+  let peakIndex = -1;
+  let peakValue = null;
+
+  values.forEach((value, index) => {
+    if (value === null || value === undefined) return;
+    if (peakValue === null || value > peakValue) {
+      peakValue = value;
+      peakIndex = index;
+    }
+  });
+
+  return { peakIndex, peakValue };
 }
 
 function renderTimeSeriesChart(chartKey, disease, options = {}) {
@@ -780,14 +883,17 @@ function renderTimeSeriesChart(chartKey, disease, options = {}) {
   const chart = getChart(chartKey, container);
   if (!chart) return;
 
-  const weeks = disease?.weeks || [];
-  if (!weeks.length || !weeks.some(hasAnyNumericValue)) {
+  const sourceWeeks = disease?.weeks || [];
+  if (!sourceWeeks.length || !sourceWeeks.some(hasAnyNumericValue)) {
     showChartMessage(chart, "No numeric weekly values available.");
     return;
   }
 
+  const weeks = buildChartWeeks(sourceWeeks);
   const showDeaths = Boolean(options.showDeaths) && weeks.some(week => week.deaths_new !== null || week.deaths_cum !== null);
+  const showGapNote = hasLongFlatSegment(sourceWeeks);
   const labels = weeks.map(week => formatWeekShort(week.week));
+  const cumulativeCases = weeks.map(week => week.cases_cum);
   const series = [
     {
       name: "New cases",
@@ -817,7 +923,7 @@ function renderTimeSeriesChart(chartKey, disease, options = {}) {
       name: "Cumulative cases",
       type: "line",
       yAxisIndex: 0,
-      data: weeks.map(week => week.cases_cum),
+      data: cumulativeCases,
       smooth: 0.32,
       symbol: "circle",
       symbolSize: 6,
@@ -846,6 +952,41 @@ function renderTimeSeriesChart(chartKey, disease, options = {}) {
       }
     }
   ];
+
+  const cumulativePeak = firstPeakIndex(cumulativeCases);
+  if (chartKey === "ghana" && cumulativePeak.peakIndex >= 0) {
+    series[1].markPoint = {
+      symbol: "circle",
+      symbolSize: 9,
+      itemStyle: {
+        color: "#eafcff",
+        borderColor: "#67e8f9",
+        borderWidth: 2,
+        shadowColor: "rgba(103, 232, 249, 0.55)",
+        shadowBlur: 10
+      },
+      label: {
+        show: true,
+        position: "top",
+        distance: 9,
+        formatter: params => `Peak ${formatNumber(params.value)}`,
+        color: "#dff9ff",
+        backgroundColor: "rgba(5, 10, 19, 0.88)",
+        borderColor: "rgba(103, 232, 249, 0.26)",
+        borderWidth: 1,
+        borderRadius: 7,
+        padding: [4, 7],
+        fontSize: 11,
+        fontWeight: 650
+      },
+      data: [
+        {
+          coord: [cumulativePeak.peakIndex, cumulativePeak.peakValue],
+          value: cumulativePeak.peakValue
+        }
+      ]
+    };
+  }
 
   if (showDeaths) {
     series.push(
@@ -893,11 +1034,24 @@ function renderTimeSeriesChart(chartKey, disease, options = {}) {
     textStyle: {
       fontFamily: "Geist Sans, Inter, ui-sans-serif, system-ui, sans-serif"
     },
+    graphic: showGapNote ? [{
+      type: "text",
+      left: 12,
+      bottom: 6,
+      silent: true,
+      style: {
+        text: "flat = no new reports received (reporting gap)",
+        fill: "#627389",
+        fontSize: 10,
+        fontWeight: 500,
+        fontFamily: "Geist Sans, Inter, ui-sans-serif, system-ui, sans-serif"
+      }
+    }] : [],
     grid: {
       left: chartKey === "detail" ? 44 : 58,
       right: showDeaths ? 46 : 20,
       top: 46,
-      bottom: 34
+      bottom: showGapNote ? 50 : 34
     },
     legend: {
       top: 8,
@@ -1209,9 +1363,55 @@ function formatShortDate(value) {
 }
 
 function weekSortValue(week) {
+  const parts = parseIsoWeek(week);
+  return parts ? isoWeekToDate(parts.year, parts.week).getTime() : 0;
+}
+
+function parseIsoWeek(week) {
   const match = String(week || "").match(/^(\d{4})-?W(\d{1,2})$/i);
-  if (!match) return 0;
-  return Number(match[1]) * 100 + Number(match[2]);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const weekNumber = Number(match[2]);
+  if (weekNumber < 1 || weekNumber > 53) return null;
+
+  const date = isoWeekToDate(year, weekNumber);
+  const roundTrip = isoWeekPartsFromDate(date);
+  if (roundTrip.year !== year || roundTrip.week !== weekNumber) return null;
+
+  return {
+    year,
+    week: weekNumber,
+    key: formatWeekLong(`${year}-W${String(weekNumber).padStart(2, "0")}`)
+  };
+}
+
+function isoWeekToDate(year, week) {
+  const januaryFourth = new Date(Date.UTC(year, 0, 4));
+  const dayNumber = (januaryFourth.getUTCDay() + 6) % 7;
+  const monday = new Date(januaryFourth.getTime());
+  monday.setUTCDate(januaryFourth.getUTCDate() - dayNumber + ((week - 1) * 7));
+  return monday;
+}
+
+function isoWeekPartsFromDate(date) {
+  const target = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  const dayNumber = (target.getUTCDay() + 6) % 7;
+  target.setUTCDate(target.getUTCDate() - dayNumber + 3);
+
+  const firstThursday = new Date(Date.UTC(target.getUTCFullYear(), 0, 4));
+  const firstDayNumber = (firstThursday.getUTCDay() + 6) % 7;
+  firstThursday.setUTCDate(firstThursday.getUTCDate() - firstDayNumber + 3);
+
+  return {
+    year: target.getUTCFullYear(),
+    week: 1 + Math.round((target.getTime() - firstThursday.getTime()) / WEEK_MS)
+  };
+}
+
+function weekKeyFromDate(date) {
+  const parts = isoWeekPartsFromDate(date);
+  return `${parts.year}-W${String(parts.week).padStart(2, "0")}`;
 }
 
 function compareWeeks(a, b) {
