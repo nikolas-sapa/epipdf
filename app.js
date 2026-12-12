@@ -278,13 +278,13 @@
   function makeProjection(width, height, bounds) {
     function rad(d) { return d * Math.PI / 180; }
     function mercY(lat) { return Math.log(Math.tan(Math.PI / 4 + rad(Math.max(-85, Math.min(85, lat))) / 2)); }
-    var x0 = bounds[0], x1 = bounds[2];
+    var x0 = rad(bounds[0]), x1 = rad(bounds[2]);
     var y0 = mercY(bounds[1]), y1 = mercY(bounds[3]);
     var sx = width / (x1 - x0), sy = height / (y1 - y0);
     var s = Math.min(sx, sy);
     var ox = (width - s * (x1 - x0)) / 2, oy = (height - s * (y1 - y0)) / 2;
     return function (lon, lat) {
-      return [ox + s * (lon - x0), oy + s * (mercY(lat) - y0)];
+      return [ox + s * (rad(lon) - x0), oy + s * (y1 - mercY(lat))];
     };
   }
 
