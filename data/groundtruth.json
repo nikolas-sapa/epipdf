@@ -1,0 +1,52 @@
+{
+  "description": "Hand-verified reference values from primary sources. verify.py cross-checks extracted data against these. Each entry cites its source - see docs/evidence.md",
+  "checks": [
+    {
+      "id": "ghana-cholera-peak-cumulative",
+      "country": "GHA",
+      "disease": "cholera",
+      "metric": "max_cumulative_cases_in_range",
+      "range": ["2024-W43", "2025-W20"],
+      "expected_min": 5000,
+      "expected_max": 8000,
+      "source": "WHO AFRO / Ghana Health Service: 6,145 cases by 13 Feb 2025, final >7,000 cases",
+      "note": "extraction should show Ghana cholera cumulative growing into thousands in this window"
+    },
+    {
+      "id": "ghana-cholera-outbreak-start",
+      "country": "GHA",
+      "disease": "cholera",
+      "metric": "first_appearance_week",
+      "expected_range": ["2024-W34", "2024-W44"],
+      "source": "WHO AFRO bulletin narrative: epidemiological alert 21 Aug 2024, Ada District",
+      "note": "first Ghana cholera row should appear no earlier than W34 and no later than W44 of 2024"
+    },
+    {
+      "id": "angola-cholera-2025-scale",
+      "country": "AGO",
+      "disease": "cholera",
+      "metric": "exists_with_cumulative_above",
+      "threshold": 10000,
+      "range": ["2025-W04", "2025-W37"],
+      "source": "WHO AFRO bulletins: Angola 13,818 cumulative cases / 500 deaths by late Apr 2025",
+      "note": "Angola's 2025 cholera outbreak was one of the continent's largest"
+    },
+    {
+      "id": "drc-mpox-ongoing-2025",
+      "country": "COD",
+      "disease": "mpox",
+      "metric": "exists_in_range",
+      "range": ["2025-W04", "2025-W37"],
+      "source": "WHO AFRO bulletins + post-PHEIC reporting: DRC mpox transmission continued through 2025-2026",
+      "note": "DRC mpox must appear in multiple 2025 bulletins"
+    },
+    {
+      "id": "events-per-bulletin-scale",
+      "metric": "rows_per_bulletin_median",
+      "expected_min": 50,
+      "expected_max": 130,
+      "source": "verified manual count: W9-2025 = 79 events, W10-2025 = 83 events",
+      "note": "bulletins yield ~80 event rows; far fewer = extraction failure, far more = over-parsing"
+    }
+  ]
+}
