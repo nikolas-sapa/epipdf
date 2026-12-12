@@ -210,9 +210,14 @@ def main():
     feed = list(seen.values())
 
     audit = {"cells_total": 0, "agreement_pct": 0, "flagged": 0, "groundtruth_check": {"disease": "cholera", "match_pct": 0}}
+    ledger = {}
     if os.path.exists(AUDIT):
         a = json.load(open(AUDIT))
-        gt = a.get("checks", {}).get("groundtruth", {})
+        chk = a.get("checks", {})
+        gt = chk.get("groundtruth", {})
+        arith = chk.get("arithmetic", {})
+        longi = chk.get("longitudinal", {})
+        silences = chk.get("silences", [])
         nchecks = gt.get("checks", 0)
         nmatch = gt.get("match", 0)
         audit = {
@@ -222,10 +227,23 @@ def main():
             "pass_rate": float(str(a.get("summary_text", "")).split("%")[0].split()[-1]) if "%" in a.get("summary_text", "") else 0,
             "groundtruth_check": {"disease": "cholera", "match_pct": round(100.0 * nmatch / nchecks, 1) if nchecks else 0, "checks": nchecks, "passed": nmatch},
         }
+        ledger = {
+            "arith_pass": arith.get("pass", 0),
+            "arith_fail": arith.get("fail", 0),
+            "longitudinal_consistent": longi.get("consistent", 0),
+            "revisions": longi.get("revisions", 0),
+            "suspect": longi.get("suspect", 0),
+            "rows_excluded": len(flagged),
+            "silences": len(silences) if isinstance(silences, list) else 0,
+        }
+        # publish the full audit alongside the dataset
+        import shutil
+        os.makedirs(os.path.join(BASE, "web", "data"), exist_ok=True)
+        shutil.copy(AUDIT, os.path.join(BASE, "web", "data", "audit.json"))
 
     out = {
         "meta": {"generated": __import__("datetime").datetime.utcnow().isoformat() + "Z",
-                 "bulletins_processed": len(bulletins), "audit": audit},
+                 "bulletins_processed": len(bulletins), "audit": audit, "ledger": ledger},
         "countries": [
             {"iso3": iso, "name": NAMES.get(iso, iso),
              "diseases": [{"disease": d, "weeks": w} for d, w in sorted(diseases.items())]}

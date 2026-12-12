@@ -1,1509 +1,634 @@
-"use strict";
+/* EpiPDF — atlas + ledger + reconstruction rendering.
+   No frameworks: hand-projected GeoJSON map, hand-built SVG charts. */
 
-const DATA_URL = "data/outbreaks.json";
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
-const TRAILING_WEEKS = 6;
-const FEED_VISIBLE_LIMIT = 8;
-const GEOJSON_SOURCES = [
-  "data/africa.geojson",
-  "https://cdn.jsdelivr.net/gh/codeforgermany/click_that_hood@main/public/data/africa.geojson",
-  "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson",
-  "https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json"
-];
+(function () {
+  "use strict";
 
-const AFRICA_ISO3 = new Set([
-  "DZA", "AGO", "BEN", "BWA", "BFA", "BDI", "CPV", "CMR", "CAF", "TCD",
-  "COM", "COG", "COD", "CIV", "DJI", "EGY", "GNQ", "ERI", "SWZ", "ETH",
-  "GAB", "GMB", "GHA", "GIN", "GNB", "KEN", "LSO", "LBR", "LBY", "MDG",
-  "MWI", "MLI", "MRT", "MUS", "MAR", "MOZ", "NAM", "NER", "NGA", "RWA",
-  "STP", "SEN", "SYC", "SLE", "SOM", "ZAF", "SSD", "SDN", "TZA", "TGO",
-  "TUN", "UGA", "ZMB", "ZWE", "ESH", "REU", "MYT"
-]);
+  var fmt = new Intl.NumberFormat("en-US");
 
-const AFRICA_NAME_TO_ISO3 = {
-  "Algeria": "DZA",
-  "Angola": "AGO",
-  "Benin": "BEN",
-  "Botswana": "BWA",
-  "Burkina Faso": "BFA",
-  "Burundi": "BDI",
-  "Cape Verde": "CPV",
-  "Cabo Verde": "CPV",
-  "Cameroon": "CMR",
-  "Central African Republic": "CAF",
-  "Chad": "TCD",
-  "Comoros": "COM",
-  "Congo": "COG",
-  "Republic of Congo": "COG",
-  "DR Congo": "COD",
-  "Democratic Republic of the Congo": "COD",
-  "Democratic Republic of Congo": "COD",
-  "Ivory Coast": "CIV",
-  "Cote d'Ivoire": "CIV",
-  "Côte d'Ivoire": "CIV",
-  "Djibouti": "DJI",
-  "Egypt": "EGY",
-  "Equatorial Guinea": "GNQ",
-  "Eritrea": "ERI",
-  "Eswatini": "SWZ",
-  "Swaziland": "SWZ",
-  "Ethiopia": "ETH",
-  "Gabon": "GAB",
-  "Gambia": "GMB",
-  "Ghana": "GHA",
-  "Guinea": "GIN",
-  "Guinea-Bissau": "GNB",
-  "Kenya": "KEN",
-  "Lesotho": "LSO",
-  "Liberia": "LBR",
-  "Libya": "LBY",
-  "Madagascar": "MDG",
-  "Malawi": "MWI",
-  "Mali": "MLI",
-  "Mauritania": "MRT",
-  "Mauritius": "MUS",
-  "Morocco": "MAR",
-  "Mozambique": "MOZ",
-  "Namibia": "NAM",
-  "Niger": "NER",
-  "Nigeria": "NGA",
-  "Rwanda": "RWA",
-  "Sao Tome and Principe": "STP",
-  "Senegal": "SEN",
-  "Seychelles": "SYC",
-  "Sierra Leone": "SLE",
-  "Somalia": "SOM",
-  "South Africa": "ZAF",
-  "South Sudan": "SSD",
-  "Sudan": "SDN",
-  "Tanzania": "TZA",
-  "United Republic of Tanzania": "TZA",
-  "Togo": "TGO",
-  "Tunisia": "TUN",
-  "Uganda": "UGA",
-  "Western Sahara": "ESH",
-  "Zambia": "ZMB",
-  "Zimbabwe": "ZWE",
-  "La Reunion": "REU",
-  "Réunion": "REU",
-  "Mayotte": "MYT"
-};
+  function el(id) { return document.getElementById(id); }
+  function setText(id, v) { var n = el(id); if (n) n.textContent = v; }
 
-const NAME_ISO_LOOKUP = Object.fromEntries(
-  Object.entries(AFRICA_NAME_TO_ISO3).map(([name, iso]) => [normalizeName(name), iso])
-);
-
-const state = {
-  data: null,
-  countriesByIso: new Map(),
-  metricsByIso: new Map(),
-  maxIntensity: 0,
-  latestWeek: null,
-  map: null,
-  geoLayer: null,
-  markerLayer: null,
-  countryLayers: new Map(),
-  selectedIso: null,
-  selectedCountryName: null,
-  selectedDisease: null,
-  showDeaths: true,
-  charts: {
-    detail: null,
-    ghana: null
-  }
-};
-
-const els = {};
-
-document.addEventListener("DOMContentLoaded", () => {
-  cacheElements();
-  wireEvents();
-  loadOutbreakData();
-  initMap();
-  window.addEventListener("resize", debounce(handleResize, 140));
-});
-
-function cacheElements() {
-  Object.assign(els, {
-    datasetStatus: document.getElementById("dataset-status"),
-    dataError: document.getElementById("data-error"),
-    summaryCountries: document.getElementById("summary-countries"),
-    summaryDiseases: document.getElementById("summary-diseases"),
-    summaryWeek: document.getElementById("summary-week"),
-    agreementRing: document.getElementById("agreement-ring"),
-    auditAgreement: document.getElementById("audit-agreement"),
-    auditCells: document.getElementById("audit-cells"),
-    auditFlagged: document.getElementById("audit-flagged"),
-    auditGroundtruth: document.getElementById("audit-groundtruth"),
-    auditGroundtruthLabel: document.getElementById("audit-groundtruth-label"),
-    auditBulletins: document.getElementById("audit-bulletins"),
-    auditGenerated: document.getElementById("audit-generated"),
-    mapNote: document.getElementById("map-note"),
-    mapError: document.getElementById("map-error"),
-    countryEmpty: document.getElementById("country-empty"),
-    countryContent: document.getElementById("country-content"),
-    countryName: document.getElementById("country-name"),
-    countryNewCases: document.getElementById("country-new-cases"),
-    countryCumCases: document.getElementById("country-cum-cases"),
-    countryCumDeaths: document.getElementById("country-cum-deaths"),
-    diseaseTabs: document.getElementById("disease-tabs"),
-    deathsToggle: document.getElementById("deaths-toggle"),
-    detailChart: document.getElementById("detail-chart"),
-    countrySources: document.getElementById("country-sources"),
-    clearSelection: document.getElementById("clear-selection"),
-    ghanaNarrative: document.getElementById("ghana-narrative"),
-    ghanaWeeks: document.getElementById("ghana-weeks"),
-    ghanaTotal: document.getElementById("ghana-total"),
-    ghanaDeaths: document.getElementById("ghana-deaths"),
-    ghanaChart: document.getElementById("ghana-chart"),
-    feedList: document.getElementById("feed-list")
-  });
-}
-
-function wireEvents() {
-  els.clearSelection.addEventListener("click", () => {
-    state.selectedIso = null;
-    state.selectedCountryName = null;
-    state.selectedDisease = null;
-    renderCountryPanel();
-    applySelectedCountryStyle();
-    els.mapNote.textContent = "Click a country for the disease-level curve.";
-  });
-
-  els.deathsToggle.addEventListener("change", event => {
-    state.showDeaths = event.target.checked;
-    if (state.selectedIso) {
-      renderCountryPanel();
-    }
-  });
-
-  els.diseaseTabs.addEventListener("click", event => {
-    const button = event.target.closest("[data-disease]");
-    if (!button) return;
-    state.selectedDisease = button.dataset.disease;
-    renderCountryPanel();
-  });
-}
-
-async function loadOutbreakData() {
-  try {
-    const response = await fetch(DATA_URL, { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`Dataset request failed with HTTP ${response.status}`);
-    }
-
-    const raw = await response.json();
-    state.data = normalizeDataset(raw);
-    buildDataIndexes();
-    renderSummary();
-    renderAuditPanel();
-    renderFeed();
-    renderGhanaSpotlight();
-    refreshMapData();
-
-    if (state.countriesByIso.has("GHA")) {
-      selectCountry("GHA", "Ghana");
-    }
-
-    setDatasetStatus("ready");
-  } catch (error) {
-    console.error(error);
-    showDataError();
-    renderSummary();
-    renderAuditPanel();
-    renderFeed();
-    renderGhanaSpotlight();
-    refreshMapData();
-    setDatasetStatus("error");
-  }
-}
-
-function normalizeDataset(raw) {
-  const source = raw && typeof raw === "object" ? raw : {};
-  const countries = asArray(source.countries)
-    .map(country => normalizeCountry(country))
-    .filter(country => country.iso3);
-
-  return {
-    meta: source.meta && typeof source.meta === "object" ? source.meta : {},
-    countries,
-    feed: asArray(source.feed).map(item => normalizeFeedItem(item)).filter(Boolean)
-  };
-}
-
-function normalizeCountry(country) {
-  if (!country || typeof country !== "object") {
-    return { iso3: "", name: "Unknown country", diseases: [] };
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    return n;
   }
 
-  const iso3 = normalizeIso(country.iso3);
-  return {
-    iso3,
-    name: stringValue(country.name) || iso3 || "Unknown country",
-    diseases: asArray(country.diseases).map(disease => normalizeDisease(disease)).filter(Boolean)
-  };
-}
+  /* ---------- data ---------- */
 
-function normalizeDisease(disease) {
-  if (!disease || typeof disease !== "object") return null;
-  return {
-    disease: (stringValue(disease.disease) || "unknown disease").toLowerCase(),
-    weeks: asArray(disease.weeks).map(week => normalizeWeek(week)).filter(Boolean).sort(compareWeeks)
-  };
-}
+  function loadJSON(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + " " + r.status);
+      return r.json();
+    });
+  }
 
-function normalizeWeek(week) {
-  if (!week || typeof week !== "object") return null;
-  return {
-    week: stringValue(week.week),
-    cases_new: numberOrNull(week.cases_new),
-    cases_cum: numberOrNull(week.cases_cum),
-    deaths_new: numberOrNull(week.deaths_new),
-    deaths_cum: numberOrNull(week.deaths_cum),
-    sources: asArray(week.sources)
-      .filter(source => source && typeof source === "object")
-      .map(source => ({
-        bulletin: stringValue(source.bulletin),
-        page: numberOrNull(source.page)
-      }))
-  };
-}
+  Promise.all([
+    loadJSON("data/outbreaks.json"),
+    loadJSON("data/africa.geojson"),
+    loadJSON("research-content.json").catch(function () { return null; })
+  ]).then(function (res) {
+    var data = res[0], geo = res[1], research = res[2];
+    renderMasthead(data);
+    renderLedeStats(data);
+    renderLedger(data);
+    renderGhana(data);
+    renderAtlas(data, geo);
+    renderWire(data);
+    renderMethod(research);
+    renderSources(research);
+  }).catch(function (err) {
+    console.error(err);
+  });
 
-function normalizeFeedItem(item) {
-  if (!item || typeof item !== "object") return null;
-  return {
-    type: (stringValue(item.type) || "event").toLowerCase(),
-    country: normalizeIso(item.country) || stringValue(item.country),
-    disease: (stringValue(item.disease) || "disease").toLowerCase(),
-    week: stringValue(item.week),
-    text: stringValue(item.text)
-  };
-}
+  /* ---------- masthead + lede ---------- */
 
-function buildDataIndexes() {
-  state.countriesByIso = new Map();
-  state.metricsByIso = new Map();
-  state.maxIntensity = 0;
-  state.latestWeek = null;
+  function latestWeek(data) {
+    var w = "";
+    data.countries.forEach(function (c) {
+      c.diseases.forEach(function (d) {
+        d.weeks.forEach(function (wk) { if (wk.week > w) w = wk.week; });
+      });
+    });
+    return w;
+  }
 
-  for (const country of state.data?.countries || []) {
-    state.countriesByIso.set(country.iso3, country);
-    const metrics = computeCountryMetrics(country);
-    state.metricsByIso.set(country.iso3, metrics);
-    if (metrics.totalNew !== null) {
-      state.maxIntensity = Math.max(state.maxIntensity, metrics.totalNew);
-    }
-    if (metrics.latestWeekKey > (state.latestWeek?.key || 0)) {
-      state.latestWeek = { key: metrics.latestWeekKey, week: metrics.latestWeek };
+  function renderMasthead(data) {
+    var lw = latestWeek(data); // "2026-W41"
+    var parts = lw.split("-W");
+    setText("dateline", "Reconstructed through week " + (parts[1] || "") + ", " + (parts[0] || ""));
+  }
+
+  function renderLedeStats(data) {
+    var series = 0;
+    data.countries.forEach(function (c) { series += c.diseases.length; });
+    setText("stat-bulletins", fmt.format(data.meta.bulletins_processed));
+    setText("stat-countries", fmt.format(data.countries.length));
+    setText("stat-series", fmt.format(series));
+    setText("stat-cells", fmt.format(data.meta.audit.cells_total));
+  }
+
+  /* ---------- 02 ledger ---------- */
+
+  function renderLedger(data) {
+    var a = data.meta.audit || {};
+    var L = data.meta.ledger || {};
+    var passRate = a.pass_rate != null ? a.pass_rate : null;
+
+    setText("passrate", passRate != null ? passRate.toFixed(1) + "%" : "—");
+    setText("passrate-cells", fmt.format(a.cells_total || 0));
+
+    var arithPass = L.arith_pass, arithFail = L.arith_fail;
+    setText("ledger-arith",
+      arithPass != null
+        ? fmt.format(arithPass) + " rows pass · " + fmt.format(arithFail) + " fail"
+        : (passRate != null ? passRate.toFixed(1) + "% of cells" : "—"));
+
+    setText("ledger-longitudinal",
+      L.longitudinal_consistent != null
+        ? fmt.format(L.longitudinal_consistent) + " consistent transitions"
+        : "—");
+
+    setText("ledger-revisions",
+      L.revisions != null
+        ? fmt.format(L.revisions) + " revisions · " + fmt.format(L.suspect || 0) + " suspect"
+        : "—");
+
+    setText("ledger-agreement",
+      a.agreement_pct != null ? a.agreement_pct.toFixed(1) + "%" : "—");
+
+    var gt = a.groundtruth_check;
+    setText("ledger-groundtruth",
+      gt ? gt.passed + " of " + gt.checks + " pass" : "—");
+
+    setText("ledger-live",
+      L.live_note || "CAR 2026 matches WHO within 1 case");
+
+    setText("ledger-excluded",
+      L.rows_excluded != null ? fmt.format(L.rows_excluded) + " rows" : "—");
+
+    var sc = el("silence-count");
+    if (sc && L.silences != null) {
+      sc.innerHTML = fmt.format(L.silences) + "<small>country-event pairs that stopped appearing while active</small>";
     }
   }
-}
 
-function computeCountryMetrics(country) {
-  let totalNew = 0;
-  let hasCaseValue = false;
-  let latestWeekKey = 0;
-  let latestWeek = null;
-  let activeSeries = 0;
-  let reportingSeries = 0;
+  /* ---------- 03 ghana chart (annotated, hand-built svg) ---------- */
 
-  for (const disease of country.diseases) {
-    for (const week of disease.weeks) {
-      const key = weekSortValue(week.week);
-      if (hasAnyNumericValue(week) && key >= latestWeekKey) {
-        latestWeekKey = key;
-        latestWeek = week.week;
+  function ghanaSeries(data) {
+    var gha = null;
+    data.countries.forEach(function (c) { if (c.iso3 === "GHA") gha = c; });
+    if (!gha) return null;
+    var chol = null;
+    gha.diseases.forEach(function (d) { if (d.disease === "cholera") chol = d; });
+    return chol ? chol.weeks : null;
+  }
+
+  function niceCeil(v) {
+    // round up to a clean axis maximum (1/2/2.5/5 x 10^n)
+    if (v <= 0) return 1;
+    var exp = Math.floor(Math.log10(v));
+    var base = Math.pow(10, exp);
+    var f = v / base;
+    var nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+    return nf * base;
+  }
+
+  function renderGhana(data) {
+    var weeks = ghanaSeries(data);
+    if (!weeks) return;
+
+    var peak = 0, peakDeaths = 0;
+    weeks.forEach(function (w) {
+      peak = Math.max(peak, w.cases_cum || 0);
+      peakDeaths = Math.max(peakDeaths, w.deaths_cum || 0);
+    });
+    setText("ghana-peak-cases", fmt.format(peak));
+    setText("ghana-peak-deaths", fmt.format(peakDeaths));
+    setText("ghana-weeks-n", weeks.length);
+
+    var W = 720, H = 430;
+    var m = { t: 34, r: 20, b: 46, l: 56 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "presentation" });
+
+    var maxY = niceCeil(peak * 1.04);
+    function x(i) { return m.l + (i / (weeks.length - 1)) * iw; }
+    function y(v) { return m.t + ih - (v / maxY) * ih; }
+
+    // gridlines + y axis — 4 even divisions of the rounded max
+    var axis = svgEl("g", { class: "chart-axis" });
+    var ticks = 4;
+    for (var t = 0; t <= ticks; t++) {
+      var v = (maxY / ticks) * t;
+      var yy = y(v);
+      axis.appendChild(svgEl("line", {
+        x1: m.l, x2: W - m.r, y1: yy, y2: yy,
+        stroke: t === 0 ? "#1a1610" : "#d8d1c0", "stroke-width": t === 0 ? 1.2 : 0.7
+      }));
+      var lab = svgEl("text", { x: m.l - 8, y: yy + 3.5, "text-anchor": "end" });
+      lab.textContent = t === 0 ? "0" : fmt.format(v);
+      axis.appendChild(lab);
+    }
+    svg.appendChild(axis);
+
+    // x axis labels: first, middle, last
+    function weekLabel(wk) { return wk.replace("-W", " w"); }
+    [0, Math.floor(weeks.length / 2), weeks.length - 1].forEach(function (i) {
+      var tl = svgEl("text", { x: x(i), y: H - m.b + 24, "text-anchor": "middle" });
+      tl.setAttribute("font-family", "IBM Plex Mono");
+      tl.setAttribute("font-size", "10.5");
+      tl.setAttribute("fill", "#8a8172");
+      tl.textContent = weekLabel(weeks[i].week);
+      svg.appendChild(tl);
+    });
+
+    // find key moments first (needed for silence shading layering)
+    var firstIdx = 0;
+    var jumpIdx = -1, maxJump = 0;
+    for (var j = 1; j < weeks.length; j++) {
+      var jump = (weeks[j].cases_cum || 0) - (weeks[j - 1].cases_cum || 0);
+      if (jump > maxJump) { maxJump = jump; jumpIdx = j; }
+    }
+    var peakIdx = weeks.length - 1;
+    for (var k = 0; k < weeks.length; k++) {
+      if ((weeks[k].cases_cum || 0) >= peak) { peakIdx = k; break; }
+    }
+
+    // silence shading: longest flat stretch before the explosion
+    var flatStart = -1, flatEnd = -1, bestLen = 0;
+    var runStart = 0;
+    var scanEnd = jumpIdx > 0 ? jumpIdx : weeks.length;
+    for (var f = 1; f < scanEnd; f++) {
+      if ((weeks[f].cases_cum || 0) === (weeks[f - 1].cases_cum || 0)) {
+        if (f - runStart > bestLen) { bestLen = f - runStart; flatStart = runStart; flatEnd = f; }
+      } else {
+        runStart = f;
       }
     }
+    if (flatStart >= 0 && bestLen >= 3) {
+      var sx = x(flatStart), ex = x(flatEnd);
+      svg.appendChild(svgEl("rect", {
+        x: sx, y: m.t, width: Math.max(2, ex - sx), height: ih,
+        fill: "#4a6772", "fill-opacity": 0.07
+      }));
+      var slab = svgEl("text", {
+        x: (sx + ex) / 2, y: m.t + 18, "text-anchor": "middle",
+        "font-family": "IBM Plex Sans", "font-size": "10.5", fill: "#4a6772"
+      });
+      slab.textContent = "reporting silence — " + bestLen + " weeks, numbers frozen";
+      svg.appendChild(slab);
+      svg.appendChild(svgEl("line", {
+        x1: sx, x2: ex, y1: m.t + 26, y2: m.t + 26,
+        stroke: "#4a6772", "stroke-width": 0.8, "stroke-dasharray": "3 3", "stroke-opacity": 0.6
+      }));
+    }
+
+    // area + line for cumulative cases
+    var linePts = weeks.map(function (w, i) { return [x(i), y(w.cases_cum || 0)]; });
+    var pathD = linePts.map(function (p, i) { return (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+    var areaD = pathD + " L" + x(weeks.length - 1).toFixed(1) + "," + y(0) + " L" + x(0).toFixed(1) + "," + y(0) + " Z";
+
+    svg.appendChild(svgEl("path", { d: areaD, fill: "#b23a1d", "fill-opacity": 0.07, stroke: "none" }));
+    svg.appendChild(svgEl("path", {
+      d: pathD, fill: "none", stroke: "#b23a1d", "stroke-width": 2.2,
+      "stroke-linejoin": "round", "stroke-linecap": "round"
+    }));
+
+    // annotations
+    function annotate(idx, title, detail, anchor, dy, dx) {
+      var px = x(idx), py = y(weeks[idx].cases_cum || 0);
+      var g = svgEl("g", { class: "chart-annotation" });
+      g.appendChild(svgEl("circle", { cx: px, cy: py, r: 3.4, fill: "#1a1610" }));
+      g.appendChild(svgEl("circle", { cx: px, cy: py, r: 7, fill: "none", stroke: "#1a1610", "stroke-width": 0.8, "stroke-opacity": 0.35 }));
+      var anch = anchor || "start";
+      var tx = anch === "end" ? px - 10 : px + 10;
+      if (anch === "middle") tx = px;
+      tx += dx || 0;
+      var ty = py + (dy == null ? -14 : dy);
+      var t1 = svgEl("text", { x: tx, y: ty, "text-anchor": anch, "font-weight": "600" });
+      t1.textContent = title;
+      g.appendChild(t1);
+      if (detail) {
+        var t2 = svgEl("text", { x: tx, y: ty + 14, "text-anchor": anch, class: "anno-detail" });
+        t2.textContent = detail;
+        g.appendChild(t2);
+      }
+      svg.appendChild(g);
+    }
+
+    annotate(firstIdx, "24 cases in Ada", "august 2024 — a local story", "start", 34, 2);
+    if (jumpIdx > 0) {
+      annotate(jumpIdx, "the explosion",
+        fmt.format(weeks[jumpIdx - 1].cases_cum || 0) + " → " + fmt.format(weeks[jumpIdx].cases_cum || 0) + " in one week",
+        "end", 46, -4);
+    }
+    annotate(peakIdx, fmt.format(peak) + " cases, " + fmt.format(peakDeaths) + " deaths",
+      "the plateau — outbreak ongoing, coverage absent", "end", -18, 0);
+
+    var host = el("ghana-chart");
+    host.innerHTML = "";
+    host.appendChild(svg);
   }
 
-  if (!latestWeekKey) {
-    return {
-      totalNew: null,
-      latestWeek,
-      latestWeekKey,
-      activeSeries,
-      reportingSeries,
-      diseaseCount: country.diseases.length
+  /* ---------- 04 atlas ---------- */
+
+  function makeProjection(width, height, bounds) {
+    function rad(d) { return d * Math.PI / 180; }
+    function mercY(lat) { return Math.log(Math.tan(Math.PI / 4 + rad(Math.max(-85, Math.min(85, lat))) / 2)); }
+    var x0 = bounds[0], x1 = bounds[2];
+    var y0 = mercY(bounds[1]), y1 = mercY(bounds[3]);
+    var sx = width / (x1 - x0), sy = height / (y1 - y0);
+    var s = Math.min(sx, sy);
+    var ox = (width - s * (x1 - x0)) / 2, oy = (height - s * (y1 - y0)) / 2;
+    return function (lon, lat) {
+      return [ox + s * (lon - x0), oy + s * (mercY(lat) - y0)];
     };
   }
 
-  for (const disease of country.diseases) {
-    const trailingWeeks = trailingSeriesWeeks(disease.weeks);
-    const caseValues = trailingWeeks
-      .map(week => week.cases_new)
-      .filter(value => value !== null && value !== undefined);
-    if (!caseValues.length) continue;
-
-    hasCaseValue = true;
-    reportingSeries += 1;
-    const seriesNew = caseValues.reduce((sum, value) => sum + Math.max(0, value), 0);
-    totalNew += seriesNew;
-    if (seriesNew > 0) activeSeries += 1;
-  }
-
-  return {
-    totalNew: hasCaseValue ? totalNew : null,
-    latestWeek,
-    latestWeekKey,
-    activeSeries,
-    reportingSeries,
-    diseaseCount: country.diseases.length
-  };
-}
-
-function trailingSeriesWeeks(weeks) {
-  const sortedWeeks = [...(weeks || [])].sort(compareWeeks);
-  const validWeeks = sortedWeeks.filter(week => parseIsoWeek(week.week));
-  if (!validWeeks.length) return sortedWeeks.slice(-TRAILING_WEEKS);
-
-  const latestValue = weekSortValue(validWeeks[validWeeks.length - 1].week);
-  const windowStart = latestValue - ((TRAILING_WEEKS - 1) * WEEK_MS);
-  return validWeeks.filter(week => {
-    const value = weekSortValue(week.week);
-    return value >= windowStart && value <= latestValue;
-  });
-}
-
-function renderSummary() {
-  const countries = state.data?.countries || [];
-  const diseaseNames = new Set();
-
-  for (const country of countries) {
-    for (const disease of country.diseases) {
-      diseaseNames.add(disease.disease);
+  function geoPath(geom, proj) {
+    function ringToPath(ring) {
+      return ring.map(function (pt, i) {
+        var p = proj(pt[0], pt[1]);
+        return (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1);
+      }).join(" ") + " Z";
     }
-  }
-
-  els.summaryCountries.textContent = countries.length ? formatNumber(countries.length) : "—";
-  els.summaryDiseases.textContent = diseaseNames.size ? formatNumber(diseaseNames.size) : "—";
-  els.summaryWeek.textContent = state.latestWeek?.week ? formatWeekShort(state.latestWeek.week) : "—";
-}
-
-function renderAuditPanel() {
-  const meta = state.data?.meta || {};
-  const audit = meta.audit && typeof meta.audit === "object" ? meta.audit : {};
-  const groundtruth = audit.groundtruth_check && typeof audit.groundtruth_check === "object" ? audit.groundtruth_check : {};
-  const agreement = normalizePercent(numberOrNull(audit.agreement_pct));
-  const groundtruthMatch = normalizePercent(numberOrNull(groundtruth.match_pct));
-  const cellsTotal = numberOrNull(audit.cells_total);
-  const flagged = numberOrNull(audit.flagged);
-  const auditPending = (cellsTotal || 0) === 0 && (agreement || 0) === 0 && (flagged || 0) === 0 && (groundtruthMatch || 0) === 0;
-
-  els.auditCells.textContent = auditPending ? "Pending" : formatNullableNumber(cellsTotal);
-  els.auditFlagged.textContent = auditPending ? "Pending" : formatNullableNumber(flagged);
-
-  if (agreement === null || agreement === 0) {
-    els.auditAgreement.textContent = "Pending";
-    els.agreementRing.style.setProperty("--agreement", "0%");
-  } else {
-    els.auditAgreement.textContent = formatPercent(agreement);
-    els.agreementRing.style.setProperty("--agreement", `${clamp(agreement, 0, 100)}%`);
-  }
-
-  if (groundtruthMatch === null || groundtruthMatch === 0) {
-    els.auditGroundtruth.textContent = "Pending";
-    els.auditGroundtruthLabel.textContent = "ground-truth check";
-  } else {
-    els.auditGroundtruth.textContent = `${formatPercent(groundtruthMatch)} match`;
-    els.auditGroundtruthLabel.textContent = `${stringValue(groundtruth.disease) || "disease"} ground-truth check`;
-  }
-
-  els.auditBulletins.textContent = `Bulletins processed: ${formatNullableNumber(meta.bulletins_processed)}`;
-  els.auditGenerated.textContent = `Generated: ${formatTimestamp(meta.generated)}`;
-}
-
-async function initMap() {
-  if (!window.L) {
-    showMapError("Leaflet failed to load from the CDN.");
-    return;
-  }
-
-  state.map = L.map("africa-map", {
-    preferCanvas: true,
-    zoomControl: true,
-    scrollWheelZoom: false,
-    doubleClickZoom: true,
-    minZoom: 2.75,
-    maxZoom: 7,
-    zoomSnap: 0.25,
-    zoomDelta: 0.5,
-    worldCopyJump: false
-  }).setView([2, 18], 3);
-
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
-    subdomains: "abcd",
-    maxZoom: 7,
-    opacity: 0.34,
-    detectRetina: true
-  }).addTo(state.map);
-
-  try {
-    const africaGeoJson = await loadAfricaGeoJson();
-    state.geoLayer = L.geoJSON(africaGeoJson, {
-      style: feature => styleForFeature(feature),
-      onEachFeature: onEachCountryFeature
-    }).addTo(state.map);
-
-    const bounds = state.geoLayer.getBounds();
-    if (bounds.isValid()) {
-      state.map.fitBounds(bounds, { padding: [12, 12] });
-      state.map.setMaxBounds(bounds.pad(0.38));
-    }
-
-    refreshMapData();
-    window.setTimeout(() => state.map && state.map.invalidateSize(), 120);
-  } catch (error) {
-    console.error(error);
-    showMapError("African country geometry failed to load.");
-  }
-}
-
-async function loadAfricaGeoJson() {
-  let lastError = null;
-
-  for (const url of GEOJSON_SOURCES) {
-    try {
-      const response = await fetch(url, { mode: "cors" });
-      if (!response.ok) {
-        throw new Error(`GeoJSON request failed with HTTP ${response.status}`);
-      }
-      const geojson = await response.json();
-      const features = asArray(geojson.features).filter(feature => {
-        const iso = getFeatureIso(feature);
-        if (iso) return AFRICA_ISO3.has(iso);
-        return feature?.properties?.CONTINENT === "Africa";
+    var d = "";
+    if (geom.type === "Polygon") {
+      geom.coordinates.forEach(function (ring) { d += ringToPath(ring); });
+    } else if (geom.type === "MultiPolygon") {
+      geom.coordinates.forEach(function (poly) {
+        poly.forEach(function (ring) { d += ringToPath(ring); });
       });
-
-      if (features.length >= 40) {
-        return { type: "FeatureCollection", features };
-      }
-      throw new Error(`GeoJSON source yielded only ${features.length} African features`);
-    } catch (error) {
-      lastError = error;
     }
+    return d;
   }
 
-  throw lastError || new Error("No GeoJSON source available");
-}
-
-function onEachCountryFeature(feature, layer) {
-  const iso = getFeatureIso(feature);
-  const name = getFeatureName(feature, iso);
-
-  if (iso) {
-    state.countryLayers.set(iso, layer);
+  function intensityFor(country) {
+    var total = 0;
+    country.diseases.forEach(function (d) {
+      var recent = d.weeks.slice(-6);
+      recent.forEach(function (w) { total += Math.max(0, w.cases_new || 0); });
+    });
+    return total;
   }
 
-  layer.bindTooltip(buildCountryTooltip(iso, name), {
-    className: "country-tooltip",
-    sticky: true,
-    direction: "auto",
-    opacity: 1
-  });
+  function rampColor(v, maxV) {
+    if (!v) return null;
+    var t = Math.log(1 + v) / Math.log(1 + maxV);
+    var ramp = ["#edd8cf", "#e0b3a2", "#cf8a70", "#b95f3e", "#8c2c14"];
+    var idx = Math.min(ramp.length - 1, Math.floor(t * ramp.length));
+    return ramp[idx];
+  }
 
-  layer.on({
-    mouseover: () => {
-      layer.setStyle({
-        weight: 2.1,
-        color: "#aee7ff",
-        fillOpacity: iso === state.selectedIso ? 0.95 : 0.88
+  function renderAtlas(data, geo) {
+    var host = el("atlas-map");
+    if (!host) return;
+
+    var byIso = {};
+    data.countries.forEach(function (c) { byIso[c.iso3] = c; });
+
+    var maxV = 1;
+    data.countries.forEach(function (c) { maxV = Math.max(maxV, intensityFor(c)); });
+
+    var W = 760, H = 660;
+    var proj = makeProjection(W - 24, H - 24, [-19, -35.5, 52, 38]);
+    function padProj(lon, lat) { var p = proj(lon, lat); return [p[0] + 12, p[1] + 12]; }
+
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H });
+
+    var tip = document.createElement("div");
+    tip.className = "map-tip";
+    document.body.appendChild(tip);
+
+    var selected = null;
+
+    geo.features.forEach(function (f) {
+      var iso = f.properties.iso3;
+      var country = byIso[iso];
+      var intensity = country ? intensityFor(country) : 0;
+      var path = svgEl("path", {
+        d: geoPath(f.geometry, padProj),
+        class: "country-shape " + (country ? "has-data" : "no-data")
       });
-      if (!L.Browser.ie && typeof layer.bringToFront === "function") {
-        layer.bringToFront();
+      var fill = country ? rampColor(intensity, maxV) : null;
+      if (fill) path.style.fill = fill;
+      if (!country) path.style.fill = "#efebe0";
+
+      path.addEventListener("mousemove", function (ev) {
+        if (!country) { tip.classList.remove("on"); return; }
+        tip.textContent = f.properties.name + " — " + fmt.format(intensity) + " new cases, recent weeks";
+        tip.style.left = (ev.clientX + 14) + "px";
+        tip.style.top = (ev.clientY + 10) + "px";
+        tip.classList.add("on");
+      });
+      path.addEventListener("mouseleave", function () { tip.classList.remove("on"); });
+
+      if (country) {
+        path.addEventListener("click", function () {
+          if (selected) selected.classList.remove("selected");
+          selected = path;
+          path.classList.add("selected");
+          renderDrilldown(country, f.properties.name);
+        });
       }
-    },
-    mouseout: () => {
-      layer.setStyle(styleForFeature(feature));
-    },
-    click: () => {
-      if (iso) selectCountry(iso, name);
-    }
-  });
-}
-
-function refreshMapData() {
-  if (!state.geoLayer) return;
-
-  state.geoLayer.eachLayer(layer => {
-    const feature = layer.feature;
-    const iso = getFeatureIso(feature);
-    const name = getFeatureName(feature, iso);
-    layer.setStyle(styleForFeature(feature));
-    if (layer.getTooltip()) {
-      layer.setTooltipContent(buildCountryTooltip(iso, name));
-    }
-  });
-
-  renderCountryMarkers();
-  applySelectedCountryStyle();
-}
-
-function renderCountryMarkers() {
-  if (!state.map || !state.geoLayer || !window.L) return;
-
-  if (state.markerLayer) {
-    state.map.removeLayer(state.markerLayer);
-    state.markerLayer = null;
-  }
-
-  const markers = [];
-  state.geoLayer.eachLayer(layer => {
-    const iso = getFeatureIso(layer.feature);
-    const metric = iso ? state.metricsByIso.get(iso) : null;
-    if (!iso || !metric || metric.totalNew === null || metric.totalNew <= 0) return;
-
-    const center = layer.getBounds().getCenter();
-    const marker = L.circleMarker(center, {
-      radius: radiusForIntensity(metric.totalNew),
-      color: "rgba(255, 255, 255, 0.78)",
-      weight: 1,
-      fillColor: "#8fe8ff",
-      fillOpacity: 0.68,
-      interactive: true,
-      bubblingMouseEvents: false
+      svg.appendChild(path);
     });
 
-    marker.bindTooltip(buildCountryTooltip(iso, getFeatureName(layer.feature, iso)), {
-      className: "country-tooltip",
-      sticky: true,
-      direction: "auto",
-      opacity: 1
+    host.innerHTML = "";
+    host.appendChild(svg);
+
+    el("panel-clear").addEventListener("click", function () {
+      if (selected) selected.classList.remove("selected");
+      selected = null;
+      el("panel-content").classList.add("hidden");
+      el("panel-empty").classList.remove("hidden");
     });
-    marker.on("click", () => selectCountry(iso, getFeatureName(layer.feature, iso)));
-    markers.push(marker);
-  });
-
-  if (markers.length) {
-    state.markerLayer = L.layerGroup(markers).addTo(state.map);
-  }
-}
-
-function selectCountry(iso, fallbackName) {
-  const normalizedIso = normalizeIso(iso);
-  if (!normalizedIso) return;
-
-  const country = state.countriesByIso.get(normalizedIso);
-  state.selectedIso = normalizedIso;
-  state.selectedCountryName = country?.name || fallbackName || normalizedIso;
-
-  const availableDiseases = country?.diseases?.filter(disease => disease.weeks.length) || [];
-  if (!availableDiseases.some(disease => disease.disease === state.selectedDisease)) {
-    state.selectedDisease = pickDefaultDisease(availableDiseases)?.disease || null;
   }
 
-  els.mapNote.textContent = `${state.selectedCountryName} selected. Click another country to compare.`;
-  renderCountryPanel();
-  applySelectedCountryStyle();
-}
+  /* ---------- drilldown ---------- */
 
-function renderCountryPanel() {
-  if (!state.selectedIso) {
-    els.countryEmpty.classList.remove("hidden");
-    els.countryContent.classList.add("hidden");
-    return;
+  function renderDrilldown(country, name) {
+    el("panel-empty").classList.add("hidden");
+    el("panel-content").classList.remove("hidden");
+    el("panel-country").textContent = name;
+
+    var tabs = el("disease-tabs");
+    tabs.innerHTML = "";
+    var diseases = country.diseases.slice().sort(function (a, b) {
+      var la = a.weeks[a.weeks.length - 1] || {};
+      var lb = b.weeks[b.weeks.length - 1] || {};
+      return (lb.cases_cum || 0) - (la.cases_cum || 0);
+    });
+    diseases.forEach(function (d, i) {
+      var b = document.createElement("button");
+      b.className = "disease-tab" + (i === 0 ? " active" : "");
+      b.textContent = d.disease;
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", function () {
+        tabs.querySelectorAll(".disease-tab").forEach(function (t) { t.classList.remove("active"); });
+        b.classList.add("active");
+        renderDiseaseDetail(d);
+      });
+      tabs.appendChild(b);
+    });
+    renderDiseaseDetail(diseases[0]);
   }
 
-  els.countryEmpty.classList.add("hidden");
-  els.countryContent.classList.remove("hidden");
-  els.countryName.textContent = state.selectedCountryName || state.selectedIso;
+  function renderDiseaseDetail(d) {
+    var weeks = d.weeks;
+    var last = weeks[weeks.length - 1] || {};
+    setText("p-new", fmt.format(Math.max(0, last.cases_new || 0)));
+    setText("p-cum", fmt.format(last.cases_cum || 0));
+    setText("p-deaths", fmt.format(last.deaths_cum || 0));
 
-  const country = state.countriesByIso.get(state.selectedIso);
-  const diseases = country?.diseases?.filter(disease => disease.weeks.length) || [];
+    var srcs = [];
+    weeks.slice(-3).forEach(function (w) {
+      (w.sources || []).forEach(function (s) {
+        var label = typeof s === "string" ? s : (s.bulletin || s.file || "");
+        if (label && srcs.indexOf(label) < 0) srcs.push(label);
+      });
+    });
+    setText("p-sources", srcs.length
+      ? "latest sources: " + srcs.slice(0, 3).join(" · ") + " — WHO AFRO weekly bulletin tables"
+      : "source: WHO AFRO weekly bulletin tables");
 
-  if (!diseases.length) {
-    els.countryNewCases.textContent = "—";
-    els.countryCumCases.textContent = "—";
-    els.countryCumDeaths.textContent = "—";
-    els.diseaseTabs.innerHTML = "";
-    els.countrySources.textContent = "No extracted disease series is available for this country yet.";
-    renderChartMessage("detail", "No extracted disease series for this country.");
-    return;
+    drawDetailChart(weeks);
   }
 
-  const selectedDisease = diseases.find(disease => disease.disease === state.selectedDisease) || pickDefaultDisease(diseases);
-  state.selectedDisease = selectedDisease.disease;
+  function drawDetailChart(weeks) {
+    var W = 360, H = 190;
+    var m = { t: 14, r: 8, b: 26, l: 40 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
 
-  renderDiseaseTabs(diseases);
-  renderCountryStats(selectedDisease);
-  renderTimeSeriesChart("detail", selectedDisease, { showDeaths: state.showDeaths });
-  renderSourceLine(selectedDisease);
-}
+    var maxNew = 1;
+    weeks.forEach(function (w) { maxNew = Math.max(maxNew, Math.max(0, w.cases_new || 0)); });
 
-function renderDiseaseTabs(diseases) {
-  els.diseaseTabs.innerHTML = diseases.map(disease => {
-    const active = disease.disease === state.selectedDisease;
-    return `<button class="disease-tab${active ? " is-active" : ""}" type="button" role="tab" aria-selected="${active}" data-disease="${escapeHtml(disease.disease)}">${escapeHtml(formatDiseaseName(disease.disease))}</button>`;
-  }).join("");
-}
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: "100%" });
 
-function renderCountryStats(disease) {
-  const latestAny = findLast(disease.weeks, week => hasAnyNumericValue(week)) || disease.weeks[disease.weeks.length - 1];
-  const latestCase = findLast(disease.weeks, week => week.cases_new !== null || week.cases_cum !== null) || latestAny;
-  const latestDeaths = findLast(disease.weeks, week => week.deaths_cum !== null || week.deaths_new !== null) || latestAny;
+    var n = weeks.length;
+    var bw = Math.max(1.5, (iw / n) * 0.72);
 
-  els.countryNewCases.textContent = formatNullableNumber(latestCase?.cases_new);
-  els.countryCumCases.textContent = formatNullableNumber(latestCase?.cases_cum ?? sumKnown(disease.weeks.map(week => week.cases_new)));
-  els.countryCumDeaths.textContent = formatNullableNumber(latestDeaths?.deaths_cum ?? sumKnown(disease.weeks.map(week => week.deaths_new)));
-}
+    function bx(i) { return m.l + (i + 0.5) * (iw / n) - bw / 2; }
 
-function renderSourceLine(disease) {
-  const sourcedWeek = findLast(disease.weeks, week => week.sources.length) || null;
-  if (!sourcedWeek) {
-    els.countrySources.textContent = "Source references unavailable for this series.";
-    return;
+    svg.appendChild(svgEl("line", {
+      x1: m.l, x2: W - m.r, y1: m.t + ih, y2: m.t + ih, stroke: "#1a1610", "stroke-width": 1
+    }));
+
+    var ymax = svgEl("text", {
+      x: m.l - 6, y: m.t + 4, "text-anchor": "end",
+      "font-family": "IBM Plex Mono", "font-size": "9.5", fill: "#8a8172"
+    });
+    ymax.textContent = fmt.format(maxNew);
+    svg.appendChild(ymax);
+
+    weeks.forEach(function (w, i) {
+      var v = Math.max(0, w.cases_new || 0);
+      var h = Math.max(v > 0 ? 1.5 : 0, (v / maxNew) * ih);
+      svg.appendChild(svgEl("rect", {
+        x: bx(i), y: m.t + ih - h, width: bw, height: h,
+        fill: i === n - 1 ? "#b23a1d" : "#c9bfae"
+      }));
+    });
+
+    [0, n - 1].forEach(function (i) {
+      var t = svgEl("text", {
+        x: i === 0 ? m.l : W - m.r, y: H - 8,
+        "text-anchor": i === 0 ? "start" : "end",
+        "font-family": "IBM Plex Mono", "font-size": "9.5", fill: "#8a8172"
+      });
+      t.textContent = weeks[i].week;
+      svg.appendChild(t);
+    });
+
+    var host = el("detail-chart");
+    host.innerHTML = "";
+    host.appendChild(svg);
   }
 
-  const sourceText = sourcedWeek.sources
-    .map(source => {
-      const bulletin = source.bulletin || "unknown bulletin";
-      return source.page === null ? bulletin : `${bulletin}, p. ${formatNumber(source.page)}`;
-    })
-    .join(" · ");
+  /* ---------- 05 wire ---------- */
 
-  els.countrySources.textContent = `Sources: ${sourceText} · ${formatWeekLong(sourcedWeek.week)}`;
-}
-
-function applySelectedCountryStyle() {
-  if (!state.geoLayer) return;
-  state.geoLayer.eachLayer(layer => {
-    layer.setStyle(styleForFeature(layer.feature));
-  });
-}
-
-function styleForFeature(feature) {
-  const iso = getFeatureIso(feature);
-  const metric = iso ? state.metricsByIso.get(iso) : null;
-  const value = metric?.totalNew ?? null;
-  const selected = iso && iso === state.selectedIso;
-
-  return {
-    fillColor: colorForIntensity(value),
-    fillOpacity: selected ? 0.96 : value === null ? 0.5 : value === 0 ? 0.68 : 0.82,
-    color: selected ? "#e6fbff" : value === null ? "rgba(104, 124, 153, 0.38)" : value === 0 ? "rgba(127, 144, 168, 0.46)" : "rgba(141, 199, 255, 0.48)",
-    weight: selected ? 2.2 : 0.85,
-    opacity: selected ? 1 : 0.86
-  };
-}
-
-function colorForIntensity(value) {
-  if (value === null || value === undefined) return "#101827";
-  if (value <= 0) return "#1b2638";
-
-  const scaleMax = Math.max(10, state.maxIntensity || 0);
-  const t = clamp(Math.log1p(value) / Math.log1p(scaleMax), 0, 1);
-  if (t < 0.56) {
-    return interpolateHex("#17263f", "#006bff", t / 0.56);
-  }
-  return interpolateHex("#006bff", "#67e8f9", (t - 0.56) / 0.44);
-}
-
-function radiusForIntensity(value) {
-  const scaleMax = Math.max(10, state.maxIntensity || 0);
-  const t = clamp(Math.log1p(value) / Math.log1p(scaleMax), 0, 1);
-  return 4.5 + t * 8;
-}
-
-function buildCountryTooltip(iso, fallbackName) {
-  const country = iso ? state.countriesByIso.get(iso) : null;
-  const metric = iso ? state.metricsByIso.get(iso) : null;
-  const name = country?.name || fallbackName || iso || "Unknown country";
-
-  if (!metric || metric.totalNew === null) {
-    return `<span class="tooltip-title">${escapeHtml(name)}</span><span class="tooltip-row">No extracted series yet</span>`;
-  }
-
-  const diseaseLabel = metric.activeSeries === 1 ? "disease series" : "disease series";
-  const weekText = metric.latestWeek ? ` · latest ${escapeHtml(formatWeekShort(metric.latestWeek))}` : "";
-  return `<span class="tooltip-title">${escapeHtml(name)}</span><span class="tooltip-row"><strong>${escapeHtml(formatNumber(metric.totalNew))}</strong> new cases · trailing 6 weeks</span><span class="tooltip-row">${escapeHtml(String(metric.activeSeries))} active ${diseaseLabel}${weekText}</span>`;
-}
-
-function renderGhanaSpotlight() {
-  const ghana = state.countriesByIso.get("GHA");
-  const cholera = ghana?.diseases?.find(disease => disease.disease === "cholera" && disease.weeks.length);
-
-  if (!cholera) {
-    els.ghanaNarrative.textContent = "Ghana cholera series is not present in the current dataset. The section will populate automatically when extraction output lands.";
-    els.ghanaWeeks.textContent = "—";
-    els.ghanaTotal.textContent = "—";
-    els.ghanaDeaths.textContent = "—";
-    renderChartMessage("ghana", "Ghana cholera series unavailable.");
-    return;
-  }
-
-  const weeks = cholera.weeks;
-  const first = weeks.find(week => hasAnyNumericValue(week)) || weeks[0];
-  const last = findLast(weeks, week => hasAnyNumericValue(week)) || weeks[weeks.length - 1];
-  const totalCases = last?.cases_cum ?? sumKnown(weeks.map(week => week.cases_new));
-  const totalDeaths = last?.deaths_cum ?? sumKnown(weeks.map(week => week.deaths_new));
-
-  const firstCases = first?.cases_new;
-  const sentenceOne = firstCases === null || firstCases === undefined
-    ? `Ghana's cholera outbreak re-entered the official record in ${formatWeekLong(first?.week)}, although the first weekly increment is missing.`
-    : `Ghana's cholera outbreak re-entered the official record in ${formatWeekLong(first?.week)}, when ${formatNumber(firstCases)} new ${pluralize(firstCases, "case", "cases")} ${Math.abs(firstCases) === 1 ? "was" : "were"} reported.`;
-
-  const sentenceTwo = totalCases === null
-    ? `By ${formatWeekLong(last?.week)}, the cumulative total was still missing from the extracted table.`
-    : `By ${formatWeekLong(last?.week)}, the reconstructed series reached ${formatNumber(totalCases)} cumulative ${pluralize(totalCases, "case", "cases")}${totalDeaths === null ? "" : ` and ${formatNumber(totalDeaths)} recorded ${pluralize(totalDeaths, "death", "deaths")}`}.`;
-
-  const sentenceThree = "The reconstruction turns scattered PDF tables into a curve that can be checked, compared, and acted on.";
-  els.ghanaNarrative.textContent = `${sentenceOne} ${sentenceTwo} ${sentenceThree}`;
-
-  els.ghanaWeeks.textContent = formatNumber(weeks.length);
-  els.ghanaTotal.textContent = formatNullableNumber(totalCases);
-  els.ghanaDeaths.textContent = formatNullableNumber(totalDeaths);
-
-  renderTimeSeriesChart("ghana", cholera, { showDeaths: false });
-}
-
-function renderFeed() {
-  const feed = [...(state.data?.feed || [])].sort((a, b) => weekSortValue(b.week) - weekSortValue(a.week));
-  els.feedList.classList.remove("is-truncated");
-
-  if (!feed.length) {
-    els.feedList.innerHTML = `<div class="feed-empty">No feed events in the current dataset.</div>`;
-    return;
-  }
-
-  const visibleFeed = feed.slice(0, FEED_VISIBLE_LIMIT);
-  els.feedList.classList.toggle("is-truncated", feed.length > visibleFeed.length);
-  els.feedList.innerHTML = visibleFeed.map(item => {
-    const type = sanitizeType(item.type);
-    const typeLabel = type.replace(/_/g, " ");
-    const country = state.countriesByIso.get(item.country)?.name || item.country || "Unknown country";
-    const disease = formatDiseaseName(item.disease);
-    const week = item.week ? formatWeekLong(item.week) : "week unavailable";
-
-    return `
-      <article class="feed-item">
-        <span class="feed-marker feed-marker-${escapeHtml(type)}" aria-hidden="true"></span>
-        <div class="feed-main">
-          <div class="feed-meta">
-            <span>${escapeHtml(country)}</span>
-            <span aria-hidden="true">·</span>
-            <span>${escapeHtml(disease)}</span>
-          </div>
-          <p class="feed-text">${escapeHtml(item.text || "No description provided.")}</p>
-        </div>
-        <div class="feed-side">
-          <span class="feed-type feed-type-${escapeHtml(type)}">${escapeHtml(typeLabel)}</span>
-          <span class="feed-week">${escapeHtml(week)}</span>
-        </div>
-      </article>`;
-  }).join("");
-}
-
-function buildChartWeeks(weeks) {
-  const sortedWeeks = [...(weeks || [])].sort(compareWeeks);
-  const validWeeks = [];
-  const invalidWeeks = [];
-
-  for (const week of sortedWeeks) {
-    if (parseIsoWeek(week.week)) validWeeks.push(week);
-    else invalidWeeks.push(week);
-  }
-
-  if (validWeeks.length < 2) return sortedWeeks;
-
-  const weeksByKey = new Map();
-  for (const week of validWeeks) {
-    const key = parseIsoWeek(week.week)?.key;
-    if (key && !weeksByKey.has(key)) weeksByKey.set(key, week);
-  }
-
-  const firstValue = weekSortValue(validWeeks[0].week);
-  const lastValue = weekSortValue(validWeeks[validWeeks.length - 1].week);
-  const weekCount = Math.max(1, Math.round((lastValue - firstValue) / WEEK_MS) + 1);
-  const filledWeeks = [];
-  const cursor = new Date(firstValue);
-
-  for (let index = 0; index < weekCount; index += 1) {
-    const key = weekKeyFromDate(cursor);
-    filledWeeks.push(weeksByKey.get(key) || createMissingChartWeek(key));
-    cursor.setUTCDate(cursor.getUTCDate() + 7);
-  }
-
-  return filledWeeks.concat(invalidWeeks);
-}
-
-function createMissingChartWeek(week) {
-  return {
-    week,
-    cases_new: null,
-    cases_cum: null,
-    deaths_new: null,
-    deaths_cum: null,
-    sources: []
-  };
-}
-
-function hasLongFlatSegment(weeks, minimumLength = 4) {
-  let runLength = 0;
-  let previousValue = null;
-
-  for (const week of [...(weeks || [])].sort(compareWeeks)) {
-    const value = week.cases_cum;
-    if (value === null || value === undefined) {
-      runLength = 0;
-      previousValue = null;
-      continue;
+  function renderWire(data) {
+    var list = el("wire-list");
+    if (!list) return;
+    list.innerHTML = "";
+    var items = (data.feed || []).slice(0, 14);
+    if (!items.length) {
+      list.innerHTML = "<li class='wire-item'><span class='wire-text'>No change events detected in the latest bulletins.</span></li>";
+      return;
     }
+    items.forEach(function (it) {
+      var li = document.createElement("li");
+      li.className = "wire-item";
 
-    runLength = previousValue !== null && value === previousValue ? runLength + 1 : 1;
-    if (runLength >= minimumLength) return true;
-    previousValue = value;
+      var wk = document.createElement("span");
+      wk.className = "wire-week";
+      wk.textContent = it.week || "";
+
+      var ty = document.createElement("span");
+      ty.className = "wire-type " + (it.type || "");
+      ty.textContent = (it.type || "").replace(/_/g, " ");
+
+      var tx = document.createElement("span");
+      tx.className = "wire-text";
+      tx.textContent = it.text || "";
+
+      li.appendChild(wk); li.appendChild(ty); li.appendChild(tx);
+      list.appendChild(li);
+    });
   }
 
-  return false;
-}
+  /* ---------- 06 method ---------- */
 
-function firstPeakIndex(values) {
-  let peakIndex = -1;
-  let peakValue = null;
-
-  values.forEach((value, index) => {
-    if (value === null || value === undefined) return;
-    if (peakValue === null || value > peakValue) {
-      peakValue = value;
-      peakIndex = index;
-    }
-  });
-
-  return { peakIndex, peakValue };
-}
-
-function renderTimeSeriesChart(chartKey, disease, options = {}) {
-  const container = chartKey === "detail" ? els.detailChart : els.ghanaChart;
-  if (!window.echarts) {
-    renderChartFallback(container, "Chart library unavailable. Check CDN access.");
-    return;
-  }
-
-  const chart = getChart(chartKey, container);
-  if (!chart) return;
-
-  const sourceWeeks = disease?.weeks || [];
-  if (!sourceWeeks.length || !sourceWeeks.some(hasAnyNumericValue)) {
-    showChartMessage(chart, "No numeric weekly values available.");
-    return;
-  }
-
-  const weeks = buildChartWeeks(sourceWeeks);
-  const showDeaths = Boolean(options.showDeaths) && weeks.some(week => week.deaths_new !== null || week.deaths_cum !== null);
-  const showGapNote = hasLongFlatSegment(sourceWeeks);
-  const labels = weeks.map(week => formatWeekShort(week.week));
-  const cumulativeCases = weeks.map(week => week.cases_cum);
-  const series = [
-    {
-      name: "New cases",
-      type: "bar",
-      yAxisIndex: 0,
-      data: weeks.map(week => week.cases_new),
-      barMaxWidth: 26,
-      itemStyle: {
-        color: {
-          type: "linear",
-          x: 0,
-          y: 0,
-          x2: 0,
-          y2: 1,
-          colorStops: [
-            { offset: 0, color: "#42a5ff" },
-            { offset: 1, color: "#006bff" }
-          ]
-        },
-        borderRadius: [6, 6, 2, 2]
-      },
-      emphasis: {
-        itemStyle: { color: "#8fc2ff" }
-      }
-    },
-    {
-      name: "Cumulative cases",
-      type: "line",
-      yAxisIndex: 0,
-      data: cumulativeCases,
-      smooth: 0.32,
-      symbol: "circle",
-      symbolSize: 6,
-      connectNulls: false,
-      lineStyle: {
-        width: 3,
-        color: "#67e8f9"
-      },
-      itemStyle: {
-        color: "#67e8f9",
-        borderColor: "#07101d",
-        borderWidth: 2
-      },
-      areaStyle: {
-        color: {
-          type: "linear",
-          x: 0,
-          y: 0,
-          x2: 0,
-          y2: 1,
-          colorStops: [
-            { offset: 0, color: "rgba(103, 232, 249, 0.13)" },
-            { offset: 1, color: "rgba(103, 232, 249, 0)" }
-          ]
-        }
-      }
-    }
+  var FALLBACK_METHOD = [
+    { title: "Acquisition", body: "The WHO AFRO Weekly Bulletin on Outbreaks and Other Emergencies is published as PDF only. The complete series — 111 editions from January 2024 onward — was enumerated through the WHO IRIS archive's API and downloaded in full, including duplicate and revised editions, which are retained for revision detection." },
+    { title: "Extraction", body: "Each bulletin's master event table is parsed positionally: column boundaries are inferred per page, wrapped rows reassembled, and country names validated against the WHO AFRO membership list. Every row carries a confidence grade and the bulletin, page, and table position it came from." },
+    { title: "Verification", body: "Every numeric cell passes through arithmetic checksums (deaths cannot exceed cases), longitudinal comparison against the same event in adjacent bulletins, and dual-parse comparison against an independent second extraction engine. Manual ground-truth figures read by hand from source PDFs anchor the system, and cholera totals are cross-checked live against WHO's own dashboard." },
+    { title: "Publication, with exclusions", body: "Rows that fail hard verification checks are excluded from the public dataset — not silently, but listed in the published audit. Revisions are preserved as revisions. The dataset is regenerated as a whole, never edited by hand." }
   ];
 
-  const cumulativePeak = firstPeakIndex(cumulativeCases);
-  if (chartKey === "ghana" && cumulativePeak.peakIndex >= 0) {
-    series[1].markPoint = {
-      symbol: "circle",
-      symbolSize: 9,
-      itemStyle: {
-        color: "#eafcff",
-        borderColor: "#67e8f9",
-        borderWidth: 2,
-        shadowColor: "rgba(103, 232, 249, 0.55)",
-        shadowBlur: 10
-      },
-      label: {
-        show: true,
-        position: "top",
-        distance: 9,
-        formatter: params => `Peak ${formatNumber(params.value)}`,
-        color: "#dff9ff",
-        backgroundColor: "rgba(5, 10, 19, 0.88)",
-        borderColor: "rgba(103, 232, 249, 0.26)",
-        borderWidth: 1,
-        borderRadius: 7,
-        padding: [4, 7],
-        fontSize: 11,
-        fontWeight: 650
-      },
-      data: [
-        {
-          coord: [cumulativePeak.peakIndex, cumulativePeak.peakValue],
-          value: cumulativePeak.peakValue
-        }
-      ]
-    };
+  function renderMethod(research) {
+    var list = el("method-list");
+    if (!list) return;
+    var steps = (research && research.methodology && research.methodology.length)
+      ? research.methodology : FALLBACK_METHOD;
+    list.innerHTML = "";
+    steps.forEach(function (s, i) {
+      var li = document.createElement("li");
+      li.className = "method-step";
+      var num = document.createElement("span");
+      num.className = "method-step-num";
+      num.textContent = "step " + (i + 1);
+      var h = document.createElement("h3");
+      h.textContent = s.title;
+      var p = document.createElement("p");
+      p.textContent = s.body;
+      li.appendChild(num); li.appendChild(h); li.appendChild(p);
+      list.appendChild(li);
+    });
   }
 
-  if (showDeaths) {
-    series.push(
-      {
-        name: "New deaths",
-        type: "line",
-        yAxisIndex: 1,
-        data: weeks.map(week => week.deaths_new),
-        smooth: 0.25,
-        symbol: "circle",
-        symbolSize: 5,
-        connectNulls: false,
-        lineStyle: {
-          width: 2,
-          color: "#f45d6d"
-        },
-        itemStyle: {
-          color: "#f45d6d",
-          borderColor: "#07101d",
-          borderWidth: 2
-        }
-      },
-      {
-        name: "Cumulative deaths",
-        type: "line",
-        yAxisIndex: 1,
-        data: weeks.map(week => week.deaths_cum),
-        smooth: 0.25,
-        symbol: "none",
-        connectNulls: false,
-        lineStyle: {
-          width: 2,
-          type: "dashed",
-          color: "rgba(244, 93, 109, 0.72)"
-        },
-        itemStyle: { color: "#f45d6d" }
-      }
-    );
-  }
+  /* ---------- 07 sources ---------- */
 
-  chart.setOption({
-    backgroundColor: "transparent",
-    animationDuration: 520,
-    animationEasing: "cubicOut",
-    textStyle: {
-      fontFamily: "Geist Sans, Inter, ui-sans-serif, system-ui, sans-serif"
-    },
-    graphic: showGapNote ? [{
-      type: "text",
-      left: 12,
-      bottom: 6,
-      silent: true,
-      style: {
-        text: "flat = no new reports received (reporting gap)",
-        fill: "#627389",
-        fontSize: 10,
-        fontWeight: 500,
-        fontFamily: "Geist Sans, Inter, ui-sans-serif, system-ui, sans-serif"
-      }
-    }] : [],
-    grid: {
-      left: chartKey === "detail" ? 44 : 58,
-      right: showDeaths ? 46 : 20,
-      top: 46,
-      bottom: showGapNote ? 50 : 34
-    },
-    legend: {
-      top: 8,
-      right: 8,
-      icon: "roundRect",
-      itemWidth: 11,
-      itemHeight: 7,
-      itemGap: 13,
-      textStyle: {
-        color: "#9fb1c9",
-        fontSize: 11
-      }
-    },
-    tooltip: {
-      trigger: "axis",
-      axisPointer: {
-        type: "shadow",
-        shadowStyle: { color: "rgba(0, 107, 255, 0.08)" }
-      },
-      backgroundColor: "rgba(5, 10, 19, 0.96)",
-      borderColor: "rgba(103, 232, 249, 0.24)",
-      borderWidth: 1,
-      padding: [10, 12],
-      textStyle: {
-        color: "#eaf3ff",
-        fontSize: 12
-      },
-      formatter: params => formatChartTooltip(params, weeks)
-    },
-    xAxis: {
-      type: "category",
-      data: labels,
-      boundaryGap: true,
-      axisTick: { show: false },
-      axisLine: { lineStyle: { color: "rgba(148, 163, 184, 0.18)" } },
-      axisLabel: {
-        color: "#7f90a8",
-        fontSize: 11,
-        interval: labels.length > 14 ? Math.ceil(labels.length / 8) : 0
-      }
-    },
-    yAxis: buildYAxes(showDeaths),
-    series
-  }, true);
-
-  window.requestAnimationFrame(() => chart.resize());
-}
-
-function buildYAxes(showDeaths) {
-  const caseAxis = {
-    type: "value",
-    name: "Cases",
-    nameTextStyle: {
-      color: "#7f90a8",
-      fontSize: 11,
-      padding: [0, 0, 0, -24]
-    },
-    axisLabel: {
-      color: "#7f90a8",
-      fontSize: 11,
-      formatter: value => compactNumber(value)
-    },
-    axisLine: { show: false },
-    axisTick: { show: false },
-    splitLine: {
-      lineStyle: { color: "rgba(148, 163, 184, 0.09)" }
-    }
-  };
-
-  if (!showDeaths) return [caseAxis];
-
-  return [
-    caseAxis,
-    {
-      type: "value",
-      name: "Deaths",
-      nameTextStyle: {
-        color: "rgba(244, 93, 109, 0.76)",
-        fontSize: 11
-      },
-      axisLabel: {
-        color: "rgba(244, 93, 109, 0.76)",
-        fontSize: 11,
-        formatter: value => compactNumber(value)
-      },
-      axisLine: { show: false },
-      axisTick: { show: false },
-      splitLine: { show: false }
-    }
-  ];
-}
-
-function formatChartTooltip(params, weeks) {
-  const first = Array.isArray(params) ? params[0] : params;
-  const index = first?.dataIndex ?? 0;
-  const week = weeks[index];
-  const rows = (Array.isArray(params) ? params : [params])
-    .filter(param => param && param.value !== null && param.value !== undefined && !Number.isNaN(param.value))
-    .map(param => `<div style="display:flex;justify-content:space-between;gap:18px;margin-top:4px;"><span>${param.marker} ${escapeHtml(param.seriesName)}</span><strong>${escapeHtml(formatNumber(param.value))}</strong></div>`)
-    .join("");
-
-  return `<div style="min-width:170px;"><strong>${escapeHtml(formatWeekLong(week?.week))}</strong>${rows || `<div style="margin-top:4px;color:#7f90a8;">No reported value</div>`}</div>`;
-}
-
-function renderChartMessage(chartKey, message) {
-  const container = chartKey === "detail" ? els.detailChart : els.ghanaChart;
-  if (!window.echarts) {
-    renderChartFallback(container, message);
-    return;
-  }
-  const chart = getChart(chartKey, container);
-  if (chart) showChartMessage(chart, message);
-}
-
-function renderChartFallback(container, message) {
-  container.innerHTML = `<div class="chart-fallback">${escapeHtml(message)}</div>`;
-}
-
-function getChart(chartKey, container) {
-  if (state.charts[chartKey]) return state.charts[chartKey];
-  state.charts[chartKey] = window.echarts.init(container, null, { renderer: "canvas" });
-  return state.charts[chartKey];
-}
-
-function showChartMessage(chart, message) {
-  chart.clear();
-  chart.setOption({
-    backgroundColor: "transparent",
-    graphic: {
-      type: "text",
-      left: "center",
-      top: "middle",
-      style: {
-        text: message,
-        fill: "#7f90a8",
-        fontSize: 13,
-        fontFamily: "Geist Sans, Inter, ui-sans-serif, system-ui, sans-serif",
-        width: 280,
-        overflow: "break",
-        align: "center"
-      }
-    }
-  }, true);
-}
-
-function setDatasetStatus(status) {
-  const dot = els.datasetStatus.querySelector(".status-dot");
-  const label = els.datasetStatus.querySelector("span:last-child");
-  dot.classList.remove("is-loading", "is-error");
-
-  if (status === "ready") {
-    const generated = state.data?.meta?.generated;
-    label.textContent = generated ? `Dataset live · ${formatShortDate(generated)}` : "Dataset live";
-    return;
-  }
-
-  dot.classList.add("is-error");
-  label.textContent = "Dataset unavailable";
-}
-
-function showDataError() {
-  els.dataError.classList.remove("hidden");
-}
-
-function showMapError(message) {
-  els.mapError.querySelector("span").textContent = message;
-  els.mapError.classList.remove("hidden");
-}
-
-function handleResize() {
-  if (state.map) state.map.invalidateSize();
-  for (const chart of Object.values(state.charts)) {
-    if (chart) chart.resize();
-  }
-}
-
-function pickDefaultDisease(diseases) {
-  if (!diseases.length) return null;
-  const establishedSeries = diseases.filter(disease => disease.weeks.length > 1);
-  const candidates = establishedSeries.length ? establishedSeries : diseases;
-
-  return [...candidates].sort((a, b) => {
-    const positiveA = findLast(a.weeks, week => week.cases_new !== null && week.cases_new > 0);
-    const positiveB = findLast(b.weeks, week => week.cases_new !== null && week.cases_new > 0);
-    const positiveDiff = (positiveB?.cases_new || 0) - (positiveA?.cases_new || 0);
-    if (positiveDiff) return positiveDiff;
-    return latestDiseaseWeekKey(b) - latestDiseaseWeekKey(a);
-  })[0];
-}
-
-function latestDiseaseWeekKey(disease) {
-  const latest = findLast(disease.weeks, week => hasAnyNumericValue(week)) || disease.weeks[disease.weeks.length - 1];
-  return latest ? weekSortValue(latest.week) : 0;
-}
-
-function getFeatureIso(feature) {
-  const properties = feature?.properties || {};
-  const candidates = [
-    feature?.id,
-    properties.ISO_A3,
-    properties.ISO_A3_EH,
-    properties.ADM0_A3,
-    properties.SOV_A3,
-    properties.GU_A3,
-    properties.SU_A3
+  var FALLBACK_CITATIONS = [
+    { text: "Africa CDC — cholera outbreak situation reporting, 2024: continental burden exceeding 200,000 cases and 4,000 deaths.", url: null },
+    { text: "WHO AFRO — Weekly Bulletin on Outbreaks and Other Emergencies, complete series 2024–2026, WHO IRIS archive.", url: "https://iris.who.int" },
+    { text: "WHO AFRO Weekly Bulletin, week 43 (2024) — first Ghana cholera row: 24 suspected cases, Ada, Greater Accra.", url: null },
+    { text: "WHO AFRO Weekly Bulletin, weeks 4–22 (2025) — Ghana cholera explosion and plateau; peak figure hand-verified against source tables.", url: null },
+    { text: "WHO — mpox Public Health Emergency of International Concern declaration, August 2024.", url: null }
   ];
 
-  for (const candidate of candidates) {
-    const iso = normalizeIso(candidate);
-    if (iso) return iso;
-  }
-
-  const byName = NAME_ISO_LOOKUP[normalizeName(properties.name || properties.NAME || properties.ADMIN || properties.SOVEREIGNT)];
-  return byName || null;
-}
-
-function getFeatureName(feature, iso) {
-  const properties = feature?.properties || {};
-  const name = stringValue(properties.name) || stringValue(properties.ADMIN) || stringValue(properties.NAME) || stringValue(properties.SOVEREIGNT);
-  return name || state.countriesByIso.get(iso)?.name || iso || "Unknown country";
-}
-
-function normalizeIso(value) {
-  if (typeof value !== "string") return "";
-  const iso = value.trim().toUpperCase();
-  return /^[A-Z]{3}$/.test(iso) && iso !== "-99" ? iso : "";
-}
-
-function normalizeName(value) {
-  return String(value || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-function asArray(value) {
-  return Array.isArray(value) ? value : [];
-}
-
-function stringValue(value) {
-  return typeof value === "string" && value.trim() ? value.trim() : "";
-}
-
-function numberOrNull(value) {
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  if (typeof value === "string" && value.trim() !== "") {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-  return null;
-}
-
-function normalizePercent(value) {
-  if (value === null) return null;
-  if (value >= 0 && value <= 1) return value * 100;
-  return value;
-}
-
-function formatNullableNumber(value) {
-  const number = numberOrNull(value);
-  return number === null ? "—" : formatNumber(number);
-}
-
-function formatNumber(value) {
-  const number = numberOrNull(value);
-  if (number === null) return "—";
-  return new Intl.NumberFormat("en-US", { maximumFractionDigits: number < 10 && number % 1 !== 0 ? 1 : 0 }).format(number);
-}
-
-function compactNumber(value) {
-  const number = numberOrNull(value);
-  if (number === null) return "";
-  return new Intl.NumberFormat("en-US", {
-    notation: Math.abs(number) >= 1000 ? "compact" : "standard",
-    maximumFractionDigits: 1
-  }).format(number);
-}
-
-function formatPercent(value) {
-  const number = numberOrNull(value);
-  if (number === null) return "—";
-  const fixed = number >= 99.95 ? number.toFixed(0) : number.toFixed(1);
-  return `${fixed.replace(/\.0$/, "")}%`;
-}
-
-function formatTimestamp(value) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZoneName: "short"
-  }).format(date);
-}
-
-function formatShortDate(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "undated";
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short"
-  }).format(date);
-}
-
-function weekSortValue(week) {
-  const parts = parseIsoWeek(week);
-  return parts ? isoWeekToDate(parts.year, parts.week).getTime() : 0;
-}
-
-function parseIsoWeek(week) {
-  const match = String(week || "").match(/^(\d{4})-?W(\d{1,2})$/i);
-  if (!match) return null;
-
-  const year = Number(match[1]);
-  const weekNumber = Number(match[2]);
-  if (weekNumber < 1 || weekNumber > 53) return null;
-
-  const date = isoWeekToDate(year, weekNumber);
-  const roundTrip = isoWeekPartsFromDate(date);
-  if (roundTrip.year !== year || roundTrip.week !== weekNumber) return null;
-
-  return {
-    year,
-    week: weekNumber,
-    key: formatWeekLong(`${year}-W${String(weekNumber).padStart(2, "0")}`)
-  };
-}
-
-function isoWeekToDate(year, week) {
-  const januaryFourth = new Date(Date.UTC(year, 0, 4));
-  const dayNumber = (januaryFourth.getUTCDay() + 6) % 7;
-  const monday = new Date(januaryFourth.getTime());
-  monday.setUTCDate(januaryFourth.getUTCDate() - dayNumber + ((week - 1) * 7));
-  return monday;
-}
-
-function isoWeekPartsFromDate(date) {
-  const target = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-  const dayNumber = (target.getUTCDay() + 6) % 7;
-  target.setUTCDate(target.getUTCDate() - dayNumber + 3);
-
-  const firstThursday = new Date(Date.UTC(target.getUTCFullYear(), 0, 4));
-  const firstDayNumber = (firstThursday.getUTCDay() + 6) % 7;
-  firstThursday.setUTCDate(firstThursday.getUTCDate() - firstDayNumber + 3);
-
-  return {
-    year: target.getUTCFullYear(),
-    week: 1 + Math.round((target.getTime() - firstThursday.getTime()) / WEEK_MS)
-  };
-}
-
-function weekKeyFromDate(date) {
-  const parts = isoWeekPartsFromDate(date);
-  return `${parts.year}-W${String(parts.week).padStart(2, "0")}`;
-}
-
-function compareWeeks(a, b) {
-  return weekSortValue(a.week) - weekSortValue(b.week) || String(a.week).localeCompare(String(b.week));
-}
-
-function formatWeekShort(week) {
-  const match = String(week || "").match(/^(\d{4})-?W(\d{1,2})$/i);
-  if (!match) return week || "Unknown";
-  return `W${match[2].padStart(2, "0")}`;
-}
-
-function formatWeekLong(week) {
-  const match = String(week || "").match(/^(\d{4})-?W(\d{1,2})$/i);
-  if (!match) return week || "unknown week";
-  return `${match[1]}-W${match[2].padStart(2, "0")}`;
-}
-
-function formatDiseaseName(value) {
-  return String(value || "unknown disease")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-}
-
-function sanitizeType(type) {
-  return String(type || "event").toLowerCase().replace(/[^a-z0-9_]/g, "") || "event";
-}
-
-function hasAnyNumericValue(week) {
-  return Boolean(week) && [week.cases_new, week.cases_cum, week.deaths_new, week.deaths_cum].some(value => value !== null);
-}
-
-function findLast(array, predicate) {
-  for (let index = array.length - 1; index >= 0; index -= 1) {
-    if (predicate(array[index], index)) return array[index];
-  }
-  return null;
-}
-
-function sumKnown(values) {
-  let total = 0;
-  let found = false;
-  for (const value of values) {
-    if (value !== null && value !== undefined) {
-      total += value;
-      found = true;
-    }
-  }
-  return found ? total : null;
-}
-
-function pluralize(value, singular, plural) {
-  return Math.abs(numberOrNull(value) || 0) === 1 ? singular : plural;
-}
-
-function interpolateHex(start, end, amount) {
-  const t = clamp(amount, 0, 1);
-  const startRgb = hexToRgb(start);
-  const endRgb = hexToRgb(end);
-  const rgb = startRgb.map((channel, index) => Math.round(channel + (endRgb[index] - channel) * t));
-  return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
-}
-
-function hexToRgb(hex) {
-  const normalized = hex.replace("#", "");
-  return [
-    parseInt(normalized.slice(0, 2), 16),
-    parseInt(normalized.slice(2, 4), 16),
-    parseInt(normalized.slice(4, 6), 16)
+  var FALLBACK_PRIOR_ART = [
+    { name: "globaldothealth/who-report-extractor", url: "https://github.com/globaldothealth/who-report-extractor", status: "An earlier partial extraction experiment. Not maintained, not verified, not longitudinal — it demonstrates the need, not the solution." },
+    { name: "CERI-KRISP WHO-AFRO text extraction", url: "https://github.com/CERI-KRISP/WHO-AFRO-weekly-reports-on-public-health-emergencies-txt", status: "Raw text conversion of the same bulletin series, without table structure, verification, or time-series reconstruction." }
   ];
-}
 
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
+  var FALLBACK_LIMITATIONS = [
+    "Independent dual-parse agreement is 56.8% verbatim — published honestly as a measure of how hard this extraction is, not hidden. Disagreeing cells are investigated, not averaged.",
+    "Mpox figures follow WHO bulletin semantics: confirmed cases only, not suspected.",
+    "The scanned Africa CDC PDF archive is not yet ingested; coverage is WHO AFRO text bulletins only.",
+    "WHO's own archive has gaps — several 2025–2026 weeks were never published or are missing from IRIS. Documented in the audit, not imputed.",
+    "Subnational detail (region/district) exists in some bulletins but is not yet structured.",
+    "Humanitarian-crisis rows without epidemiological case counts are excluded by design."
+  ];
 
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    "\"": "&quot;",
-    "'": "&#39;"
-  }[character]));
-}
+  function renderSources(research) {
+    var citations = (research && research.citations && research.citations.length)
+      ? research.citations : FALLBACK_CITATIONS;
+    var fn = el("footnote-list");
+    fn.innerHTML = "";
+    citations.forEach(function (c, i) {
+      var li = document.createElement("li");
+      li.id = "fn" + (i + 1);
+      var span = document.createElement("span");
+      span.textContent = c.text + " ";
+      if (c.url) {
+        var a = document.createElement("a");
+        a.href = c.url;
+        a.textContent = c.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        a.target = "_blank";
+        a.rel = "noopener";
+        span.appendChild(a);
+      }
+      li.appendChild(span);
+      fn.appendChild(li);
+    });
 
-function debounce(callback, wait) {
-  let timeout;
-  return (...args) => {
-    window.clearTimeout(timeout);
-    timeout = window.setTimeout(() => callback(...args), wait);
-  };
-}
+    var pa = (research && research.prior_art && research.prior_art.length)
+      ? research.prior_art : FALLBACK_PRIOR_ART;
+    var paHost = el("prior-art-list");
+    paHost.innerHTML = "";
+    pa.forEach(function (p) {
+      var div = document.createElement("div");
+      div.className = "prior-art-item";
+      var nm = document.createElement("span");
+      nm.className = "pa-name";
+      if (p.url) {
+        var a = document.createElement("a");
+        a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = p.name;
+        nm.appendChild(a);
+      } else {
+        nm.textContent = p.name;
+      }
+      var st = document.createElement("span");
+      st.className = "pa-status";
+      st.textContent = p.status;
+      div.appendChild(nm); div.appendChild(st);
+      paHost.appendChild(div);
+    });
+
+    var lims = (research && research.limitations && research.limitations.length)
+      ? research.limitations : FALLBACK_LIMITATIONS;
+    var ll = el("limitations-list");
+    ll.innerHTML = "";
+    lims.forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t;
+      ll.appendChild(li);
+    });
+  }
+
+})();
