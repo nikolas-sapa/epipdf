@@ -176,7 +176,10 @@
                 <input id="scrub" type="range" aria-label="Inspect report week" min="0" value="0" />
                 <div class="rail" aria-hidden="true"><i></i></div>
               </div>
-              <p class="chart-help">Drag to inspect reports. Breaks mark missing weeks.</p>
+              <p class="chart-help">
+                Drag to inspect reports. Dashed flat sections carry forward the last total when no new report is
+                available.
+              </p>
               <div class="source-box">
                 <svg class="icon" aria-hidden="true"><use href="icons.svg#file-text" /></svg>
                 <span>Bulletin <b id="p-sources"></b></span>
@@ -456,6 +459,6 @@
       </div>
     </footer>
 
-    <script src="app.js?v=grove-2" defer></script>
+    <script src="app.js?v=grove-3" defer></script>
   </body>
 </html>

@@ -38,6 +38,7 @@ class PublicationTests(unittest.TestCase):
             data = json.loads(web.read_text())
             self.assertEqual(data["meta"]["ledger"]["rows_excluded"], 2)
             weeks = data["countries"][0]["diseases"][0]["weeks"]
+            self.assertEqual([w["week"] for w in weeks], ["2025-W01", "2025-W02", "2025-W04"])
             self.assertEqual([w["cases_cum"] for w in weeks], [10, 12, 17])
             self.assertIsNone(weeks[0]["cases_new"])
             self.assertEqual(weeks[-1]["cases_new"], 5)
