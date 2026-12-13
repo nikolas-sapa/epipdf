@@ -1,244 +1,454 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EpiPDF — Africa's outbreak record, reconstructed</title>
-  <meta name="description" content="Verified outbreak data reconstructed from WHO AFRO weekly bulletins. Every number carries its source.">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif@5.2.6/400.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif@5.2.6/500.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif@5.2.6/600.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.6/400.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.6/500.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.6/600.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.6/400.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.6/500.css">
-  <link rel="stylesheet" href="styles.css?v=20261212-1">
-</head>
-<body>
-
-<header class="masthead">
-  <div class="top"><strong>▥ EpiPDF</strong>
-    <nav aria-label="Sections"><a href="#atlas">Atlas</a><a href="#ghana">Ghana</a><a href="#ledger">Verification</a><a href="#wire">Updates</a><a href="#lede">About</a><a href="#sources">Sources</a></nav>
-    <span id="dateline"></span>
-  </div>
-</header>
-
-<main>
-
-  <section class="section atlas-section" id="atlas">
-    <div class="section-inner">
-      <div class="intro">
-        <div><small>WHO AFRICA &nbsp; / &nbsp; WEEKLY BULLETINS</small>
-        <h1>Africa outbreak atlas</h1><p class="intro-copy">Outbreak data, reconstructed from WHO bulletins. Explore the record, find bulletin sources, and see how the data was checked.</p><div class="intro-links"><a href="#ghana">Explore the Ghana story <span aria-hidden="true">↗</span></a><a href="#ledger">How we verify <span aria-hidden="true">↗</span></a></div></div>
-        <label>Explore a country <select id="country"><option value="">Choose country</option></select></label>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EpiPDF — Africa's outbreak record, reconstructed</title>
+    <meta
+      name="description"
+      content="Explore outbreak reports from WHO Africa weekly bulletins, trace the source of each series and inspect the extraction audit."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" as="font" href="fonts/inter.woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=atlas-2" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="top">
+        <a href="#atlas" class="brand"><img src="mark.svg" width="35" height="35" alt="" />EpiPDF</a>
+        <nav id="nav" aria-label="Sections">
+          <a href="#atlas" aria-current="location">Atlas</a><a href="#ghana">Ghana story</a>
+          <a href="#ledger">Verification</a><a href="#wire">Updates</a> <a href="#method">Method</a
+          ><a href="#sources">Sources</a>
+        </nav>
+        <a class="btn repo" href="https://github.com/nikolas-sapa/epipdf" target="_blank" rel="noopener"
+          ><svg class="icon" aria-hidden="true"><use href="icons.svg#github" /></svg> GitHub
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right" /></svg
+        ></a>
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#menu" /></svg>
+        </button>
       </div>
-      <div class="atlas-grid">
-        <div class="atlas-map-wrap">
-          <div class="map-caption">New cases reported <span id="period"></span></div><div id="atlas-map" class="atlas-map" role="img" aria-label="Map of reported new cases. Use the country selector to explore each series."></div>
-          <div class="atlas-legend" aria-hidden="true">
-            <span class="legend-lo">fewer</span>
-            <span class="legend-ramp"><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="legend-hi">more</span>
-            <span class="legend-note">log scale · grey = no values</span>
-          </div>
-        </div>
-        <aside class="atlas-panel" id="atlas-panel">
-          <div class="panel-empty" id="panel-empty">
-            <p class="empty-kicker">No country selected</p>
-            <p>Select a country on the map to read its outbreak record — weekly incidence, cumulative curves, deaths, and the bulletin page behind every number.</p>
-          </div>
-          <div class="panel-content hidden" id="panel-content">
-            <p class="panel-eyebrow">COUNTRY RECORD <span> / </span> SELECT A DISEASE</p><div class="panel-head">
-              <h3 id="panel-country">—</h3>
-              <button id="panel-clear" type="button" class="panel-clear">clear</button>
+    </header>
+    <main>
+      <section id="atlas" class="atlas-section">
+        <div class="section-inner">
+          <div class="intro">
+            <div>
+              <h1>Africa outbreak atlas</h1>
+              <p>Explore outbreak data reconstructed from WHO Africa’s weekly bulletins.</p>
             </div>
-            <div class="disease-tabs" id="disease-tabs" role="group" aria-label="Disease"></div>
-            <dl class="panel-stats">
-              <div><dt>New cases</dt><dd class="mono" id="p-new">—</dd></div>
-              <div><dt>Cumulative cases</dt><dd class="mono" id="p-cum">—</dd></div>
-              <div><dt>Cumulative deaths</dt><dd class="mono" id="p-deaths">—</dd></div>
+            <dl class="data-strip" aria-label="Dataset summary">
+              <div>
+                <dt>
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#globe" /></svg> Countries
+                </dt>
+                <dd id="stat-countries">—</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#file-text" /></svg> Bulletins
+                </dt>
+                <dd id="stat-bulletins">—</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#activity" /></svg> Series
+                </dt>
+                <dd id="stat-series">—</dd>
+              </div>
             </dl>
-            <div class="tools"><select id="metric" aria-label="Chart metric"><option value="cases_cum">Total cases</option><option value="cases_new">New cases</option><option value="deaths_cum">Total deaths</option><option value="deaths_new">New deaths</option></select><output id="week"></output></div>
-            <div id="detail-chart" class="detail-chart" role="img" aria-label="Weekly incidence chart"></div>
-            <p class="chart-help">Select a point or move the slider to inspect a report. Breaks indicate missing weeks.</p>
-            <input id="scrub" type="range" aria-label="Inspect report week" min="0" value="0">
-            <div class="source-box"><span>REPORT SOURCE</span><p class="panel-sources" id="p-sources"></p><a href="https://www.afro.who.int/health-topics/disease-outbreaks/outbreaks-and-other-emergencies-updates" target="_blank" rel="noopener noreferrer">Browse WHO bulletins ↗</a></div>
           </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="section lede-section" id="lede">
-    <div class="section-inner">
-      <div class="section-label"><span class="section-num">01</span><span class="section-name">The problem</span></div>
-      <div class="lede-grid">
-        <div class="lede-prose">
-          <p class="lede-first">
-            In 2022 and 2023, cholera in Africa was front-page news. Then the cameras left. The dying did not stop: 2024 was worse than the years that made the headlines, with more than two hundred thousand cases and four thousand deaths across the continent<sup class="fnref"><a href="#fn2">2</a></sup> — and the week-by-week record of it exists only as PDF bulletins, some of them scans of printed paper, published by WHO's Africa office and effectively unreadable by machine.<sup class="fnref"><a href="#fn10">10</a></sup>
-          </p>
-          <p>
-            Researchers, journalists, ministries, and responders need outbreak data they can compare over time. EpiPDF provides a structured view of the bulletin record: an extraction and verification pipeline that reads those bulletins, audits every number it extracts, and publishes the result openly — with bulletin identifiers and page numbers where available.
-          </p>
-        </div>
-        <dl class="data-strip" aria-label="Dataset summary">
-          <div class="strip-row"><dt>Bulletins read</dt><dd id="stat-bulletins">—</dd></div>
-          <div class="strip-row"><dt>Countries</dt><dd id="stat-countries">—</dd></div>
-          <div class="strip-row"><dt>Outbreak series</dt><dd id="stat-series">—</dd></div>
-          <div class="strip-row"><dt>Cells audited</dt><dd id="stat-cells">—</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ledger-section" id="ledger">
-    <div class="section-inner">
-      <div class="section-label"><span class="section-num">02</span><span class="section-name">The verification ledger</span></div>
-      <h2 class="section-title">We do not ask you to trust it.<br>Here is the audit.</h2>
-      <div class="ledger-grid">
-        <div class="ledger-main">
-          <table class="ledger-table" aria-label="Verification audit results">
-            <thead>
-              <tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col" class="ledger-note-col">Note</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Arithmetic consistency</td>
-                <td class="mono" id="ledger-arith">—</td>
-                <td class="ledger-note">Deaths never exceed cases; confirmed never exceed total.</td>
-              </tr>
-              <tr>
-                <td>Longitudinal consistency</td>
-                <td class="mono" id="ledger-longitudinal">—</td>
-                <td class="ledger-note">Cumulative totals compared week over week; decreases investigated.</td>
-              </tr>
-              <tr>
-                <td>Revisions detected</td>
-                <td class="mono" id="ledger-revisions">—</td>
-                <td class="ledger-note">WHO corrects its own figures; revisions are preserved, not hidden.</td>
-              </tr>
-              <tr>
-                <td>Independent re-extraction agreement</td>
-                <td class="mono" id="ledger-agreement">—</td>
-                <td class="ledger-note">Two independent parsers compared cell by cell; disagreement is diagnostic, not hidden.</td>
-              </tr>
-              <tr>
-                <td>Manual ground-truth checks</td>
-                <td class="mono" id="ledger-groundtruth">—</td>
-                <td class="ledger-note">Hand-verified figures read directly from source PDFs, including Ghana's peak.</td>
-              </tr>
-              <tr>
-                <td>Live WHO cross-check</td>
-                <td class="mono" id="ledger-live">—</td>
-                <td class="ledger-note">A separate check against the WHO cholera dashboard when available.</td>
-              </tr>
-              <tr>
-                <td>Rows excluded before publication</td>
-                <td class="mono" id="ledger-excluded">—</td>
-                <td class="ledger-note">Every error-level row is removed from public data and listed in the audit.</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="ledger-footnote">
-            The verifier itself was tested: synthetic bulletins with deliberately corrupted figures were fed through the pipeline and every planted error was caught. The full audit — including every flagged row — is published at <a href="data/audit.json">data/audit.json</a>.
-          </p>
-        </div>
-        <aside class="ledger-aside">
-          <div class="passrate-block">
-            <span class="passrate-num mono" id="passrate">—</span>
-            <span class="passrate-label">of <span id="passrate-cells">—</span> rows passed arithmetic checks</span>
+          <div class="atlas-grid">
+            <div class="card atlas-map-wrap">
+              <div class="map-caption">
+                <div>
+                  <h2>New cases reported</h2>
+                  <div class="period">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#calendar-days" /></svg>
+                    <span id="period"></span>
+                  </div>
+                </div>
+                <div class="switch" role="group" aria-label="Region view">
+                  <button id="map-mode" aria-pressed="true" aria-label="Map">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#map" /></svg><span>Map</span>
+                  </button>
+                  <button id="list-mode" aria-pressed="false" aria-label="Ranked list">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#list" /></svg><span>List</span>
+                  </button>
+                </div>
+              </div>
+              <div id="map-view">
+                <div class="map-stage">
+                  <div
+                    id="atlas-map"
+                    role="img"
+                    aria-label="New cases reported across diseases. The list and country selector provide keyboard access."
+                  ></div>
+                  <div class="north" aria-hidden="true">
+                    N<svg viewBox="0 0 20 24">
+                      <path fill="currentColor" d="M10 1 2 22l8-5z" />
+                      <path fill="#9babbd" d="M10 1v16l8 5z" />
+                    </svg>
+                  </div>
+                  <div class="zoom">
+                    <button id="zoom-in" aria-label="Zoom in">
+                      <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+                    </button>
+                    <button id="zoom-out" aria-label="Zoom out">
+                      <svg class="icon" aria-hidden="true"><use href="icons.svg#minus" /></svg>
+                    </button>
+                    <button id="reset" aria-label="Reset map">
+                      <svg class="icon" aria-hidden="true"><use href="icons.svg#scan" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="legend">
+                  <span><i></i>0</span><span><i></i>1–99</span><span><i></i>100–499</span
+                  ><span><i></i>500–999</span><span><i></i>1k+</span><span><i></i>No data</span>
+                </div>
+              </div>
+              <div id="ranking" hidden aria-label="Countries by reported new cases"></div>
+            </div>
+            <aside class="card atlas-panel" id="atlas-panel" aria-label="Country and disease history">
+              <div class="panel-head">
+                <label class="select country"
+                  ><img id="flag" alt="" width="34" height="25" /><span id="panel-country">Country</span
+                  ><svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-down" /></svg
+                  ><select id="country" aria-label="Country"></select
+                ></label>
+                <label class="select disease btn"
+                  ><svg class="icon" aria-hidden="true"><use href="icons.svg#activity" /></svg
+                  ><span id="disease-label">Disease</span
+                  ><svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-down" /></svg
+                  ><select id="disease" aria-label="Disease"></select
+                ></label>
+              </div>
+              <div class="report">
+                <div class="week-row">
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#calendar-days" /></svg>
+                  <output id="week" for="scrub"></output>
+                </div>
+                <div class="step">
+                  <button id="prev" aria-label="Previous report">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-left" /></svg></button
+                  ><span id="position"></span
+                  ><button id="next" aria-label="Next report">
+                    <svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-right" /></svg>
+                  </button>
+                </div>
+              </div>
+              <dl class="panel-stats">
+                <div>
+                  <dt>Total cases</dt>
+                  <dd id="p-cum">—</dd>
+                </div>
+                <div>
+                  <dt>New cases</dt>
+                  <dd id="p-new">—</dd>
+                </div>
+                <div>
+                  <dt>Total deaths</dt>
+                  <dd id="p-deaths">—</dd>
+                </div>
+              </dl>
+              <div class="tools">
+                <label class="select metric"
+                  ><i></i><span id="metric-label">Total cases</span
+                  ><svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-down" /></svg>
+                  <select id="metric" aria-label="Chart metric">
+                    <option value="cases_cum">Total cases</option>
+                    <option value="cases_new">New cases</option>
+                    <option value="deaths_cum">Total deaths</option>
+                    <option value="deaths_new">New deaths</option>
+                  </select>
+                </label>
+                <button id="export" aria-label="Download series as CSV">
+                  <svg class="icon" aria-hidden="true"><use href="icons.svg#download" /></svg> CSV
+                </button>
+              </div>
+              <div id="detail-chart" role="img" aria-label="Weekly series"></div>
+              <input id="scrub" type="range" aria-label="Inspect report week" min="0" value="0" />
+              <p class="chart-help">Drag to inspect reports. Breaks mark missing weeks.</p>
+              <div class="source-box">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#file-text" /></svg>
+                <span>Bulletin <b id="p-sources"></b></span>
+                <button id="inspect-report" aria-haspopup="dialog">
+                  View report <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right" /></svg>
+                </button>
+              </div>
+            </aside>
           </div>
-          <div class="silence-block" id="silence-block">
-            <h3 class="aside-title">Detected reporting silences</h3>
-            <p class="aside-copy">The audit flags gaps in reported series for review. Missing reports do not establish whether transmission continued or stopped.</p>
-            <p class="silence-count mono" id="silence-count">—</p>
+          <div class="context">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#info" /></svg>
+            <span
+              >The map sums reported increases across diseases, including first reports. The chart shows one
+              disease’s full history.</span
+            >
           </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ghana-section" id="ghana">
-    <div class="section-inner">
-      <div class="section-label"><span class="section-num">03</span><span class="section-name">The reconstruction</span></div>
-      <div class="ghana-grid">
-        <div class="ghana-prose">
-          <h2 class="section-title">Ghana's cholera outbreak, week by week.</h2>
-          <p>
-            The first bulletin in this series lists 24 suspected cases in Greater Accra.<sup class="fnref"><a href="#fn10">10</a></sup> Later reports jump from 475 to 5,293 cases. A jump in the reported total can include earlier infections.</p><p>The highest totals in this series were <strong id="ghana-peak-cases">—</strong> recorded cases and <strong id="ghana-peak-deaths">—</strong> deaths.<sup class="fnref"><a href="#fn10">10</a></sup></p>
-          <dl class="ghana-facts">
-            <div><dt>Weeks in the record</dt><dd class="mono" id="ghana-weeks-n">—</dd></div>
-            <div><dt>First bulletin</dt><dd class="mono">2024-W35</dd></div>
-            <div><dt>Hand-verified</dt><dd class="mono">peak matches WHO figure</dd></div>
-          </dl>
         </div>
-        <figure class="ghana-figure">
-          <figcaption class="figure-cap">
-            <span class="figure-num">Fig. 1</span> Ghana, cholera — cumulative confirmed and suspected cases, August 2024 onward, as reported in WHO AFRO weekly bulletins. Flat segments show unchanged totals. Points are spaced by report, not elapsed time.
-          </figcaption>
-          <div id="ghana-chart" class="ghana-chart" role="img" aria-label="Annotated line chart of Ghana cholera cumulative cases"></div>
-        </figure>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section wire-section" id="wire">
-    <div class="section-inner">
-      <div class="section-label"><span class="section-num">04</span><span class="section-name">The wire</span></div>
-      <h2 class="section-title">What changed in the latest bulletins.</h2>
-      <p class="section-intro">Notifications detected in the available bulletins. Reporting gaps and incomplete source coverage can affect this list.</p>
-      <div class="guides">
-        <article><h3>Cholera</h3><p>Compare weekly changes with the running total. Ghana’s series shows how a revised total can fall below an earlier peak.</p></article>
-        <article><h3>Mpox</h3><p>These bulletins often count confirmed cases only. Take care when comparing them with totals that include suspected cases.</p></article>
-        <article><h3>Measles</h3><p>A new notification marks a report in the bulletin. The first case may have occurred earlier. Check the dates in the atlas.</p></article>
-      </div>
-      <ol class="wire-list" id="wire-list" aria-live="polite"></ol>
-    </div>
-  </section>
-
-  <section class="section method-section" id="method">
-    <div class="section-inner">
-      <div class="section-label"><span class="section-num">05</span><span class="section-name">The method</span></div>
-      <h2 class="section-title">From scanned paper to verified dataset.</h2>
-      <div class="pipeline-flow" aria-label="How EpiPDF works">
-        <div><b>01</b><strong>Collect</strong><span>WHO bulletins</span></div>
-        <div><b>02</b><strong>Extract</strong><span>Outbreak tables</span></div>
-        <div><b>03</b><strong>Check</strong><span>Compare and audit</span></div>
-        <div><b>04</b><strong>Explore</strong><span>Open data and charts</span></div>
-      </div>
-      <ol class="method-list" id="method-list"></ol>
-    </div>
-  </section>
-
-  <section class="section sources-section" id="sources">
-    <div class="section-inner">
-      <div class="section-label"><span class="section-num">06</span><span class="section-name">Sources, prior art, and limitations</span></div>
-      <div class="sources-grid">
-        <div class="sources-col">
-          <h3 class="sources-head">References</h3>
-          <ol class="footnote-list" id="footnote-list"></ol>
+      <section class="section ghana-section" id="ghana">
+        <div class="section-inner">
+          <div class="ghana-grid">
+            <div class="ghana-prose">
+              <div class="kicker">
+                <img src="flags/GHA.svg" width="23" alt="" /> Country spotlight &nbsp; / &nbsp; Ghana
+              </div>
+              <h2>After the headlines</h2>
+              <p>
+                Ghana’s cholera record starts with 24 suspected cases. In early 2025 the reported total jumped
+                from 475 to 5,293 in a week. That jump can include earlier infections.
+              </p>
+              <p>
+                The record peaked at <strong id="ghana-peak-cases"></strong> cases and
+                <strong id="ghana-peak-deaths"></strong> deaths. A later bulletin revised the case count down.
+                Select a milestone to inspect its source.
+              </p>
+              <button class="btn" id="open-ghana">
+                Explore Ghana’s reports
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right" /></svg>
+              </button>
+            </div>
+            <figure class="ghana-figure">
+              <figcaption>Ghana · Cumulative cholera cases <span id="ghana-weeks-n"></span></figcaption>
+              <div id="ghana-chart" role="img" aria-label="Reported cumulative cases in Ghana"></div>
+              <div id="milestones"></div>
+            </figure>
+          </div>
         </div>
-        <div class="sources-col">
-          <h3 class="sources-head">Prior art, acknowledged</h3>
-          <div id="prior-art-list"></div>
-          <h3 class="sources-head limitations-head">Known limitations</h3>
-          <ul class="limitations-list" id="limitations-list"></ul>
+      </section>
+      <section class="section ledger-section" id="ledger">
+        <div class="section-inner">
+          <div class="section-label">
+            <span class="section-num">02</span><span class="section-name">The verification ledger</span>
+          </div>
+          <h2 class="section-title">How reliable are the numbers?</h2>
+          <p class="section-intro">
+            We audited <span id="stat-cells"></span> numeric cells. Arithmetic checks catch impossible values,
+            but plausible numbers can still be wrong. Check the source before using a figure.
+          </p>
+          <div class="ledger-grid">
+            <div class="ledger-main">
+              <table class="ledger-table" aria-label="Verification audit results">
+                <thead>
+                  <tr>
+                    <th scope="col">Check</th>
+                    <th scope="col">Result</th>
+                    <th scope="col" class="ledger-note-col">Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Arithmetic consistency</td>
+                    <td class="mono" id="ledger-arith">—</td>
+                    <td class="ledger-note">
+                      Checks include deaths above total cases and unusually high fatality ratios.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Longitudinal consistency</td>
+                    <td class="mono" id="ledger-longitudinal">—</td>
+                    <td class="ledger-note">
+                      Compares cumulative totals between reports and flags unexpected drops.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Revisions detected</td>
+                    <td class="mono" id="ledger-revisions">—</td>
+                    <td class="ledger-note">
+                      The audit distinguishes revisions from suspected inconsistencies.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Independent re-extraction agreement</td>
+                    <td class="mono" id="ledger-agreement">—</td>
+                    <td class="ledger-note">
+                      Two parsers extracted the same fields. Disagreements need review.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Manual reference checks</td>
+                    <td class="mono" id="ledger-groundtruth">—</td>
+                    <td class="ledger-note">
+                      Checks for presence and plausible ranges. They do not confirm every figure.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Live WHO cross-check</td>
+                    <td class="mono" id="ledger-live">—</td>
+                    <td class="ledger-note">
+                      The offline audit skipped comparison with the WHO cholera dashboard.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Rows excluded before publication</td>
+                    <td class="mono" id="ledger-excluded">—</td>
+                    <td class="ledger-note">
+                      The pipeline excludes rows flagged as errors. Warnings can remain.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="ledger-footnote">
+                <a class="btn" href="data/audit.json" target="_blank" rel="noopener"
+                  ><svg class="icon" aria-hidden="true"><use href="icons.svg#shield-check" /></svg> Open audit
+                  JSON <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right" /></svg
+                ></a>
+                <a class="btn" href="data/outbreaks.json" download
+                  ><svg class="icon" aria-hidden="true"><use href="icons.svg#download" /></svg> Dataset
+                  JSON</a
+                >
+              </p>
+            </div>
+            <aside class="ledger-aside">
+              <div class="passrate-block">
+                <span class="passrate-num mono" id="passrate">—</span>
+                <span class="passrate-label"
+                  >of <span id="passrate-cells">—</span> rows passed arithmetic checks</span
+                >
+              </div>
+              <div class="silence-block" id="silence-block">
+                <h3 class="aside-title">Detected reporting silences</h3>
+                <p class="aside-copy">
+                  The audit flags gaps in reported series for review. Missing reports do not establish whether
+                  transmission continued or stopped.
+                </p>
+                <p class="silence-count mono" id="silence-count">—</p>
+              </div>
+            </aside>
+          </div>
         </div>
+      </section>
+
+      <section class="section wire-section" id="wire">
+        <div class="section-inner">
+          <div class="section-label">
+            <span class="section-num">03</span><span class="section-name">Bulletin updates</span>
+          </div>
+          <h2 class="section-title">Recent notifications</h2>
+          <p class="section-intro">
+            Notifications detected in the available bulletins. Reporting gaps and incomplete source coverage
+            can affect this list.
+          </p>
+          <div class="guides">
+            <article>
+              <h3>Cholera</h3>
+              <p>
+                Compare weekly changes with the running total. Ghana’s series shows how a revised total can
+                fall below an earlier peak.
+              </p>
+            </article>
+            <article>
+              <h3>Mpox</h3>
+              <p>
+                These bulletins often count confirmed cases only. Take care when comparing them with totals
+                that include suspected cases.
+              </p>
+            </article>
+            <article>
+              <h3>Measles</h3>
+              <p>
+                A new notification marks a report in the bulletin. The first case may have occurred earlier.
+                Check the dates in the atlas.
+              </p>
+            </article>
+          </div>
+          <ol class="wire-list" id="wire-list" aria-live="polite"></ol>
+        </div>
+      </section>
+
+      <section class="section method-section" id="method">
+        <div class="section-inner">
+          <div class="section-label">
+            <span class="section-num">04</span><span class="section-name">The method</span>
+          </div>
+          <div id="lede"></div>
+          <h2 class="section-title">From PDF tables to outbreak histories</h2>
+          <div class="pipeline-flow" aria-label="How EpiPDF works">
+            <div><b>01</b><strong>Collect</strong><span>WHO bulletins</span></div>
+            <div><b>02</b><strong>Extract</strong><span>Outbreak tables</span></div>
+            <div><b>03</b><strong>Check</strong><span>Compare and audit</span></div>
+            <div><b>04</b><strong>Explore</strong><span>Open data and charts</span></div>
+          </div>
+          <ol class="method-list" id="method-list"></ol>
+        </div>
+      </section>
+
+      <section class="section sources-section" id="sources">
+        <div class="section-inner">
+          <div class="section-label">
+            <span class="section-num">05</span
+            ><span class="section-name">Sources, prior art, and limitations</span>
+          </div>
+          <div class="sources-grid">
+            <div class="sources-col">
+              <h3 class="sources-head">References</h3>
+              <ol class="footnote-list" id="footnote-list"></ol>
+            </div>
+            <div class="sources-col">
+              <h3 class="sources-head">Prior art, acknowledged</h3>
+              <div id="prior-art-list"></div>
+              <h3 class="sources-head limitations-head">Known limitations</h3>
+              <ul class="limitations-list" id="limitations-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="report-dialog" aria-labelledby="report-title">
+      <form method="dialog"><button class="btn" aria-label="Close report" autofocus>×</button></form>
+      <div class="section-label">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#file-text" /></svg> Bulletin comparison
       </div>
-    </div>
-  </section>
+      <h2 id="report-title"></h2>
+      <p id="report-source"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Report</th>
+            <th>Total cases</th>
+            <th>Total deaths</th>
+          </tr>
+        </thead>
+        <tbody id="comparison"></tbody>
+      </table>
+      <p id="change"></p>
+      <p class="reading-note">
+        “New” counts include the first reported total and subsequent increases. They can include earlier
+        infections. Decreases appear as zero new cases in the chart. A missing report leaves a gap.
+      </p>
+      <div class="report-links">
+        <a id="extraction" class="btn" target="_blank" rel="noopener"
+          >Extracted rows <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right" /></svg
+        ></a>
+        <a
+          href="https://www.afro.who.int/health-topics/disease-outbreaks/outbreaks-and-other-emergencies-updates"
+          target="_blank"
+          rel="noopener noreferrer"
+          >WHO archive <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right" /></svg
+        ></a>
+      </div>
+    </dialog>
 
-</main>
+    <footer class="colophon">
+      <div class="section-inner">
+        <p>
+          <strong>EpiPDF</strong> — built in 24 hours for the Blind Spot Hackathon, December 2026. Theme:
+          <em>after the headlines</em>. Data extracted from WHO AFRO Weekly Bulletins on Outbreaks and Other
+          Emergencies; WHO bears no responsibility for this reconstruction. All extracted data, the audit, and
+          the pipeline are public:
+          <a href="https://github.com/nikolas-sapa/epipdf">github.com/nikolas-sapa/epipdf</a>.
+        </p>
+        <p class="colophon-small">
+          Map geometry: Natural Earth (public domain), simplified. Boundaries do not imply political
+          endorsement. Inter typeface · Lucide icons · flag-icons.
+        </p>
+      </div>
+    </footer>
 
-<footer class="colophon">
-  <div class="section-inner">
-    <p><strong>EpiPDF</strong> — built in 24 hours for the Blind Spot Hackathon, December 2026. Theme: <em>after the headlines</em>. Data extracted from WHO AFRO Weekly Bulletins on Outbreaks and Other Emergencies; WHO bears no responsibility for this reconstruction. All extracted data, the audit, and the pipeline are public: <a href="https://github.com/nikolas-sapa/epipdf">github.com/nikolas-sapa/epipdf</a>.</p>
-    <p class="colophon-small">Map geometry: Natural Earth (public domain), simplified. Boundaries do not imply political endorsement. Type: IBM Plex.</p>
-  </div>
-</footer>
-
-<script src="app.js?v=20261212-1" defer></script>
-</body>
+    <script src="app.js?v=atlas-2" defer></script>
+  </body>
 </html>
