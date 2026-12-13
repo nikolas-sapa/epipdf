@@ -36,7 +36,7 @@
       </div>
       <div class="atlas-grid">
         <div class="atlas-map-wrap">
-          <div class="map-caption">New cases reported <span id="period"></span></div><div id="atlas-map" class="atlas-map" role="img" aria-label="Map of African outbreak intensity"></div>
+          <div class="map-caption">New cases reported <span id="period"></span></div><div id="atlas-map" class="atlas-map" role="img" aria-label="Map of reported new cases. Use the country selector to explore each series."></div>
           <div class="atlas-legend" aria-hidden="true">
             <span class="legend-lo">fewer</span>
             <span class="legend-ramp"><i></i><i></i><i></i><i></i><i></i></span>
@@ -62,6 +62,7 @@
             </dl>
             <div class="tools"><select id="metric" aria-label="Chart metric"><option value="cases_cum">Total cases</option><option value="cases_new">New cases</option><option value="deaths_cum">Total deaths</option><option value="deaths_new">New deaths</option></select><output id="week"></output></div>
             <div id="detail-chart" class="detail-chart" role="img" aria-label="Weekly incidence chart"></div>
+            <p class="chart-help">Select a point or move the slider to inspect a report. Breaks indicate missing weeks.</p>
             <input id="scrub" type="range" aria-label="Inspect report week" min="0" value="0">
             <p class="panel-sources" id="p-sources"></p>
           </div>
@@ -151,7 +152,7 @@
           </div>
           <div class="silence-block" id="silence-block">
             <h3 class="aside-title">Detected reporting silences</h3>
-            <p class="aside-copy">When a country stops appearing in the bulletins while its outbreak continues, the numbers freeze — and the world stops hearing anything at all. The pipeline detects these silences. They are themselves data.</p>
+            <p class="aside-copy">The audit flags gaps in reported series for review. Missing reports do not establish whether transmission continued or stopped.</p>
             <p class="silence-count mono" id="silence-count">—</p>
           </div>
         </aside>
@@ -187,7 +188,7 @@
     <div class="section-inner">
       <div class="section-label"><span class="section-num">04</span><span class="section-name">The wire</span></div>
       <h2 class="section-title">What changed in the latest bulletins.</h2>
-      <p class="section-intro">Epidemiological change detected automatically: new notifications to WHO, surges against trailing baselines, and silences where reporting stopped.</p>
+      <p class="section-intro">Notifications detected in the available bulletins. Reporting gaps and incomplete source coverage can affect this list.</p>
       <div class="guides">
         <article><h3>Cholera</h3><p>Compare weekly changes with the running total. Ghana’s series shows how a revised total can fall below an earlier peak.</p></article>
         <article><h3>Mpox</h3><p>These bulletins often count confirmed cases only. Take care when comparing them with totals that include suspected cases.</p></article>

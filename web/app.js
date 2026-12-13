@@ -219,7 +219,7 @@
         x: (sx + ex) / 2, y: m.t + 18, "text-anchor": "middle",
         "font-family": "IBM Plex Sans", "font-size": "10.5", fill: "#4a6772"
       });
-      slab.textContent = "reporting silence — " + bestLen + " weeks, numbers frozen";
+      slab.textContent = "unchanged total across " + (bestLen + 1) + " reports";
       svg.appendChild(slab);
       svg.appendChild(svgEl("line", {
         x1: sx, x2: ex, y1: m.t + 26, y2: m.t + 26,
@@ -263,11 +263,11 @@
     annotate(firstIdx, "24 cases in Ada", "august 2024 — a local story", "start", -28, 8);
     if (jumpIdx > 0) {
       annotate(jumpIdx, "the explosion",
-        fmt.format(weeks[jumpIdx - 1].cases_cum || 0) + " → " + fmt.format(weeks[jumpIdx].cases_cum || 0) + " in one week",
+        fmt.format(weeks[jumpIdx - 1].cases_cum || 0) + " → " + fmt.format(weeks[jumpIdx].cases_cum || 0) + " between reports",
         "end", 46, -12);
     }
     annotate(peakIdx, fmt.format(peak) + " cases, " + fmt.format(peakDeaths) + " deaths",
-      "the plateau — outbreak ongoing, coverage absent", "end", -36, 0);
+      "highest reported totals", "end", -36, 0);
 
     var host = el("ghana-chart");
     host.innerHTML = "";
@@ -382,7 +382,7 @@
 
       path.addEventListener("mousemove", function (ev) {
         if (!country) { tip.classList.remove("on"); return; }
-        tip.textContent = f.properties.name + " — " + (intensity == null ? "No reports in this window" : fmt.format(intensity) + " new cases in 6 weeks");
+        tip.textContent = f.properties.name + " — " + (intensity == null ? "No values in this window" : fmt.format(intensity) + " new cases in 6 weeks");
         tip.style.left = (ev.clientX + 14) + "px";
         tip.style.top = (ev.clientY + 10) + "px";
         tip.classList.add("on");
@@ -456,7 +456,8 @@
     function draw() {
       const key = metric.value;
       const values = weeks.map(w => w[key]);
-      const high = Math.max(1, ...values), low = Math.min(0, ...values);
+      const numeric = values.filter(v => v != null);
+      const high = Math.max(1, ...numeric), low = Math.min(0, ...numeric);
       const dates = weeks.map(w => monday(w.week));
       const x = i => 52 + 318 * (dates[i] - dates[0]) / (dates.at(-1) - dates[0] || 1);
       const y = v => 128 - 112 * (v - low) / (high - low);

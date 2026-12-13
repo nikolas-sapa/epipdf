@@ -858,3 +858,8 @@ select{display:block;max-width:100%;padding:10px 12px;border:1px solid #acbcb6;c
 .guides article{border-top:2px solid var(--accent);padding:14px;background:white}
 .guides h3,.guides p{margin:0 0 6px}
 .guides p{font-size:14px;color:var(--ink-soft)}
+.chart-help{font-size:12px;color:var(--ink-soft);margin:8px 0 0}
+:focus-visible{outline:3px solid #bd4224;outline-offset:3px}
+.country-shape.no-data{cursor:default}
+@media(max-width:1020px){.atlas-grid{gap:0}.atlas-panel{max-width:none}}
+@media(max-width:640px){.ledger-table{font-size:12px}.ledger-table td,.ledger-table th{vertical-align:top}.ghana-chart{overflow-x:auto}.ghana-chart svg{min-width:500px}}
