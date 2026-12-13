@@ -770,9 +770,14 @@ h1 {
 }
 #detail-chart text,
 #ghana-chart text {
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: 10px;
   fill: #566f66;
   font-weight: 490;
+}
+#detail-chart .chart-key,
+#ghana-chart .chart-key {
+  letter-spacing: 0.015em;
 }
 .gridline {
   stroke: #d8e7de;
@@ -1165,12 +1170,8 @@ h1 {
   border-top: 1px solid var(--line);
 }
 .wire-type {
-  background: transparent;
-  border: 1px solid #acd5c2;
   color: #006748;
   width: fit-content;
-  border-radius: var(--radius-sm);
-  padding: 3px 6px;
   font-family: var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.055em;

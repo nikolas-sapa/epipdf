@@ -789,16 +789,6 @@
       );
     if (hasCarryForward) {
       const keyX = Math.max(left + 4, right - 102);
-      add(svg, "rect", {
-        x: keyX - 6,
-        y: 1,
-        width: 108,
-        height: 22,
-        rx: 3,
-        fill: story ? "#082f26" : "white",
-        "fill-opacity": story ? 0.78 : 0.86,
-        stroke: story ? "#ffffff2b" : "#d8e7de",
-      });
       add(svg, "line", {
         x1: keyX,
         x2: keyX + 22,
@@ -813,7 +803,7 @@
       add(
         svg,
         "text",
-        { x: keyX + 28, y: 16, "font-size": 10, fill: story ? "#c1e8d7" : "#566f66" },
+        { x: keyX + 28, y: 16, class: "chart-key", fill: story ? "#c1e8d7" : "#566f66" },
         "No new report",
       );
     }
