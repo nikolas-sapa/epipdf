@@ -65,10 +65,14 @@
               <button class="hero-btn ghost" id="hero-search">Search a country <kbd>⌘K</kbd></button>
             </div>
           </div>
-          <a class="hero-note" href="#wire">
-            <img src="assets/bulletin-kenya-ebola-w41-dither.png" alt="" />
-            <span><b>Week 41, 2026.</b> Ebola crossed into Kenya. In that week’s bulletin it was a single row: 1 case, 1 death.</span>
-          </a>
+          <figure class="ascii-panel" aria-label="Cholera cases reported since January 2024, drawn as a character map of Africa">
+            <div class="ascii-head"><span class="ascii-prompt">$</span> epipdf map <span class="ascii-flag">--disease</span> cholera <span class="ascii-flag">--since</span> 2024-W01</div>
+            <pre id="ascii-africa" aria-hidden="true"></pre>
+            <figcaption>
+              <span class="ascii-legend"><b class="a0">.</b> none reported <b class="a1">:</b> &lt;1k <b class="a2">+</b> 1k–5k <b class="a3">#</b> 5k–20k <b class="a4">@</b> 20k+</span>
+              <a href="#wire">Week 41: Ebola reaches Kenya →</a>
+            </figcaption>
+          </figure>
         </div>
       </section>
       <section id="atlas" class="atlas-section">
@@ -508,6 +512,10 @@
           </div>
           <div id="lede"></div>
           <h2 class="section-title">From PDF tables to outbreak histories</h2>
+          <figure class="ascii-panel ascii-pipeline" aria-label="Pipeline: bulletins to rows to checks to published series">
+            <div class="ascii-head"><span class="ascii-prompt">$</span> epipdf run <span class="ascii-flag">--all</span></div>
+            <pre id="ascii-pipeline"></pre>
+          </figure>
           <div class="pipeline-flow" aria-label="How EpiPDF works">
             <div><b>01</b><strong>Collect</strong><span>WHO bulletins</span></div>
             <div><b>02</b><strong>Extract</strong><span>Outbreak tables</span></div>
