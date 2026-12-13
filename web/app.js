@@ -130,6 +130,16 @@
       ratioMeter(arithPass, arithPass + arithFail, 10),
     );
 
+    if (arithPass != null && arithFail != null) {
+      setText("plate-total", fmt.format(arithPass + arithFail));
+      setText("plate-pass", fmt.format(arithPass));
+      if (L.rows_excluded != null) {
+        var warningOnly = arithFail - L.rows_excluded;
+        setText("plate-warnings", warningOnly >= 0 ? fmt.format(warningOnly) : "—");
+        setText("plate-errors", fmt.format(L.rows_excluded));
+      }
+    }
+
     setText(
       "ledger-longitudinal",
       L.longitudinal_consistent != null

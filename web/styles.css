@@ -1174,6 +1174,95 @@ h1 {
   color: #00714a;
   font-size: 38px;
 }
+.audit-plate {
+  grid-column: 1 / -1;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: white;
+  overflow: hidden;
+}
+.audit-plate-scan {
+  border-color: #b9ccc2;
+  background: var(--soft);
+}
+.audit-plate-scan img {
+  width: 100%;
+  height: auto;
+}
+.audit-plate-caption {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 16px var(--pad) 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--line);
+  overflow: hidden;
+}
+.audit-plate-caption > span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  background: #f8fcf9;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 570;
+  letter-spacing: 0.055em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+.audit-plate-caption b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.audit-legend-text {
+  min-width: 0;
+}
+.audit-key {
+  position: relative;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 12px;
+  border: 1px solid var(--line-strong);
+  background: white;
+}
+.audit-key::after {
+  content: "";
+  position: absolute;
+  background: #526b63;
+}
+.audit-key-pass::after {
+  top: 5px;
+  right: 5px;
+  left: 5px;
+  height: 2px;
+}
+.audit-key-warning::after {
+  inset: 4px;
+  background: var(--accent);
+}
+.audit-key-error::after {
+  inset: 3px 2px;
+  background: var(--deep);
+}
+.audit-key-gap {
+  background: #e5eee9;
+}
+.audit-key-gap::after {
+  content: none;
+}
+.audit-plate-note {
+  grid-column: 1 / -1;
+  padding: 10px 11px;
+  background: white;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
 .aside-title,
 .guides h3,
 .sources-head,
@@ -2598,5 +2687,24 @@ dialog[open]::backdrop {
     grid-template-columns: 21px minmax(0, 1.7fr) 1fr 58px;
     font-size: 13px;
     gap: 9px;
+  }
+}
+@media (max-width: 899px) {
+  .audit-plate-caption {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .audit-plate-scan {
+    overflow: hidden;
+  }
+  .audit-plate-scan img {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media (max-width: 400px) {
+  .audit-plate-caption {
+    grid-template-columns: 1fr;
   }
 }

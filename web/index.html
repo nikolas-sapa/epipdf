@@ -332,6 +332,47 @@
                 <p class="silence-count mono" id="silence-count">—</p>
               </div>
             </aside>
+            <figure class="audit-plate" id="audit-plate" aria-labelledby="audit-plate-title">
+              <div class="artifact-head">
+                <div>
+                  <span class="artifact-kicker">Audit imprimatur · row witness plate</span>
+                  <h3 id="audit-plate-title">Every extracted row leaves a witness mark.</h3>
+                </div>
+                <span class="artifact-note"
+                  ><span id="plate-total">—</span> row impressions · 2024-W01 → 2026-W41</span
+                >
+              </div>
+              <div class="artifact-scan audit-plate-scan">
+                <img
+                  src="assets/audit-witness-plate.png"
+                  width="1578"
+                  height="746"
+                  alt="Verification witness plate: vertical columns are ISO bulletin weeks, row impressions preserve extraction order, fine marks are passes, heavier bars are warnings, solid punches are errors, and plain bands are bulletin-file gaps."
+                />
+              </div>
+              <figcaption class="audit-plate-caption">
+                <span
+                  ><i class="audit-key audit-key-pass" aria-hidden="true"></i
+                  ><span class="audit-legend-text"><b id="plate-pass">—</b> pass hairlines</span></span
+                >
+                <span
+                  ><i class="audit-key audit-key-warning" aria-hidden="true"></i
+                  ><span class="audit-legend-text"><b id="plate-warnings">—</b> warning-only bars</span></span
+                >
+                <span
+                  ><i class="audit-key audit-key-error" aria-hidden="true"></i
+                  ><span class="audit-legend-text"><b id="plate-errors">—</b> error punches</span></span
+                >
+                <span
+                  ><i class="audit-key audit-key-gap" aria-hidden="true"></i
+                  ><span class="audit-legend-text">plain file-gap bands</span></span
+                >
+                <small class="audit-plate-note">
+                  Punches excluded · warning-only bars remain. ISO weeks across · rows downward.
+                  <span class="mono">data/extracted</span> + <span class="mono">data/audit.json</span>
+                </small>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

@@ -4,13 +4,22 @@ import json
 import math
 import os
 import subprocess
+from collections import defaultdict
+from datetime import date, timedelta
 
 import numpy as np
 from PIL import Image, ImageDraw
 
+try:
+    from pipeline import verify as verify_module
+except ImportError:
+    import verify as verify_module
+
 BASE = os.path.join(os.path.dirname(__file__), "..")
 PDF = os.path.join(BASE, "data", "raw", "bulletins", "oew-2026-w41.pdf")
 GEOJSON = os.path.join(BASE, "web", "data", "africa.geojson")
+EXTRACTED = os.path.join(BASE, "data", "extracted")
+AUDIT = os.path.join(BASE, "data", "audit.json")
 OUT = os.path.join(BASE, "web", "assets")
 
 INK = np.array((16, 45, 37), dtype=np.uint8)
@@ -198,6 +207,154 @@ def africa_texture(width=720, height=640):
     return Image.fromarray(out, "RGBA")
 
 
+def verification_witness_data():
+    bulletins, errors = verify_module.load_extracted(EXTRACTED)
+    if errors:
+        raise ValueError("Extracted data could not be read: " + "; ".join(e["error"] for e in errors))
+
+    flag_map = defaultdict(list)
+    arithmetic, cells_total = verify_module.arithmetic_checks(bulletins, flag_map)
+    states = {}
+    for violation in arithmetic["violations"]:
+        key = (violation["bulletin"], violation["row_index"])
+        level = 2 if violation["severity"] == "error" else 1
+        states[key] = max(states.get(key, 0), level)
+
+    with open(AUDIT) as source:
+        audit = json.load(source)
+    canonical_states = {}
+    for violation in audit["checks"]["arithmetic"]["violations"]:
+        key = (violation["bulletin"], violation["row_index"])
+        level = 2 if violation["severity"] == "error" else 1
+        canonical_states[key] = max(canonical_states.get(key, 0), level)
+
+    canonical_arithmetic = audit["checks"]["arithmetic"]
+    checks = [
+        states == canonical_states,
+        arithmetic["pass"] == canonical_arithmetic["pass"],
+        arithmetic["fail"] == canonical_arithmetic["fail"],
+        arithmetic["rows_total"] == audit["rows_total"],
+        cells_total == audit["cells_total"],
+    ]
+    if not all(checks):
+        raise ValueError("Witness plate data diverges from data/audit.json")
+
+    counts = {"pass": 0, "warning": 0, "error": 0}
+    for bulletin in bulletins:
+        for row_index in range(len(bulletin["rows"])):
+            level = states.get((bulletin["bulletin"], row_index), 0)
+            counts["pass" if level == 0 else "warning" if level == 1 else "error"] += 1
+    counts["rows_total"] = arithmetic["rows_total"]
+    return bulletins, states, counts
+
+
+def audit_witness_plate(output_name, col_pitch=10, row_pitch=4):
+    bulletins, states, counts = verification_witness_data()
+    week_starts = {}
+    for bulletin in bulletins:
+        year, week = verify_module.bulletin_year_week(bulletin["bulletin"])
+        if year is None or not week:
+            raise ValueError("Cannot place bulletin on ISO week axis: " + bulletin["bulletin"])
+        week_starts[bulletin["bulletin"]] = date.fromisocalendar(year, week, 1)
+
+    first_week = min(week_starts.values())
+    last_week = max(week_starts.values())
+    week_columns = (last_week - first_week).days // 7 + 1
+    positions = {
+        bulletin: (monday - first_week).days // 7
+        for bulletin, monday in week_starts.items()
+    }
+    present_positions = set(positions.values())
+    max_rows = max(len(bulletin["rows"]) for bulletin in bulletins)
+
+    paper = tuple(int(v) for v in PAPER)
+    frame = tuple(int(v) for v in INK)
+    hairline = (197, 212, 204)
+    absent = (229, 238, 233)
+    active = (248, 252, 249)
+    passing = (82, 107, 99)
+    warning = (0, 120, 78)
+    error = (8, 47, 38)
+
+    field_width = week_columns * col_pitch
+    field_height = max_rows * row_pitch
+    field_x = 64
+    strip_y = 40
+    strip_height = 18
+    field_y = strip_y + strip_height + 14
+    width = field_x * 2 + field_width
+    height = field_y + field_height + 38
+
+    image = Image.new("RGB", (width, height), paper)
+    draw = ImageDraw.Draw(image)
+
+    for bulletin in bulletins:
+        row_height = len(bulletin["rows"]) * row_pitch
+        if row_height:
+            x = field_x + positions[bulletin["bulletin"]] * col_pitch
+            draw.rectangle((x + 1, field_y, x + col_pitch - 2, field_y + row_height - 1), fill=active)
+
+    for position in range(week_columns):
+        if position in present_positions:
+            continue
+        x = field_x + position * col_pitch
+        draw.rectangle((x, field_y, x + col_pitch - 1, field_y + field_height - 1), fill=absent)
+
+    for position in range(1, week_columns):
+        current_year = (first_week + timedelta(weeks=position)).isocalendar().year
+        previous_year = (first_week + timedelta(weeks=position - 1)).isocalendar().year
+        if current_year != previous_year:
+            x = field_x + position * col_pitch
+            draw.line((x, field_y - 8, x, field_y + field_height + 8), fill=hairline, width=1)
+
+    strip_mid = strip_y + strip_height // 2
+    draw.line((field_x, strip_mid, field_x + field_width - 1, strip_mid), fill=hairline, width=1)
+    for position in sorted(present_positions):
+        x = field_x + position * col_pitch
+        draw.rectangle((x + 2, strip_y + 5, x + col_pitch - 3, strip_y + 12), fill=frame)
+
+    for row_start in range(0, max_rows, 50):
+        y = field_y + row_start * row_pitch
+        draw.line((field_x - 14, y, field_x - 5, y), fill=frame, width=1)
+
+    for bulletin in bulletins:
+        bid = bulletin["bulletin"]
+        column_x = field_x + positions[bid] * col_pitch
+        for row_index in range(len(bulletin["rows"])):
+            level = states.get((bid, row_index), 0)
+            y = field_y + row_index * row_pitch
+            if level == 2:
+                draw.rectangle((column_x + 1, y, column_x + 8, y + 2), fill=error)
+            elif level == 1:
+                draw.rectangle((column_x + 2, y + 1, column_x + 7, y + 2), fill=warning)
+            else:
+                draw.rectangle((column_x + 3, y + 1, column_x + 6, y + 1), fill=passing)
+
+    draw.rectangle(
+        (field_x - 1, field_y - 1, field_x + field_width, field_y + field_height),
+        outline=frame,
+        width=1,
+    )
+    draw.rectangle((20, 20, width - 21, height - 21), outline=frame, width=2)
+
+    palette_colors = (paper, hairline, absent, active, passing, warning, error, frame)
+    palette_image = Image.new("P", (1, 1))
+    palette_bytes = []
+    for color in palette_colors:
+        palette_bytes.extend(color)
+    palette_bytes.extend([0] * (768 - len(palette_bytes)))
+    palette_image.putpalette(palette_bytes)
+    result = image.quantize(palette=palette_image, dither=Image.Dither.NONE)
+    result.save(os.path.join(OUT, output_name), optimize=True)
+    print(
+        "witness encoding rows={rows_total} pass={pass} warning={warning} error={error} weeks={weeks}".format(
+            weeks=week_columns,
+            **counts,
+        )
+    )
+    return output_name, result.size
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     verify_source_rows()
@@ -212,6 +369,7 @@ def main():
             (18, 151, 577, 173),
             "bulletin-kenya-ebola-w41-dither.png",
         ),
+        audit_witness_plate("audit-witness-plate.png"),
     ]
     divider = alpha_dither(
         1600,
