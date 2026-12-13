@@ -1,31 +1,53 @@
-# Demo Video Script — 2:00 HARD CAP (judges stop watching at 2:00)
-Narration only, no face. Screen recording of the live dashboard. Practice 3x, record 2 takes, pick best.
+# EpiPDF demo script
 
-## SHOT LIST + NARRATION
+**Maximum length:** 2 minutes. Narration only. Screen-record the live dashboard and the source bulletin. The timings are targets, with room for clicks and a short pause at the end.
 
-**[0:00–0:15] THE HOOK — headline arc**
-Visual: BBC/Reuters headlines fading out (screenshots, slow fade), then black screen with white text: "236,874 cases. 4,182 deaths. 2024."
-Narration: "In 2023, cholera in Africa was front-page news. Then the cameras left. In 2024, deaths went UP — four thousand people — and almost nobody saw it, because the data documenting Africa's outbreaks is published only as PDFs."
+## 0:00–0:16 · The problem
 
-**[0:15–0:30] THE PROBLEM — show the PDF**
-Visual: actual WHO AFRO bulletin PDF scrolling the events table.
-Narration: "Every week, WHO Africa publishes the continent's outbreak intelligence like this. Eighty ongoing events. No API, no dataset, no way to graph a single outbreak without copying numbers by hand. After the headlines move on, this PDF is the only surveillance the world has — and it's unreadable at scale."
+**Visual:** Show a WHO AFRO weekly bulletin PDF and zoom into its outbreak table. Highlight a row.
 
-**[0:30–1:15] THE DEMO — dashboard live**
-Visual: EpiPDF dashboard. Map lights up. Click Ghana.
-Narration: "So we built EpiPDF. One hundred eleven weekly bulletins, extracted, verified, and structured — the dataset that didn't exist. Here's the map of active outbreaks right now. And here's Ghana: watch cholera arrive in August 2024 — twenty-four cases in one district — hold flat for months, then explode: four hundred seventy-five to five thousand two hundred ninety-three in a single week. Seven thousand cases. Fifty-one dead. This curve has never been visible before tonight."
+**Narration:**
 
-**[1:15–1:40] VERIFICATION — the trust panel**
-Visual: verification panel close-up, numbers visible.
-Narration: "And we don't ask you to trust it. Every number passes arithmetic checksums — deaths can never exceed cases. Cumulative series are checked week over week. Independent extraction engines are cross-compared. Twenty-seven thousand cells audited — ninety-six percent passed, every failure flagged and excluded publicly, with the exact PDF page behind every number. We measured rather than assumed."
+> When an outbreak leaves the headlines, the need to understand it remains. WHO Africa's weekly bulletins contain vital information, but following one outbreak means piecing together PDF tables.
 
-**[1:40–2:00] HONESTY + CLOSE**
-Visual: README/limitations section briefly, then Ghana curve freeze-frame.
-Narration: "And one more thing — three weeks before we built this, Ebola crossed from Congo into Kenya. A man died. It never made your feed. It's row one of the latest bulletin — and now it's in the dataset. The world stopped watching these outbreaks. Now there's a permanent record that doesn't."
+## 0:16–0:32 · The solution
 
-## PRODUCTION NOTES
-- Record at 1440p+, fullscreen browser, hide bookmarks bar, use dark reader off
-- Cursor: use a large cursor or cursor highlight if available
-- Narration: quiet room, phone mic 20cm away is fine, no music needed
-- Subtitles: burn in if time (judges said subtitles fine)
-- Backup: have the Ghana curve as a static PNG in case live demo breaks mid-recording
+**Visual:** Open the EpiPDF atlas. Show the map and country selector.
+
+**Narration:**
+
+> EpiPDF turns those bulletins into structured, explorable data. In our current snapshot, we've processed 110 bulletins into 265 country and disease series. Researchers can move from a regional view to one outbreak.
+
+## 0:32–1:04 · Show Ghana
+
+**Visual:** Select Ghana, then cholera. Show the cumulative cases chart. Move the slider to a reported week and point to the bulletin identifier. Open the Ghana reconstruction.
+
+**Narration:**
+
+> Take Ghana's cholera outbreak. The available series begins with 24 suspected cases in August 2024 and reaches a reported peak of 7,098 cases and 51 deaths. We can switch between cases and deaths and inspect a point’s bulletin. Gaps mark missing weeks, and later totals can be revised.
+
+## 1:04–1:37 · Show the audit
+
+**Visual:** Open Verification. Point to arithmetic consistency, independent agreement, manual checks, and excluded rows. Open the audit link briefly if time permits.
+
+**Narration:**
+
+> Public-health data needs more than a clean chart. EpiPDF checks the extracted figures and publishes the audit. In this snapshot, 95.9 percent of checked rows pass the arithmetic checks. Two extraction methods agree on 56.75 percent of comparable values, and five manual ground-truth checks pass. We exclude 268 error-severity rows and disclose the remaining flags. That makes uncertainty visible.
+
+## 1:37–1:55 · Close with the value
+
+**Visual:** Show the four-step method diagram, then return to the Ghana chart. Keep the repository URL on screen.
+
+**Narration:**
+
+> This is a first step. The source collection has gaps, and the live WHO cross-check was skipped in this audit. The pipeline, dataset, and audit are public. After the headlines fade, EpiPDF helps people find the record and follow what happened next.
+
+## Recording checklist
+
+- Rehearse with a timer. Leave room for page transitions and stay below the two-minute cap.
+- Open the [live dashboard](https://nikolas-sapa.github.io/epipdf/) and a WHO bulletin before recording. Use the country selector and slider to keep the demo predictable.
+- Confirm all figures against the latest dashboard and `web/data/audit.json` before recording. This script reflects the snapshot generated on December 12, 2026, at 20:55 UTC.
+- The 95.9% value describes arithmetic checks on rows, not the share of all cells proven correct. Independent agreement is a separate metric. Error-severity rows are excluded, while other flags are disclosed.
+- Source identifiers are shown for chart points. Page numbers are shown where available. Do not imply that every point links directly to a PDF page.
+- The map covers a six-week window ending at the latest week in the dataset. It is not a live map of all active outbreaks.
+- Add captions if time allows. Record a backup take and keep a still image of the Ghana chart available in case connectivity fails.
