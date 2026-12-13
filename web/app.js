@@ -1126,6 +1126,73 @@
 
   /* ---------- Updates ---------- */
 
+  const WIRE_TRACE_WEEKS = 24;
+  const WIRE_BLOCKS = "▁▂▃▄▅▆▇█";
+
+  function wireTraceSlots(weeks, eventIndex, width) {
+    const end = monday(weeks[eventIndex].week);
+    const start = end - (width - 1) * 7 * DAY;
+    const slots = Array.from({ length: width }, () => null);
+    weeks.forEach(function (w) {
+      const offset = Math.round((monday(w.week) - start) / (7 * DAY));
+      if (offset >= 0 && offset < width) slots[offset] = w;
+    });
+    return slots;
+  }
+
+  function wireScaledTrace(slots, key) {
+    const values = slots
+      .map((w) => (w ? w[key] : null))
+      .filter((v) => v != null);
+    const max = values.length ? Math.max.apply(null, values) : null;
+    const line = slots
+      .map((w) => {
+        if (!w) return " ";
+        const value = w[key];
+        if (value == null) return "·";
+        if (value <= 0 || !max) return WIRE_BLOCKS[0];
+        const level = Math.max(1, Math.min(7, Math.ceil((value / max) * 7)));
+        return WIRE_BLOCKS[level];
+      })
+      .join("");
+    return {
+      line: line,
+      max: max,
+      blankCount: slots.filter((w) => !w).length,
+      reports: slots
+        .filter(Boolean)
+        .map((w) => w.week + " " + (w[key] == null ? "not reported" : format(w[key]))),
+    };
+  }
+
+  function wireTraceNarrative(label, stats) {
+    if (!stats.reports.length) return label + ": no bulletin rows in the window.";
+    return (
+      label +
+      " peak " +
+      (stats.max == null ? "not available" : format(stats.max)) +
+      ". Reported values by week: " +
+      stats.reports.join("; ") +
+      ". " +
+      stats.blankCount +
+      " of " +
+      WIRE_TRACE_WEEKS +
+      " weekly positions have no bulletin row."
+    );
+  }
+
+  function wireWindowDelta(slots) {
+    const rows = slots.filter((w) => w && w.cases_cum != null);
+    if (rows.length < 2) return null;
+    const first = rows[0];
+    const last = rows[rows.length - 1];
+    if (first === last) return null;
+    return {
+      delta: last.cases_cum - first.cases_cum,
+      elapsed: Math.max(1, Math.round((monday(last.week) - monday(first.week)) / (7 * DAY))),
+    };
+  }
+
   function renderWire(data, open) {
     var list = el("wire-list");
     if (!list) return;
@@ -1133,10 +1200,15 @@
     var items = (data.feed || []).slice(0, 14);
     if (!items.length) {
       list.innerHTML =
-        "<li class='wire-item'><span class='wire-text'>No change events detected in the latest bulletins.</span></li>";
+        "<li class='wire-item wire-empty'><span class='wire-text'>No change events detected in the latest bulletins.</span></li>";
       return;
     }
     items.forEach(function (it) {
+      const country = data.countries.find((c) => c.iso3 === it.country);
+      const series = country?.diseases.find((d) => d.disease === it.disease);
+      const eventIndex = series ? series.weeks.findIndex((w) => w.week === it.week) : -1;
+      const eventRow = series && eventIndex >= 0 ? series.weeks[eventIndex] : null;
+
       var li = document.createElement("li");
       li.className = "wire-item";
 
@@ -1148,21 +1220,134 @@
       ty.className = "wire-type " + (it.type || "");
       ty.textContent = it.type === "new_event" ? "Notification" : (it.type || "").replace(/_/g, " ");
 
+      var trace = document.createElement("span");
+      trace.className = "wire-trace";
+      var reading = document.createElement("span");
+      reading.className = "wire-reading";
+
+      if (eventRow) {
+        const slots = wireTraceSlots(series.weeks, eventIndex, WIRE_TRACE_WEEKS);
+        const newStats = wireScaledTrace(slots, "cases_new");
+        const cumStats = wireScaledTrace(slots, "cases_cum");
+        const lines = document.createElement("span");
+        lines.className = "wire-trace-lines";
+        lines.setAttribute("aria-hidden", "true");
+        [
+          ["N", newStats.line],
+          ["C", cumStats.line],
+        ].forEach(function (part) {
+          const code = document.createElement("code");
+          const prefix = document.createElement("span");
+          prefix.className = "wire-trace-prefix";
+          prefix.textContent = part[0];
+          code.appendChild(prefix);
+          code.appendChild(document.createTextNode("[" + part[1] + "]"));
+          lines.appendChild(code);
+        });
+        trace.appendChild(lines);
+
+        const meta = document.createElement("span");
+        meta.className = "wire-trace-meta";
+        meta.setAttribute("aria-hidden", "true");
+        meta.textContent =
+          WIRE_TRACE_WEEKS +
+          "w | N peak " +
+          (newStats.max == null ? "—" : format(newStats.max)) +
+          " | C peak " +
+          (cumStats.max == null ? "—" : format(cumStats.max));
+        trace.appendChild(meta);
+
+        const traceSr = document.createElement("span");
+        traceSr.className = "sr-only";
+        traceSr.textContent =
+          WIRE_TRACE_WEEKS +
+          "-week series trace ending " +
+          it.week +
+          ". " +
+          wireTraceNarrative("Weekly new cases", newStats) +
+          " " +
+          wireTraceNarrative("Cumulative cases", cumStats);
+        trace.appendChild(traceSr);
+
+        const counts = document.createElement("span");
+        counts.className = "wire-counts";
+        const countVisible = document.createElement("span");
+        countVisible.setAttribute("aria-hidden", "true");
+        countVisible.textContent = "C " + format(eventRow.cases_cum) + " | D " + format(eventRow.deaths_cum);
+        const countSr = document.createElement("span");
+        countSr.className = "sr-only";
+        countSr.textContent =
+          "At this bulletin row: cumulative cases " +
+          (eventRow.cases_cum == null ? "not reported" : format(eventRow.cases_cum)) +
+          "; cumulative deaths " +
+          (eventRow.deaths_cum == null ? "not reported" : format(eventRow.deaths_cum)) +
+          ".";
+        counts.appendChild(countVisible);
+        counts.appendChild(countSr);
+        reading.appendChild(counts);
+
+        const trend = document.createElement("span");
+        const delta = wireWindowDelta(slots);
+        const visible = document.createElement("span");
+        visible.setAttribute("aria-hidden", "true");
+        const trendSr = document.createElement("span");
+        trendSr.className = "sr-only";
+        if (delta) {
+          const direction = delta.delta > 0 ? "up" : delta.delta < 0 ? "down" : "flat";
+          const arrow = delta.delta > 0 ? "↗" : delta.delta < 0 ? "↘" : "→";
+          const signed = (delta.delta > 0 ? "+" : "") + format(delta.delta);
+          trend.className = "wire-trend wire-trend-" + direction;
+          visible.textContent = arrow + " Δ" + signed + " | " + delta.elapsed + "w";
+          trendSr.textContent =
+            delta.delta === 0
+              ? "Reported cumulative cases were unchanged across the reported window, spanning " +
+                delta.elapsed +
+                (delta.elapsed === 1 ? " week." : " weeks.")
+              : "Reported cumulative cases " +
+                (delta.delta > 0 ? "increased" : "decreased") +
+                " by " +
+                format(Math.abs(delta.delta)) +
+                " across the reported window, spanning " +
+                delta.elapsed +
+                (delta.elapsed === 1 ? " week." : " weeks.");
+        } else {
+          trend.className = "wire-trend wire-trend-flat";
+          visible.textContent = "Δ —";
+          trendSr.textContent = "Fewer than two non-null cumulative totals are available in the window.";
+        }
+        trend.appendChild(visible);
+        trend.appendChild(trendSr);
+        reading.appendChild(trend);
+      } else {
+        trace.classList.add("wire-trace-missing");
+        trace.textContent = "Exact series row unavailable";
+        reading.textContent = "—";
+      }
+
       var tx = document.createElement("span");
       tx.className = "wire-text";
       tx.textContent = it.text || "";
 
       li.appendChild(wk);
       li.appendChild(ty);
+      li.appendChild(trace);
+      li.appendChild(reading);
       li.appendChild(tx);
-      const series = data.countries
-        .find((c) => c.iso3 === it.country)
-        ?.diseases.find((d) => d.disease === it.disease);
       if (series) {
         const link = document.createElement("button");
+        link.type = "button";
+        link.className = "wire-action";
         link.textContent = "View series →";
-        const i = series.weeks.findIndex((w) => w.week === it.week);
-        link.onclick = () => open(it.country, it.disease, i < 0 ? undefined : i);
+        link.setAttribute(
+          "aria-label",
+          "View " +
+            (country ? country.name : it.country) +
+            " " +
+            diseaseDisplay(it.disease) +
+            " series at " +
+            it.week,
+        );
+        link.onclick = () => open(it.country, it.disease, eventIndex < 0 ? undefined : eventIndex);
         li.append(link);
       }
       list.appendChild(li);

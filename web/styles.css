@@ -115,6 +115,17 @@ img {
 [hidden] {
   display: none !important;
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 h1,
 h2 {
   letter-spacing: -0.028em;
@@ -1361,18 +1372,71 @@ h1 {
 .sources-col {
   font-size: 14px;
 }
+.wire-key {
+  margin: -8px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.wire-key span {
+  margin-right: 8px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wire-ledger {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: white;
+  overflow: hidden;
+}
+.wire-ledger .wire-list {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  list-style: none;
+}
+.wire-columns,
 .wire-item {
   display: grid;
-  grid-template-columns: 92px 136px 1fr auto;
+  grid-template-columns: 86px 108px 204px 136px minmax(0, 1fr) auto;
+  grid-template-areas: "week type trace reading text action";
   align-items: center;
-  padding: 15px 24px;
-  gap: 16px;
+  gap: 14px;
+}
+.wire-columns {
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--line-strong);
+  background: #f8fcf9;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 640;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.wire-item {
+  min-width: 0;
+  padding: 13px 22px;
+}
+.wire-item:nth-child(even) {
+  background: #fbfdfc;
 }
 .wire-item + .wire-item,
 .method-step + .method-step {
   border-top: 1px solid var(--line);
 }
+.wire-week {
+  grid-area: week;
+  color: var(--muted);
+  font-size: 12px;
+}
 .wire-type {
+  grid-area: type;
   color: #006748;
   width: fit-content;
   font-family: var(--mono);
@@ -1381,14 +1445,82 @@ h1 {
   font-size: 10px;
   font-weight: 570;
 }
-.wire-week {
+.wire-trace {
+  display: grid;
+  grid-area: trace;
+  min-width: 0;
+  gap: 2px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.wire-trace-lines {
+  display: grid;
+  gap: 1px;
+}
+.wire-trace-lines code {
+  display: block;
+  color: #2f6f56;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: pre;
+}
+.wire-trace-prefix {
+  margin-right: 2px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.wire-trace-meta {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 9px;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+.wire-trace-missing {
+  color: var(--muted);
+  font-size: 11px;
+}
+.wire-reading {
+  display: grid;
+  grid-area: reading;
+  gap: 2px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wire-counts {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.wire-trend {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.wire-trend-up {
+  color: var(--accent);
+}
+.wire-trend-down {
+  color: #29493f;
+}
+.wire-text {
+  grid-area: text;
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: break-word;
 }
 .wire-item button {
+  grid-area: action;
+  justify-self: end;
   font-size: 13px;
   color: var(--accent);
   font-weight: 610;
+  white-space: nowrap;
+}
+.wire-empty {
+  display: block;
 }
 .pipeline-flow {
   grid-template-columns: repeat(4, 1fr);
@@ -1887,13 +2019,30 @@ h1 {
     grid-template-columns: 1fr;
     gap: 20px;
   }
+  .wire-columns {
+    display: none;
+  }
   .wire-item {
-    grid-template-columns: auto 1fr auto;
-    gap: 7px 12px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "week type action"
+      "trace trace trace"
+      "reading reading reading"
+      "text text text";
+    align-items: start;
+    gap: 8px 12px;
+  }
+  .wire-trace {
+    padding-top: 5px;
+    border-top: 1px solid #e7f0eb;
+  }
+  .wire-reading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 14px;
   }
   .wire-text {
-    grid-row: 2;
-    grid-column: 1/-1;
+    line-height: 1.5;
   }
   .pipeline-flow {
     grid-template-columns: 1fr 1fr;
@@ -2215,6 +2364,19 @@ h1 {
   .wire-week,
   .wire-item button {
     font-size: 11px;
+  }
+  .wire-trace-lines code {
+    font-size: 10px;
+  }
+  .wire-trace-meta {
+    font-size: 8.5px;
+    white-space: normal;
+  }
+  .wire-counts {
+    font-size: 10px;
+  }
+  .wire-trend {
+    font-size: 10px;
   }
 }
 @media (max-width: 374px) {

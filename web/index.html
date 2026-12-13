@@ -451,7 +451,19 @@
               </p>
             </article>
           </div>
-          <ol class="wire-list" id="wire-list" aria-live="polite"></ol>
+          <p class="wire-key">
+            <span>Trace key</span> N is weekly new cases; C is cumulative cases; D is cumulative deaths;
+            Δ is net C change between first/last reports in the window. Right edge is the bulletin week, blank is
+            no bulletin row, and a middle dot (·) marks a null value in a bulletin row. Each trace is scaled to its
+            own window peak.
+          </p>
+          <div class="wire-ledger">
+            <div class="wire-columns" aria-hidden="true">
+              <span>Bulletin</span><span>Event</span><span>24w series trace</span
+              ><span>Total C/D | 24w Δ</span><span>Wire copy</span><span></span>
+            </div>
+            <ol class="wire-list" id="wire-list" aria-live="polite"></ol>
+          </div>
         </div>
       </section>
 
