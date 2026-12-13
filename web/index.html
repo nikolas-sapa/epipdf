@@ -10,7 +10,7 @@
     />
     <link rel="icon" href="mark.svg?v=grove-1" />
     <link rel="preload" as="font" href="fonts/inter.woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=grove-1" />
+    <link rel="stylesheet" href="styles.css?v=grove-2" />
   </head>
   <body>
     <header class="masthead">
@@ -65,7 +65,7 @@
             <div class="card atlas-map-wrap">
               <div class="map-caption">
                 <div>
-                  <h2>Cases added</h2>
+                  <h2>Cases added <span id="map-disease">· All diseases</span></h2>
                   <div class="period">
                     <svg class="icon" aria-hidden="true"><use href="icons.svg#calendar-days" /></svg>
                     <span id="period"></span>
@@ -189,8 +189,8 @@
           <div class="context">
             <svg class="icon" aria-hidden="true"><use href="icons.svg#info" /></svg>
             <span
-              >The map sums first reports and later increases across diseases. These can include earlier
-              infections. The chart follows one disease.</span
+              >The map follows the selected disease and sums reported increases over six weeks. First reports are
+              baselines, not weekly increases. Earlier infections can appear in a later bulletin.</span
             >
           </div>
         </div>
@@ -456,6 +456,6 @@
       </div>
     </footer>
 
-    <script src="app.js?v=grove-1" defer></script>
+    <script src="app.js?v=grove-2" defer></script>
   </body>
 </html>
