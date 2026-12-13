@@ -1319,7 +1319,6 @@ h1 {
   padding: 10px 0 0;
 }
 .artifact-cells.evidence-cells {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
   margin-top: 12px;
 }
 .numeric-phrase {
@@ -1525,7 +1524,7 @@ h1 {
 }
 .artifact-cells {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1684,9 +1683,6 @@ h1 {
   .ledger-table td {
     padding: 12px;
   }
-  .artifact-cells.evidence-cells {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 @media (max-width: 980px) {
   nav {
@@ -1717,12 +1713,6 @@ h1 {
   }
   .artifact-cells {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .artifact-cells.evidence-cells {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .artifact-cells div:last-child {
-    grid-column: 1 / -1;
   }
 }
 @media (max-width: 899px) {
