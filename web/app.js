@@ -150,6 +150,18 @@
     return chol ? chol.weeks : null;
   }
 
+  function blockSparkline(weeks) {
+    const blocks = "▁▂▃▄▅▆▇█";
+    const max = Math.max(1, ...weeks.map((w) => w.cases_cum || 0));
+    return weeks
+      .map((w) => {
+        if (w.cases_cum == null) return " ";
+        const level = Math.max(0, Math.min(7, Math.round((w.cases_cum / max) * 7)));
+        return blocks[level];
+      })
+      .join("");
+  }
+
   function niceCeil(v) {
     // round up to a clean axis maximum (1/2/2.5/5 x 10^n)
     if (v <= 0) return 1;
@@ -1062,6 +1074,7 @@
     setText("ghana-peak-cases", format(weeks[peak].cases_cum));
     setText("ghana-peak-deaths", format(Math.max(...weeks.map((w) => w.deaths_cum))));
     setText("ghana-weeks-n", weeks.length + " reports");
+    setText("ghana-sparkline", blockSparkline(weeks));
     const host = el("ghana-chart");
     const end = latestWeek(data);
     new ResizeObserver(() => plot(host, weeks, "cases_cum", true, false, end).select(peak)).observe(host);
