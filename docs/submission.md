@@ -1,55 +1,50 @@
-# EpiPDF — Submission Draft (Blind Spot Hackathon 2026)
-## Theme: "after the headlines"
+# EpiPDF — Blind Spot Hackathon submission draft
 
----
+**Theme:** After the headlines
 
-## Q1: Why does this matter? (importance)
+**Live dashboard:** https://nikolas-sapa.github.io/epipdf/
 
-In 2023, cholera in Africa was front-page news. "Worst outbreak in decades" (AP, Jan 2023). Malawi's deadliest outbreak on record — 1,316 dead (Reuters, Feb 2023). Zambia declared emergencies; the global vaccine stockpile literally ran empty for seven weeks in early 2024.
+**Repository and audit:** https://github.com/nikolas-sapa/epipdf
 
-Then the cameras left.
+Figures below reflect the dataset generated **December 12, 2026, at 20:55 UTC**. Check them again if the pipeline is rerun before submission.
 
-The dying didn't. In 2024 — the year coverage collapsed — cholera deaths in Africa ROSE to 4,182 across 20 countries, with 236,874 cases (Africa CDC). Case fatality worsened from 1.5% to 1.8%. Mpox was declared a global emergency in August 2024; after the emergency was lifted in September 2025, transmission continued — 21,306 cases across 30 African countries in the twelve months that followed, almost entirely invisible to international media.
+## Why does this matter?
 
-Here is what nobody outside the response community knows: the data documenting all of this exists, and it is nearly useless. WHO AFRO publishes a weekly bulletin — typically ~80 ongoing events across the continent, outbreaks and humanitarian crises — exclusively as PDF documents. There is no API. No CSV. No structured dataset of any kind. If an epidemiologist, a journalist, an NGO logistics planner, or a machine-learning researcher wants to know how Ghana's cholera outbreak evolved week over week, their only option is to download dozens of PDFs and copy numbers by hand.
+An outbreak does not end when attention moves elsewhere. In 2024, Africa CDC reported 236,874 cholera cases and 4,182 deaths across 20 African Union member states. Those figures are distinct from the WHO African Region's totals because the reporting scopes differ. [Africa CDC](https://khub.africacdc.org/records/resource/epidemic-intelligence-weekly-report-3) · [WHO AFRO](https://www.afro.who.int/publications/monthly-regional-cholera-bulletin-december-2024)
 
-We know because we checked. The only prior attempts are two unmaintained scraping prototypes on GitHub and academic papers whose authors hand-assembled partial, single-disease series — one 2026 paper describes exactly this manual process because "public reporting has been sporadic." No maintained, verified, longitudinal, cross-disease dataset exists anywhere.
+The historical record is difficult to use. WHO AFRO's weekly outbreak bulletins contain country and disease figures in PDF tables. A journalist, researcher, or responder trying to follow one outbreak across weeks must find and reconcile figures across reports. [WHO bulletin archive](https://www.afro.who.int/health-topics/disease-outbreaks/outbreaks-and-other-emergencies-updates)
 
-EpiPDF is that dataset — plus the verification machinery that makes it trustworthy, and a public dashboard that makes it visible.
+EpiPDF turns that record into an open, explorable dataset. In the current dashboard snapshot, **110 processed bulletins produce 265 country-and-disease series across 47 countries**. A reader can choose a country and disease, follow reported cases or deaths over time, and inspect the bulletin identifier associated with a report.
 
-## Q2: Who else is working on this? (neglectedness)
+Ghana makes the value tangible. The extracted cholera series starts with 24 suspected cases in 2024 week 35 and reaches a reported peak of 7,098 cases and 51 deaths. The dashboard makes that trajectory visible while showing gaps and later changes in reported totals. [Explore Ghana](https://nikolas-sapa.github.io/epipdf/#ghana) · [Ghana reference data](../data/ghana_reference.json)
 
-We searched for existing solutions across four categories:
+## Who else is working on this, and what gap remains?
 
-1. **The publishers themselves.** WHO AFRO: PDFs only, no data export. Africa CDC: PDFs only. WHO's cholera dashboard covers cholera alone — no mpox, measles, dengue — and nothing at weekly event resolution.
-2. **Outbreak intelligence platforms.** HealthMap and ProMED do real-time signal detection from news and informal reports. They detect that something is happening; they do not publish the verified, structured, longitudinal record of what happened. GOARN coordinates response operations, not data products.
-3. **Open data repositories.** HDX carries a cholera-only WHO time series and regional files that stopped in 2016.
-4. **Prior extraction attempts.** Two GitHub repos (globaldothealth's one-off CSV prototype; CERI-KRISP's raw text dumps) — both unmaintained, unverified, and neither is a dataset anyone can query. Their existence is itself evidence: researchers need this badly enough to keep attempting it, and it keeps dying because extraction without verification is not trustworthy enough to build on.
+There is valuable prior work. WHO publishes the bulletins and cholera-specific reporting. [globaldothealth's extractor](https://github.com/globaldothealth/who-report-extractor) previously converted bulletin information to CSV, and [CERI-KRISP's repository](https://github.com/CERI-KRISP/WHO-AFRO-weekly-reports-on-public-health-emergencies-txt) provides bulletin text conversions. These projects demonstrate both the usefulness and difficulty of extracting this record.
 
-The gap is structural, not accidental: the bulletins exist to inform human readers during response operations. Nobody's job is the longitudinal record. After the headlines move on, there is no audience — and no infrastructure.
+Our contribution combines a country-and-disease time-series interface with a published extraction audit and source identifiers in one workflow. We have not established that EpiPDF is the only dataset or that others have no comparable features. The current corpus is a reconstruction from a subset of WHO AFRO bulletins, with missing input intervals and country-level granularity.
 
-## Q3: Why is 24 hours enough? (scope)
+## Why was this achievable in 24 hours?
 
-We scoped ruthlessly: extraction pipeline + verification engine + public dashboard, proven on the diseases that matter most. The architecture is honest about its constraints:
+We scoped the build to a repeatable batch pipeline and a static dashboard. The pipeline acquires bulletins, extracts event tables, runs checks, and produces JSON for the public interface. The demo starts with the interactive atlas, drills into a specific country and disease, and shows the audit alongside the result.
 
-- The pipeline is a batch process that produces versioned JSON — no servers, no real-time claims
-- We verify rather than trust: dual-pass extraction agreement per cell, arithmetic checksums (deaths can never exceed cases), longitudinal consistency checks across bulletins, and cross-validation against WHO's published cholera totals
-- We publish our audit: the dashboard shows exactly how many cells were extracted, what percentage passed verification, and which were flagged and excluded
+The current audit makes the tradeoffs visible:
 
-What 24 hours was NOT enough for — and what we would build next:
-- Africa CDC bulletin ingestion (image-scanned PDFs requiring vision extraction — a second independent source enabling cross-source verification)
-- Subnational/province resolution (the data exists in narrative paragraphs)
-- Alerting and API access for researchers
-- Predictive signals (we deliberately made none — unvalidated forecasting in a health emergency is worse than no forecast)
+- **27,138 numeric cells** were included in the audit snapshot.
+- **11,590 of 12,082 checked rows passed arithmetic checks**, a **95.9% row-level pass rate**. This is not the percentage of cells proven correct.
+- The two extraction methods achieved **56.75% agreement** across comparable fields. The disagreement is a reason for further review, not a measure of overall accuracy.
+- **Five of five manual ground-truth checks passed.** These are limited checks, including range and existence tests, rather than independent verification of every published value. [Ground-truth checks](../data/groundtruth.json)
+- **268 error-severity rows were excluded** from the public dataset. Warning- and information-level flags remain disclosed in the audit. [Published audit](https://nikolas-sapa.github.io/epipdf/data/audit.json)
+- The live WHO cholera cross-check was **skipped offline** in this snapshot. It must not be presented as a completed validation.
 
-## Phrase connection: "after the headlines"
+The current snapshot also has missing source intervals, does not ingest the scanned Africa CDC bulletin archive, and excludes humanitarian-crisis rows. Mpox series often reflect confirmed cases, so they are not directly comparable with series that include suspected cases. Next steps are better extraction agreement, closing input gaps, adding Africa CDC as an independent source, and expanding subnational detail.
 
-Cholera in Africa is the purest case of a problem that hit the headlines and was never solved — because the headlines themselves were the only surveillance most of the world ever had. When coverage collapsed in 2024, deaths went UP. The information needed to see the crisis sat in weekly PDFs nobody could use at scale. We built the surveillance layer for what happens after the headlines fade: the permanent, verified, public record of outbreaks the world stopped watching.
+## Connection to “after the headlines”
 
-Personal note: one of us lived in Ghana for three years. When cholera returned to Ada in 2024 — 7,000+ cases, 51 deaths, almost no international coverage — the outbreak's entire public data trail was rows in PDF tables. This dataset now includes that outbreak's complete arc, from the first 24 suspected cases in August 2024 through its peak.
+News coverage can make an outbreak visible for a moment. The underlying reports continue to matter after that moment, when researchers and communities still need a way to follow the record. EpiPDF makes that record easier to find and inspect, with the audit alongside it.
+
+Our evidence includes examples of prominent 2022–2024 outbreak coverage, but we have not established a quantitative, continent-wide decline in coverage. We therefore frame the theme as a question of sustained access to the record, rather than claiming to have measured media attention. [Evidence and sources](evidence.md)
 
 ## AI tools declaration
-Built with Claude Code (pipeline, verification, dashboard scaffolding) and Devin. All extraction output is machine-verified; all statistics in this document are cited to primary sources.
 
-## Sources
-See docs/evidence.md — full citation list with URLs.
+The existing team draft names **Claude Code and Devin** for pipeline, verification, and dashboard scaffolding. **OpenAI Codex** was also used for frontend implementation, review, and submission and demo-script editing. The team should verify the complete tool list and describe each member's use accurately in the submission form. Automated checks and AI assistance do not replace human verification of the data or claims.
