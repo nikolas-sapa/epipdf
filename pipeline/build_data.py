@@ -63,42 +63,43 @@ def week_key(bulletin_id):
     m = re.match(r"oew-(\d{4})-w(\d+)", bulletin_id)
     return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
-def load_rows():
+def load_rows(flagged):
     rows = []
+    excluded = set()
     for f in sorted(glob.glob(os.path.join(EXTRACTED, "*.json"))):
-        data = json.load(open(f))
+        with open(f) as src:
+            data = json.load(src)
         bid = data.get("bulletin", os.path.basename(f)[:-5])
-        for r in data.get("rows", []):
+        # Audit indices restart in each bulletin, before any filtering or deduplication.
+        for index, r in enumerate(data.get("rows", [])):
+            if (bid, index) in flagged:
+                excluded.add((bid, index))
+                continue
             rows.append((bid, r))
+    if flagged != excluded:
+        raise ValueError("Audit row references do not match the extraction. Run verification again.")
     return rows
 
 def load_flagged():
-    if not os.path.exists(AUDIT):
-        return set()
-    try:
-        a = json.load(open(AUDIT))
-        flagged = set()
-        for v in a.get("checks", {}).get("arithmetic", {}).get("violations", []):
-            if v.get("severity") == "error":
-                flagged.add((v.get("bulletin"), v.get("row_index")))
-        return flagged
-    except Exception:
-        return set()
+    with open(AUDIT) as f:
+        violations = json.load(f)["checks"]["arithmetic"]["violations"]
+    return {(v["bulletin"], v["row_index"]) for v in violations if v["severity"] == "error"}
 
 def main():
-    rows = load_rows()
+    flagged = load_flagged()
+    rows = load_rows(flagged)
+    print(f"{len(rows)} rows retained after excluding {len(flagged)} arithmetic error rows")
     # merge hand-verified supplemental rows (documented human extraction with provenance)
     supp_path = os.path.join(BASE, "data", "supplemental_rows.json")
     if os.path.exists(supp_path):
-        supp = json.load(open(supp_path))
+        with open(supp_path) as src:
+            supp = json.load(src)
         for r in supp.get("rows", []):
             rows.append((r.get("bulletin", "supplemental"), r))
-    flagged = load_flagged()
-    print(f"{len(rows)} raw rows loaded, {len(flagged)} error-flagged cells excluded")
     series = defaultdict(dict)  # (iso, disease) -> {weekkey: row}
     skipped = {"country": 0, "disease": 0, "humanitarian": 0, "no_cases": 0}
     bulletins = set()
-    for idx, (bid, r) in enumerate(rows):
+    for bid, r in rows:
         bulletins.add(bid)
         iso = norm_country(r.get("country_raw", ""))
         if not iso:
@@ -147,8 +148,8 @@ def main():
                 prev_deaths = dcum
         countries[iso][disease] = out_weeks
 
-    # feed generation — honest semantics: new_event = notified to WHO within 8 weeks of bulletin;
-    # surge = latest weekly increase >50%; silence = series disappears after being active
+    # A notification can precede its bulletin by up to 70 days.
+    # Compare increases only with three consecutive weekly observations.
     import datetime as _dt
 
     def parse_notified(dstr):
@@ -187,20 +188,22 @@ def main():
         for disease, weeks in diseases.items():
             if not weeks:
                 continue
-            for w in weeks[-8:]:
+            for w in reversed(weeks[-8:]):
                 key = (iso, disease, w["week"])
                 nd = notified_map.get(key)
                 wd = week_to_date(w["week"])
                 if nd and wd and 0 <= (wd - nd).days <= 70:
                     feed.append({"type": "new_event", "country": iso, "disease": disease, "week": w["week"],
-                                 "text": f"{NAMES.get(iso, iso)}: {disease} newly notified to WHO (within ~2 months)"})
+                                 "text": f"{NAMES.get(iso, iso)}: {disease} notification dated {nd.day} {nd:%b %Y}"})
                     break
             if len(weeks) >= 3:
-                w1, w2 = weeks[-2], weeks[-1]
+                w0, w1, w2 = weeks[-3:]
+                dates = [week_to_date(w["week"]) for w in (w0, w1, w2)]
+                if not all(dates) or any((b - a).days != 7 for a, b in zip(dates, dates[1:])):
+                    continue
                 if w2.get("cases_new") and w1.get("cases_new") and w1["cases_new"] >= 15 and w2["cases_new"] >= 1.5 * w1["cases_new"]:
-                    ratio = w2["cases_new"] / max(1, w1["cases_new"])
                     feed.append({"type": "surge", "country": iso, "disease": disease, "week": w2["week"],
-                                 "text": f"{NAMES.get(iso, iso)} {disease}: weekly cases up {int((ratio-1)*100)}% week-over-week"})
+                                 "text": f"{NAMES.get(iso, iso)} {disease}: cases added rose from {w1['cases_new']:,} to {w2['cases_new']:,}"})
     # dedupe identical type+country+disease, keep latest week
     seen = {}
     for f in feed:
@@ -212,7 +215,8 @@ def main():
     audit = {"cells_total": 0, "agreement_pct": 0, "flagged": 0, "groundtruth_check": {"disease": "cholera", "match_pct": 0}}
     ledger = {}
     if os.path.exists(AUDIT):
-        a = json.load(open(AUDIT))
+        with open(AUDIT) as src:
+            a = json.load(src)
         chk = a.get("checks", {})
         gt = chk.get("groundtruth", {})
         arith = chk.get("arithmetic", {})
@@ -242,7 +246,7 @@ def main():
         shutil.copy(AUDIT, os.path.join(BASE, "web", "data", "audit.json"))
 
     out = {
-        "meta": {"generated": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+        "meta": {"generated": _dt.datetime.now(_dt.timezone.utc).isoformat().replace("+00:00", "Z"),
                  "bulletins_processed": len(bulletins), "audit": audit, "ledger": ledger},
         "countries": [
             {"iso3": iso, "name": NAMES.get(iso, iso),

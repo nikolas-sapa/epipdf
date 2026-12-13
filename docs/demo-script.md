@@ -16,15 +16,15 @@
 
 **Narration:**
 
-> EpiPDF turns those bulletins into structured, explorable data. In our current snapshot, we've processed 110 bulletins into 265 country and disease series. Researchers can move from a regional view to one outbreak.
+> EpiPDF turns those bulletins into structured, explorable data. In our current snapshot, we've turned 110 bulletins into 265 country and disease series. Researchers can move from a regional view to one outbreak.
 
 ## 0:32–1:04 · Show Ghana
 
-**Visual:** Select Ghana, then cholera. Show the cumulative cases chart. Move the slider to a reported week and point to the bulletin identifier. Open the Ghana reconstruction.
+**Visual:** Open Ghana’s cholera chart. Drag the slider and point to the changing bulletin ID. Choose Ghana story, then Latest and View report. Show the two totals and the seven missing weeks.
 
 **Narration:**
 
-> Take Ghana's cholera outbreak. The available series begins with 24 suspected cases in August 2024 and reaches a reported peak of 7,098 cases and 51 deaths. We can switch between cases and deaths and inspect a point’s bulletin. Gaps mark missing weeks, and later totals can be revised.
+> Take Ghana's cholera outbreak. The available series begins with 24 suspected cases in August 2024 and reaches a reported peak of 7,098 cases and 51 deaths. Select the latest report. The total drops by 12 after seven missing weeks. EpiPDF keeps both figures and shows which bulletin each comes from.
 
 ## 1:04–1:37 · Show the audit
 
@@ -46,8 +46,8 @@
 
 - Rehearse with a timer. Leave room for page transitions and stay below the two-minute cap.
 - Open the [live dashboard](https://nikolas-sapa.github.io/epipdf/) and a WHO bulletin before recording. Use the country selector and slider to keep the demo predictable.
-- Confirm all figures against the latest dashboard and `web/data/audit.json` before recording. This script reflects the snapshot generated on December 12, 2026, at 20:55 UTC.
-- The 95.9% value describes arithmetic checks on rows, not the share of all cells proven correct. Independent agreement is a separate metric. Error-severity rows are excluded, while other flags are disclosed.
+- Confirm all figures against the latest dashboard and `web/data/audit.json` before recording. This script reflects the snapshot generated on December 13, 2026, at 04:24 UTC.
+- The 95.9% value describes arithmetic checks on rows, not the share of all cells proven correct. Independent agreement is a separate metric. The build excludes rows with arithmetic errors and retains the audit flags.
 - Source identifiers are shown for chart points. Page numbers are shown where available. Do not imply that every point links directly to a PDF page.
 - The map covers a six-week window ending at the latest week in the dataset. It is not a live map of all active outbreaks.
 - Add captions if time allows. Record a backup take and keep a still image of the Ghana chart available in case connectivity fails.

@@ -1,16 +1,20 @@
 # EpiPDF
 
-**Africa's outbreak intelligence, liberated from PDFs — verified, structured, open.**
+[Explore the Africa outbreak atlas](https://nikolas-sapa.github.io/epipdf/)
 
-Every week, Africa CDC and WHO AFRO publish outbreak bulletins covering 55 countries — cholera, mpox, measles, and more. They are published only as PDFs, many of them image scans. There is no API, no structured dataset, no way to graph a single country's outbreak curve without hand-copying numbers from hundreds of documents.
+EpiPDF reconstructs outbreak histories from WHO Africa’s weekly PDF bulletins. Select a country and disease, compare reports, inspect the underlying extraction, or download the series as CSV.
 
-EpiPDF is the missing data layer: an extraction + verification pipeline that turns those bulletins into a verified, provenance-tracked dataset, plus a public dashboard anyone can read.
+## Current snapshot
 
-**bulletins · 111**  
-**cells verified · 27,138**  
-**pass rate · 95.9%**
+- 111 bulletin files in the audit. 110 contribute to the displayed series.
+- 47 countries, 265 country–disease series and 8,556 weekly observations.
+- 27,138 numeric cells audited. 11,590 of 12,082 rows passed arithmetic checks (95.9%).
+- 268 distinct rows with arithmetic errors excluded before assembling the series. Other warnings can remain.
+- The parsers agree on 56.75% of comparable fields. The five manual reference checks cover ranges and presence. The live WHO comparison was skipped.
 
-Built in 24 hours for the Blind Spot Hackathon 2026. Theme connection: *after the headlines* — cholera in Africa was headline news in 2022–23; coverage faded, but 2024 was worse (236,874 cases, 4,182 deaths) and the data the world needs remains locked in PDFs.
+“Cases added” includes the first reported total and positive changes since the previous available report. Earlier infections can appear in a later bulletin. Gaps are left open. Check the [audit](web/data/audit.json) and original reports before drawing conclusions.
+
+Built for the Blind Spot Hackathon 2026 · *After the headlines*.
 
 ## Pipeline architecture
 
@@ -23,8 +27,8 @@ flowchart LR
     verify --> arithmetic["Arithmetic<br/>deaths cannot exceed cases"]
     verify --> longitudinal["Longitudinal<br/>compare adjacent bulletin series"]
     verify --> dualparse["Dual-parse<br/>independent extractor agreement"]
-    verify --> groundtruth["Ground truth<br/>hand-verified source figures"]
-    verify --> livewho["Live WHO<br/>cholera dashboard cross-check"]
+    verify --> groundtruth["Manual reference checks"]
+    verify --> livewho["Optional WHO comparison<br/>skipped in this snapshot"]
 
     arithmetic --> audit["Published audit ledger"]
     longitudinal --> audit
@@ -32,30 +36,14 @@ flowchart LR
     groundtruth --> audit
     livewho --> audit
 
-    audit --> exclusion["Exclude error-severity flagged rows<br/>disclose warning rows"]
+    audit --> exclusion["Exclude rows with arithmetic errors<br/>retain warnings in the audit"]
     exclusion --> dataset["outbreaks.json<br/>country × disease × week series"]
     dataset --> dashboard["Static dashboard<br/>atlas, ledger, reconstruction, wire"]
 ```
 
-## Ghana verification loop
+## Checking the published data
 
-```mermaid
-flowchart TD
-    pdf["Ghana cholera rows<br/>in weekly WHO AFRO PDFs"] --> extract["Positional extraction<br/>with bulletin, page, and row provenance"]
-    extract --> series["Cumulative weekly series"]
-    series --> arithmetic["Arithmetic validation"]
-    arithmetic --> longitudinal["Longitudinal validation<br/>totals should not fall without a revision"]
-    longitudinal -->|consistent| anchors["Ground-truth anchors<br/>hand-read peak + WHO cross-check"]
-    longitudinal -->|drop, gap, or silence| inspect["Return to the source PDF<br/>inspect exact page, row, and columns"]
-    inspect --> decision{"Extractor error,<br/>WHO revision, or unresolved row?"}
-    decision -->|extractor error| reparse["Fix parser<br/>re-run the full corpus"]
-    reparse --> series
-    decision -->|true revision| record["Preserve as a revision in the audit"]
-    decision -->|unresolved or error-severity| exclude["Exclude row and publish the exclusion"]
-    record --> anchors
-    exclude --> anchors
-    anchors --> publish["Publish the Ghana curve<br/>with source-level audit trail"]
-```
+Run `python3 -m unittest pipeline.test_build_data` from the repository root. The tests check the exclusion rule and compare published observations with retained extraction rows. These checks cannot validate the original extraction against the PDFs.
 
 ## Structure
 - `pipeline/` — acquisition, extraction, verification, dataset build (Python)
