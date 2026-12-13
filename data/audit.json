@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T20:32:40Z",
+  "generated_at": "2026-12-13T10:05:03Z",
   "files_processed": 111,
   "rows_total": 12082,
   "cells_total": 27138,
@@ -19665,11 +19665,11 @@
       }
     ],
     "groundtruth": {
-      "checks": 5,
-      "match": 5,
-      "match_pct": 100.0,
-      "status": "manual",
-      "live_status": "skipped_offline",
+      "checks": 8,
+      "match": 6,
+      "match_pct": 75.0,
+      "status": "manual_and_live",
+      "live_status": "completed",
       "details": [
         {
           "id": "ghana-cholera-peak-cumulative",
@@ -19983,6 +19983,176 @@
             91,
             92
           ]
+        },
+        {
+          "id": "who-live-congo-2026",
+          "source_type": "who_live_csv",
+          "counted": true,
+          "match": false,
+          "scope": "country",
+          "country": "CONGO",
+          "iso3": "COG",
+          "who_region": "African Region",
+          "disease": "cholera",
+          "year": 2026,
+          "cases": {
+            "match": false,
+            "expected": 988,
+            "observed": 1709,
+            "difference": 721,
+            "difference_pct": 72.98
+          },
+          "deaths": {
+            "match": false,
+            "expected": 65,
+            "observed": 131,
+            "difference": 66,
+            "difference_pct": 101.54
+          },
+          "tolerance_pct": 2.0,
+          "citation": "WHO Global Cholera and AWD dashboard public CSV, ArcGIS item download (2026)",
+          "reference_period": {
+            "first_epiwk": "2026-02-02",
+            "last_epiwk": "2026-08-31"
+          },
+          "observed_meta": {
+            "events": 1,
+            "cases_incomplete": false,
+            "deaths_incomplete": false,
+            "row_refs": [
+              "oew-2026-w07#row-1",
+              "oew-2026-w08#row-21",
+              "oew-2026-w09#row-21",
+              "oew-2026-w10#row-21",
+              "oew-2026-w11#row-26",
+              "oew-2026-w12#row-20",
+              "oew-2026-w30#row-22",
+              "oew-2026-w31#row-20",
+              "oew-2026-w32#row-21",
+              "oew-2026-w33#row-20",
+              "oew-2026-w34#row-21",
+              "oew-2026-w35#row-21",
+              "oew-2026-w36#row-21",
+              "oew-2026-w37#row-23",
+              "oew-2026-w38#row-23",
+              "oew-2026-w39#row-23",
+              "oew-2026-w40#row-21",
+              "oew-2026-w41#row-22"
+            ],
+            "evidence_row_refs": [
+              "oew-2026-w41#row-22"
+            ]
+          },
+          "scope_caveat": "comparison is restricted to events whose reporting_start year matches the WHO calendar-year total; residual mismatches can still reflect reporting corrections or overlapping events"
+        },
+        {
+          "id": "who-live-cameroon-2026",
+          "source_type": "who_live_csv",
+          "counted": true,
+          "match": false,
+          "scope": "country",
+          "country": "CAMEROON",
+          "iso3": "CMR",
+          "who_region": "African Region",
+          "disease": "cholera",
+          "year": 2026,
+          "cases": {
+            "match": false,
+            "expected": 3107,
+            "observed": 1255,
+            "difference": -1852,
+            "difference_pct": -59.61
+          },
+          "deaths": {
+            "match": false,
+            "expected": 95,
+            "observed": 31,
+            "difference": -64,
+            "difference_pct": -67.37
+          },
+          "tolerance_pct": 2.0,
+          "citation": "WHO Global Cholera and AWD dashboard public CSV, ArcGIS item download (2026)",
+          "reference_period": {
+            "first_epiwk": "2026-06-01",
+            "last_epiwk": "2026-10-26"
+          },
+          "observed_meta": {
+            "events": 1,
+            "cases_incomplete": false,
+            "deaths_incomplete": false,
+            "row_refs": [
+              "oew-2026-w30#row-10",
+              "oew-2026-w31#row-7",
+              "oew-2026-w32#row-8",
+              "oew-2026-w34#row-8",
+              "oew-2026-w35#row-8",
+              "oew-2026-w36#row-8",
+              "oew-2026-w37#row-10",
+              "oew-2026-w38#row-10",
+              "oew-2026-w39#row-10",
+              "oew-2026-w40#row-8",
+              "oew-2026-w41#row-9"
+            ],
+            "evidence_row_refs": [
+              "oew-2026-w41#row-9"
+            ]
+          },
+          "scope_caveat": "comparison is restricted to events whose reporting_start year matches the WHO calendar-year total; residual mismatches can still reflect reporting corrections or overlapping events"
+        },
+        {
+          "id": "who-live-central-african-republic-2026",
+          "source_type": "who_live_csv",
+          "counted": true,
+          "match": true,
+          "scope": "country",
+          "country": "CENTRAL AFRICAN REPUBLIC",
+          "iso3": "CAF",
+          "who_region": "African Region",
+          "disease": "cholera",
+          "year": 2026,
+          "cases": {
+            "match": true,
+            "expected": 725,
+            "observed": 724,
+            "difference": -1,
+            "difference_pct": -0.14
+          },
+          "deaths": {
+            "match": true,
+            "expected": 45,
+            "observed": 45,
+            "difference": 0,
+            "difference_pct": 0.0
+          },
+          "tolerance_pct": 2.0,
+          "citation": "WHO Global Cholera and AWD dashboard public CSV, ArcGIS item download (2026)",
+          "reference_period": {
+            "first_epiwk": "2026-04-27",
+            "last_epiwk": "2026-08-03"
+          },
+          "observed_meta": {
+            "events": 1,
+            "cases_incomplete": false,
+            "deaths_incomplete": false,
+            "row_refs": [
+              "oew-2026-w30#row-16",
+              "oew-2026-w31#row-10",
+              "oew-2026-w32#row-11",
+              "oew-2026-w33#row-10",
+              "oew-2026-w34#row-11",
+              "oew-2026-w35#row-11",
+              "oew-2026-w36#row-11",
+              "oew-2026-w37#row-13",
+              "oew-2026-w38#row-13",
+              "oew-2026-w39#row-13",
+              "oew-2026-w40#row-11",
+              "oew-2026-w41#row-12"
+            ],
+            "evidence_row_refs": [
+              "oew-2026-w41#row-12"
+            ]
+          },
+          "scope_caveat": "comparison is restricted to events whose reporting_start year matches the WHO calendar-year total; residual mismatches can still reflect reporting corrections or overlapping events"
         }
       ],
       "errors": [],
@@ -25065,6 +25235,8 @@
     "oew-2026-w40#row-63",
     "oew-2026-w41#row-1",
     "oew-2026-w41#row-7",
+    "oew-2026-w41#row-9",
+    "oew-2026-w41#row-22",
     "oew-2026-w41#row-26",
     "oew-2026-w41#row-37",
     "oew-2026-w41#row-39",
@@ -41748,6 +41920,32 @@
       ]
     },
     {
+      "ref": "oew-2026-w41#row-9",
+      "bulletin": "oew-2026-w41",
+      "row_index": 8,
+      "country": "Cameroon",
+      "event": "Cholera",
+      "reasons": [
+        {
+          "reason": "groundtruth_mismatch:who-live-cameroon-2026",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "ref": "oew-2026-w41#row-22",
+      "bulletin": "oew-2026-w41",
+      "row_index": 21,
+      "country": "Congo",
+      "event": "Cholera",
+      "reasons": [
+        {
+          "reason": "groundtruth_mismatch:who-live-congo-2026",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
       "ref": "oew-2026-w41#row-26",
       "bulletin": "oew-2026-w41",
       "row_index": 25,
@@ -41843,5 +42041,5 @@
     ],
     "silence_note": "reporting silence is evaluated only when the next two consecutive week-numbered bulletin files are present; gaps are listed here"
   },
-  "summary_text": "27138 cells extracted, 95.9% pass rate, 1212 rows flagged for review"
+  "summary_text": "27138 cells extracted, 95.9% pass rate, 1214 rows flagged for review"
 }
