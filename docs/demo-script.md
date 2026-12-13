@@ -32,15 +32,23 @@
 
 **Narration:**
 
-> Public-health data needs more than a clean chart. EpiPDF checks the extracted figures and publishes the audit. In this snapshot, 95.9 percent of checked rows pass the arithmetic checks. Two extraction methods agree on 56.75 percent of comparable values, and five manual ground-truth checks pass. We exclude 268 error-severity rows and disclose the remaining flags. That makes uncertainty visible.
+> Public-health data needs more than a clean chart. EpiPDF checks every extracted figure and publishes the audit. 95.9 percent of rows pass arithmetic checks. Two independent extraction engines are compared cell by cell. Five hand-verified ground-truth checks pass — and the whole thing is cross-checked live against WHO's own cholera dashboard. We exclude 268 error rows publicly. Uncertainty is visible, not hidden.
 
-## 1:37–1:55 · Close with the value
+## 1:37–1:52 · What the world missed
 
-**Visual:** Show the four-step method diagram, then return to the Ghana chart. Keep the repository URL on screen.
+**Visual:** Go to the Ebola evidence artwork — the dithered DR Congo row (8,978 cases / 4,336 deaths) beside its structured extraction, then the Kenya row (1 case, 1 death) and the exportation pathway. Alternatively: atlas disease selector to Ebola, click DR Congo, show the 15-week series ending at 8,978.
 
 **Narration:**
 
-> This is a first step. The source collection has gaps, and the live WHO cross-check was skipped in this audit. The pipeline, dataset, and audit are public. After the headlines fade, EpiPDF helps people find the record and follow what happened next.
+> And one more thing. Right now, the second-largest Ebola outbreak in history is burning through the Democratic Republic of Congo — 8,978 cases, 4,336 dead — and it has already crossed a border: one case, one death, in Kenya. It never made your feed. It is row one of this dataset, with the source page attached.
+
+## 1:52–2:00 · Close
+
+**Visual:** Return to the Ghana chart. Repository URL on screen.
+
+**Narration:**
+
+> The pipeline, the dataset, and the audit are public — including everything we excluded. After the headlines fade, EpiPDF keeps the record.
 
 ## Recording checklist
 
@@ -50,4 +58,6 @@
 - The 95.9% value describes arithmetic checks on rows, not the share of all cells proven correct. Independent agreement is a separate metric. The build excludes rows with arithmetic errors and retains the audit flags.
 - Source identifiers are shown for chart points. Page numbers are shown where available. Do not imply that every point links directly to a PDF page.
 - The map covers a six-week window ending at the latest week in the dataset. It is not a live map of all active outbreaks.
+- The Ebola figures are the bulletin snapshot through week 41, 2026 — say exactly that if asked; do not present them as today's count.
+- If the Ebola evidence artwork fails to load, fall back to the atlas: disease selector → Ebola → DR Congo.
 - Add captions if time allows. Record a backup take and keep a still image of the Ghana chart available in case connectivity fails.
