@@ -1721,6 +1721,9 @@ h1 {
   .artifact-cells.evidence-cells {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .artifact-cells div:last-child {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 899px) {
   :root {
