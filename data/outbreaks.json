@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-13T04:24:28.640813Z",
+  "generated": "2026-12-13T06:23:42.968988Z",
   "bulletins_processed": 110,
   "audit": {
    "cells_total": 27138,
@@ -34,9 +34,9 @@
      "weeks": [
       {
        "week": "2025-W04",
-       "cases_new": 58,
+       "cases_new": null,
        "cases_cum": 58,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -754,9 +754,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 105968,
+       "cases_new": null,
        "cases_cum": 105968,
-       "deaths_new": 1936,
+       "deaths_new": null,
        "deaths_cum": 1936,
        "sources": [
         {
@@ -772,9 +772,9 @@
      "weeks": [
       {
        "week": "2025-W36",
-       "cases_new": 12673,
+       "cases_new": null,
        "cases_cum": 12673,
-       "deaths_new": 171,
+       "deaths_new": null,
        "deaths_cum": 171,
        "sources": [
         {
@@ -790,7 +790,7 @@
      "weeks": [
       {
        "week": "2024-W44",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -818,7 +818,7 @@
        "week": "2024-W47",
        "cases_new": 0,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -1146,9 +1146,9 @@
      "weeks": [
       {
        "week": "2024-W19",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -1879,7 +1879,7 @@
      "weeks": [
       {
        "week": "2025-W23",
-       "cases_new": 7,
+       "cases_new": null,
        "cases_cum": 7,
        "deaths_new": null,
        "deaths_cum": null,
@@ -2072,9 +2072,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1382,
+       "cases_new": null,
        "cases_cum": 1382,
-       "deaths_new": 9,
+       "deaths_new": null,
        "deaths_cum": 9,
        "sources": [
         {
@@ -3442,9 +3442,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 54366,
+       "cases_new": null,
        "cases_cum": 54366,
-       "deaths_new": 15,
+       "deaths_new": null,
        "deaths_cum": 15,
        "sources": [
         {
@@ -3460,9 +3460,9 @@
      "weeks": [
       {
        "week": "2024-W07",
-       "cases_new": 1670,
+       "cases_new": null,
        "cases_cum": 1670,
-       "deaths_new": 22,
+       "deaths_new": null,
        "deaths_cum": 22,
        "sources": [
         {
@@ -4544,7 +4544,7 @@
      "weeks": [
       {
        "week": "2024-W28",
-       "cases_new": 3,
+       "cases_new": null,
        "cases_cum": 3,
        "deaths_new": null,
        "deaths_cum": null,
@@ -4676,7 +4676,7 @@
        "week": "2024-W39",
        "cases_new": 0,
        "cases_cum": 3,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -5589,9 +5589,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -5782,9 +5782,9 @@
      "weeks": [
       {
        "week": "2024-W09",
-       "cases_new": 150,
+       "cases_new": null,
        "cases_cum": 150,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -5800,9 +5800,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 28014,
+       "cases_new": null,
        "cases_cum": 28014,
-       "deaths_new": 163,
+       "deaths_new": null,
        "deaths_cum": 163,
        "sources": [
         {
@@ -5818,9 +5818,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 6,
+       "cases_new": null,
        "cases_cum": 6,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -5914,9 +5914,9 @@
      "weeks": [
       {
        "week": "2024-W27",
-       "cases_new": 728,
+       "cases_new": null,
        "cases_cum": 728,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -6244,9 +6244,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 30,
+       "cases_new": null,
        "cases_cum": 30,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -6606,9 +6606,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 214,
+       "cases_new": null,
        "cases_cum": 214,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -6767,9 +6767,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 22056,
+       "cases_new": null,
        "cases_cum": 22056,
-       "deaths_new": 396,
+       "deaths_new": null,
        "deaths_cum": 396,
        "sources": [
         {
@@ -6785,9 +6785,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 146878,
+       "cases_new": null,
        "cases_cum": 146878,
-       "deaths_new": 688,
+       "deaths_new": null,
        "deaths_cum": 688,
        "sources": [
         {
@@ -6894,9 +6894,9 @@
      "weeks": [
       {
        "week": "2024-W23",
-       "cases_new": 93,
+       "cases_new": null,
        "cases_cum": 93,
-       "deaths_new": 3,
+       "deaths_new": null,
        "deaths_cum": 3,
        "sources": [
         {
@@ -7276,9 +7276,9 @@
      "weeks": [
       {
        "week": "2024-W06",
-       "cases_new": 642,
+       "cases_new": null,
        "cases_cum": 642,
-       "deaths_new": 3,
+       "deaths_new": null,
        "deaths_cum": 3,
        "sources": [
         {
@@ -8100,7 +8100,7 @@
      "weeks": [
       {
        "week": "2025-W24",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -8183,9 +8183,9 @@
      "weeks": [
       {
        "week": "2025-W16",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -8285,9 +8285,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 330321,
+       "cases_new": null,
        "cases_cum": 330321,
-       "deaths_new": 2799,
+       "deaths_new": null,
        "deaths_cum": 2799,
        "sources": [
         {
@@ -8309,9 +8309,9 @@
      "weeks": [
       {
        "week": "2026-W30",
-       "cases_new": 708,
+       "cases_new": null,
        "cases_cum": 708,
-       "deaths_new": 45,
+       "deaths_new": null,
        "deaths_cum": 45,
        "sources": [
         {
@@ -8470,9 +8470,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 15404,
+       "cases_new": null,
        "cases_cum": 15404,
-       "deaths_new": 113,
+       "deaths_new": null,
        "deaths_cum": 113,
        "sources": [
         {
@@ -8488,7 +8488,7 @@
      "weeks": [
       {
        "week": "2024-W35",
-       "cases_new": 16,
+       "cases_new": null,
        "cases_cum": 16,
        "deaths_new": null,
        "deaths_cum": null,
@@ -8516,7 +8516,7 @@
        "week": "2024-W37",
        "cases_new": 0,
        "cases_cum": 16,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -8896,9 +8896,9 @@
      "weeks": [
       {
        "week": "2024-W24",
-       "cases_new": 27,
+       "cases_new": null,
        "cases_cum": 27,
-       "deaths_new": 3,
+       "deaths_new": null,
        "deaths_cum": 3,
        "sources": [
         {
@@ -9252,9 +9252,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 3027,
+       "cases_new": null,
        "cases_cum": 3027,
-       "deaths_new": 4,
+       "deaths_new": null,
        "deaths_cum": 4,
        "sources": [
         {
@@ -10505,9 +10505,9 @@
      "weeks": [
       {
        "week": "2024-W13",
-       "cases_new": 35,
+       "cases_new": null,
        "cases_cum": 35,
-       "deaths_new": 9,
+       "deaths_new": null,
        "deaths_cum": 9,
        "sources": [
         {
@@ -10900,9 +10900,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 35,
+       "cases_new": null,
        "cases_cum": 35,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -12231,9 +12231,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 45,
+       "cases_new": null,
        "cases_cum": 45,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -13055,7 +13055,7 @@
      "weeks": [
       {
        "week": "2025-W04",
-       "cases_new": 6,
+       "cases_new": null,
        "cases_cum": 6,
        "deaths_new": null,
        "deaths_cum": null,
@@ -13112,9 +13112,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 5,
+       "cases_new": null,
        "cases_cum": 5,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -13721,9 +13721,9 @@
      "weeks": [
       {
        "week": "2025-W23",
-       "cases_new": 46,
+       "cases_new": null,
        "cases_cum": 46,
-       "deaths_new": 7,
+       "deaths_new": null,
        "deaths_cum": 7,
        "sources": [
         {
@@ -13908,9 +13908,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 88338,
+       "cases_new": null,
        "cases_cum": 88338,
-       "deaths_new": 835,
+       "deaths_new": null,
        "deaths_cum": 835,
        "sources": [
         {
@@ -13926,9 +13926,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 3895,
+       "cases_new": null,
        "cases_cum": 3895,
-       "deaths_new": 27,
+       "deaths_new": null,
        "deaths_cum": 27,
        "sources": [
         {
@@ -14555,9 +14555,9 @@
      "weeks": [
       {
        "week": "2024-W27",
-       "cases_new": 5617,
+       "cases_new": null,
        "cases_cum": 5617,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -14872,7 +14872,7 @@
      "weeks": [
       {
        "week": "2024-W28",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -14939,7 +14939,7 @@
        "week": "2024-W33",
        "cases_new": 35,
        "cases_cum": 36,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -15241,9 +15241,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -15343,9 +15343,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 21222,
+       "cases_new": null,
        "cases_cum": 21222,
-       "deaths_new": 508,
+       "deaths_new": null,
        "deaths_cum": 508,
        "sources": [
         {
@@ -15686,9 +15686,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 125201,
+       "cases_new": null,
        "cases_cum": 125201,
-       "deaths_new": 1974,
+       "deaths_new": null,
        "deaths_cum": 1974,
        "sources": [
         {
@@ -15704,9 +15704,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -15761,9 +15761,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 6682,
+       "cases_new": null,
        "cases_cum": 6682,
-       "deaths_new": 31,
+       "deaths_new": null,
        "deaths_cum": 31,
        "sources": [
         {
@@ -16975,9 +16975,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 45,
+       "cases_new": null,
        "cases_cum": 45,
-       "deaths_new": 3,
+       "deaths_new": null,
        "deaths_cum": 3,
        "sources": [
         {
@@ -17903,9 +17903,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 13,
+       "cases_new": null,
        "cases_cum": 13,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -18103,9 +18103,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 48,
+       "cases_new": null,
        "cases_cum": 48,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -18777,9 +18777,9 @@
      "weeks": [
       {
        "week": "2024-W02",
-       "cases_new": 5,
+       "cases_new": null,
        "cases_cum": 5,
-       "deaths_new": 2,
+       "deaths_new": null,
        "deaths_cum": 2,
        "sources": [
         {
@@ -19289,9 +19289,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 62803,
+       "cases_new": null,
        "cases_cum": 62803,
-       "deaths_new": 715,
+       "deaths_new": null,
        "deaths_cum": 715,
        "sources": [
         {
@@ -20607,9 +20607,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 96230,
+       "cases_new": null,
        "cases_cum": 96230,
-       "deaths_new": 1468,
+       "deaths_new": null,
        "deaths_cum": 1468,
        "sources": [
         {
@@ -20625,9 +20625,9 @@
      "weeks": [
       {
        "week": "2025-W34",
-       "cases_new": 28,
+       "cases_new": null,
        "cases_cum": 28,
-       "deaths_new": 16,
+       "deaths_new": null,
        "deaths_cum": 16,
        "sources": [
         {
@@ -20669,9 +20669,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 305404,
+       "cases_new": null,
        "cases_cum": 305404,
-       "deaths_new": 5684,
+       "deaths_new": null,
        "deaths_cum": 5684,
        "sources": [
         {
@@ -21896,9 +21896,9 @@
      "weeks": [
       {
        "week": "2025-W04",
-       "cases_new": 17,
+       "cases_new": null,
        "cases_cum": 17,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -22161,9 +22161,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 13357,
+       "cases_new": null,
        "cases_cum": 13357,
-       "deaths_new": 607,
+       "deaths_new": null,
        "deaths_cum": 607,
        "sources": [
         {
@@ -23544,9 +23544,9 @@
      "weeks": [
       {
        "week": "2024-W09",
-       "cases_new": 99,
+       "cases_new": null,
        "cases_cum": 99,
-       "deaths_new": 7,
+       "deaths_new": null,
        "deaths_cum": 7,
        "sources": [
         {
@@ -23718,9 +23718,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 489,
+       "cases_new": null,
        "cases_cum": 489,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -24568,9 +24568,9 @@
      "weeks": [
       {
        "week": "2025-W07",
-       "cases_new": 431,
+       "cases_new": null,
        "cases_cum": 431,
-       "deaths_new": 53,
+       "deaths_new": null,
        "deaths_cum": 53,
        "sources": [
         {
@@ -24592,9 +24592,9 @@
      "weeks": [
       {
        "week": "2025-W30",
-       "cases_new": 187,
+       "cases_new": null,
        "cases_cum": 187,
-       "deaths_new": 21,
+       "deaths_new": null,
        "deaths_cum": 21,
        "sources": [
         {
@@ -24922,9 +24922,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 25195,
+       "cases_new": null,
        "cases_cum": 25195,
-       "deaths_new": 389,
+       "deaths_new": null,
        "deaths_cum": 389,
        "sources": [
         {
@@ -24940,9 +24940,9 @@
      "weeks": [
       {
        "week": "2024-W19",
-       "cases_new": 42,
+       "cases_new": null,
        "cases_cum": 42,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -25972,9 +25972,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 26,
+       "cases_new": null,
        "cases_cum": 26,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -27381,7 +27381,7 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -28042,9 +28042,9 @@
      "weeks": [
       {
        "week": "2024-W05",
-       "cases_new": 28,
+       "cases_new": null,
        "cases_cum": 28,
-       "deaths_new": 2,
+       "deaths_new": null,
        "deaths_cum": 2,
        "sources": [
         {
@@ -28736,9 +28736,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 9109,
+       "cases_new": null,
        "cases_cum": 9109,
-       "deaths_new": 160,
+       "deaths_new": null,
        "deaths_cum": 160,
        "sources": [
         {
@@ -28754,9 +28754,9 @@
      "weeks": [
       {
        "week": "2025-W10",
-       "cases_new": 143,
+       "cases_new": null,
        "cases_cum": 143,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -28941,9 +28941,9 @@
      "weeks": [
       {
        "week": "2026-W04",
-       "cases_new": 7,
+       "cases_new": null,
        "cases_cum": 7,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -29063,9 +29063,9 @@
      "weeks": [
       {
        "week": "2024-W02",
-       "cases_new": 471,
+       "cases_new": null,
        "cases_cum": 471,
-       "deaths_new": 9,
+       "deaths_new": null,
        "deaths_cum": 9,
        "sources": [
         {
@@ -29165,9 +29165,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 64143,
+       "cases_new": null,
        "cases_cum": 64143,
-       "deaths_new": 414,
+       "deaths_new": null,
        "deaths_cum": 414,
        "sources": [
         {
@@ -29183,9 +29183,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 222,
+       "cases_new": null,
        "cases_cum": 222,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -30091,9 +30091,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 271853,
+       "cases_new": null,
        "cases_cum": 271853,
-       "deaths_new": 6881,
+       "deaths_new": null,
        "deaths_cum": 6881,
        "sources": [
         {
@@ -30109,9 +30109,9 @@
      "weeks": [
       {
        "week": "2024-W40",
-       "cases_new": 115,
+       "cases_new": null,
        "cases_cum": 115,
-       "deaths_new": 28,
+       "deaths_new": null,
        "deaths_cum": 28,
        "sources": [
         {
@@ -30283,9 +30283,9 @@
      "weeks": [
       {
        "week": "2024-W40",
-       "cases_new": 421,
+       "cases_new": null,
        "cases_cum": 421,
-       "deaths_new": 12,
+       "deaths_new": null,
        "deaths_cum": 12,
        "sources": [
         {
@@ -30444,7 +30444,7 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 3,
+       "cases_new": null,
        "cases_cum": 3,
        "deaths_new": null,
        "deaths_cum": null,
@@ -30637,9 +30637,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 10189,
+       "cases_new": null,
        "cases_cum": 10189,
-       "deaths_new": 103,
+       "deaths_new": null,
        "deaths_cum": 103,
        "sources": [
         {
@@ -30655,9 +30655,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -30848,9 +30848,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 28550,
+       "cases_new": null,
        "cases_cum": 28550,
-       "deaths_new": 428,
+       "deaths_new": null,
        "deaths_cum": 428,
        "sources": [
         {
@@ -31932,9 +31932,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 501060,
+       "cases_new": null,
        "cases_cum": 501060,
-       "deaths_new": 7574,
+       "deaths_new": null,
        "deaths_cum": 7574,
        "sources": [
         {
@@ -31950,9 +31950,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 19995,
+       "cases_new": null,
        "cases_cum": 19995,
-       "deaths_new": 17,
+       "deaths_new": null,
        "deaths_cum": 17,
        "sources": [
         {
@@ -32618,9 +32618,9 @@
      "weeks": [
       {
        "week": "2024-W25",
-       "cases_new": 177561,
+       "cases_new": null,
        "cases_cum": 177561,
-       "deaths_new": 409,
+       "deaths_new": null,
        "deaths_cum": 409,
        "sources": [
         {
@@ -33390,9 +33390,9 @@
      "weeks": [
       {
        "week": "2026-W01",
-       "cases_new": 14,
+       "cases_new": null,
        "cases_cum": 14,
-       "deaths_new": 9,
+       "deaths_new": null,
        "deaths_cum": 9,
        "sources": [
         {
@@ -33434,9 +33434,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 26000,
+       "cases_new": null,
        "cases_cum": 26000,
-       "deaths_new": 203,
+       "deaths_new": null,
        "deaths_cum": 203,
        "sources": [
         {
@@ -34687,9 +34687,9 @@
      "weeks": [
       {
        "week": "2025-W23",
-       "cases_new": 22,
+       "cases_new": null,
        "cases_cum": 22,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -34874,9 +34874,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 69,
+       "cases_new": null,
        "cases_cum": 69,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -35236,9 +35236,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 48992,
+       "cases_new": null,
        "cases_cum": 48992,
-       "deaths_new": 307,
+       "deaths_new": null,
        "deaths_cum": 307,
        "sources": [
         {
@@ -35254,9 +35254,9 @@
      "weeks": [
       {
        "week": "2024-W08",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -35753,7 +35753,7 @@
      "weeks": [
       {
        "week": "2024-W35",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
        "deaths_new": null,
        "deaths_cum": null,
@@ -35781,7 +35781,7 @@
        "week": "2024-W37",
        "cases_new": 0,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -35985,7 +35985,7 @@
      "weeks": [
       {
        "week": "2024-W35",
-       "cases_new": 24,
+       "cases_new": null,
        "cases_cum": 24,
        "deaths_new": null,
        "deaths_cum": null,
@@ -36013,7 +36013,7 @@
        "week": "2024-W37",
        "cases_new": 0,
        "cases_cum": 24,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -36549,9 +36549,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 171665,
+       "cases_new": null,
        "cases_cum": 171665,
-       "deaths_new": 1462,
+       "deaths_new": null,
        "deaths_cum": 1462,
        "sources": [
         {
@@ -36567,9 +36567,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 18,
+       "cases_new": null,
        "cases_cum": 18,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -36975,7 +36975,7 @@
      "weeks": [
       {
        "week": "2024-W14",
-       "cases_new": 1398,
+       "cases_new": null,
        "cases_cum": 1398,
        "deaths_new": null,
        "deaths_cum": null,
@@ -37198,7 +37198,7 @@
        "week": "2024-W37",
        "cases_new": 0,
        "cases_cum": 1830,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -37396,9 +37396,9 @@
      "weeks": [
       {
        "week": "2025-W09",
-       "cases_new": 137,
+       "cases_new": null,
        "cases_cum": 137,
-       "deaths_new": 16,
+       "deaths_new": null,
        "deaths_cum": 16,
        "sources": [
         {
@@ -37492,9 +37492,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 133,
+       "cases_new": null,
        "cases_cum": 133,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -38576,7 +38576,7 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 34,
+       "cases_new": null,
        "cases_cum": 34,
        "deaths_new": null,
        "deaths_cum": null,
@@ -38763,9 +38763,9 @@
      "weeks": [
       {
        "week": "2026-W37",
-       "cases_new": 42,
+       "cases_new": null,
        "cases_cum": 42,
-       "deaths_new": 13,
+       "deaths_new": null,
        "deaths_cum": 13,
        "sources": [
         {
@@ -38839,9 +38839,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 38462,
+       "cases_new": null,
        "cases_cum": 38462,
-       "deaths_new": 467,
+       "deaths_new": null,
        "deaths_cum": 467,
        "sources": [
         {
@@ -38857,9 +38857,9 @@
      "weeks": [
       {
        "week": "2024-W29",
-       "cases_new": 12,
+       "cases_new": null,
        "cases_cum": 12,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -39161,9 +39161,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 456,
+       "cases_new": null,
        "cases_cum": 456,
-       "deaths_new": 57,
+       "deaths_new": null,
        "deaths_cum": 57,
        "sources": [
         {
@@ -39907,9 +39907,9 @@
      "weeks": [
       {
        "week": "2024-W05",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -40653,9 +40653,9 @@
      "weeks": [
       {
        "week": "2024-W27",
-       "cases_new": 1076,
+       "cases_new": null,
        "cases_cum": 1076,
-       "deaths_new": 7,
+       "deaths_new": null,
        "deaths_cum": 7,
        "sources": [
         {
@@ -41542,7 +41542,7 @@
      "weeks": [
       {
        "week": "2024-W35",
-       "cases_new": 6,
+       "cases_new": null,
        "cases_cum": 6,
        "deaths_new": null,
        "deaths_cum": null,
@@ -41570,7 +41570,7 @@
        "week": "2024-W37",
        "cases_new": 0,
        "cases_cum": 6,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -42353,7 +42353,7 @@
      "weeks": [
       {
        "week": "2024-W40",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
        "deaths_new": null,
        "deaths_cum": null,
@@ -42520,9 +42520,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -42538,9 +42538,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 12684,
+       "cases_new": null,
        "cases_cum": 12684,
-       "deaths_new": 372,
+       "deaths_new": null,
        "deaths_cum": 372,
        "sources": [
         {
@@ -42556,7 +42556,7 @@
      "weeks": [
       {
        "week": "2025-W30",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -42658,9 +42658,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 9614,
+       "cases_new": null,
        "cases_cum": 9614,
-       "deaths_new": 177,
+       "deaths_new": null,
        "deaths_cum": 177,
        "sources": [
         {
@@ -42676,9 +42676,9 @@
      "weeks": [
       {
        "week": "2026-W30",
-       "cases_new": 3,
+       "cases_new": null,
        "cases_cum": 3,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -42843,9 +42843,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 17229,
+       "cases_new": null,
        "cases_cum": 17229,
-       "deaths_new": 183,
+       "deaths_new": null,
        "deaths_cum": 183,
        "sources": [
         {
@@ -42867,9 +42867,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 20,
+       "cases_new": null,
        "cases_cum": 20,
-       "deaths_new": 3,
+       "deaths_new": null,
        "deaths_cum": 3,
        "sources": [
         {
@@ -43119,7 +43119,7 @@
      "weeks": [
       {
        "week": "2025-W23",
-       "cases_new": 242,
+       "cases_new": null,
        "cases_cum": 242,
        "deaths_new": null,
        "deaths_cum": null,
@@ -43241,9 +43241,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 12121,
+       "cases_new": null,
        "cases_cum": 12121,
-       "deaths_new": 202,
+       "deaths_new": null,
        "deaths_cum": 202,
        "sources": [
         {
@@ -44156,9 +44156,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 343999,
+       "cases_new": null,
        "cases_cum": 343999,
-       "deaths_new": 5689,
+       "deaths_new": null,
        "deaths_cum": 5689,
        "sources": [
         {
@@ -44174,9 +44174,9 @@
      "weeks": [
       {
        "week": "2026-W31",
-       "cases_new": 1679,
+       "cases_new": null,
        "cases_cum": 1679,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -44283,9 +44283,9 @@
      "weeks": [
       {
        "week": "2026-W41",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -44301,9 +44301,9 @@
      "weeks": [
       {
        "week": "2024-W28",
-       "cases_new": 19,
+       "cases_new": null,
        "cases_cum": 19,
-       "deaths_new": 3,
+       "deaths_new": null,
        "deaths_cum": 3,
        "sources": [
         {
@@ -44540,9 +44540,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 2395,
+       "cases_new": null,
        "cases_cum": 2395,
-       "deaths_new": 10,
+       "deaths_new": null,
        "deaths_cum": 10,
        "sources": [
         {
@@ -44831,9 +44831,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1325,
+       "cases_new": null,
        "cases_cum": 1325,
-       "deaths_new": 23,
+       "deaths_new": null,
        "deaths_cum": 23,
        "sources": [
         {
@@ -46071,7 +46071,7 @@
      "weeks": [
       {
        "week": "2024-W31",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -46177,7 +46177,7 @@
        "week": "2024-W39",
        "cases_new": 0,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -47103,9 +47103,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 13,
+       "cases_new": null,
        "cases_cum": 13,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -47888,9 +47888,9 @@
      "weeks": [
       {
        "week": "2024-W02",
-       "cases_new": 13,
+       "cases_new": null,
        "cases_cum": 13,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -48146,9 +48146,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 8161,
+       "cases_new": null,
        "cases_cum": 8161,
-       "deaths_new": 295,
+       "deaths_new": null,
        "deaths_cum": 295,
        "sources": [
         {
@@ -48164,7 +48164,7 @@
      "weeks": [
       {
        "week": "2026-W11",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -48179,7 +48179,7 @@
        "week": "2026-W12",
        "cases_new": 0,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -48195,9 +48195,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 353,
+       "cases_new": null,
        "cases_cum": 353,
-       "deaths_new": 27,
+       "deaths_new": null,
        "deaths_cum": 27,
        "sources": [
         {
@@ -49630,9 +49630,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 12967,
+       "cases_new": null,
        "cases_cum": 12967,
-       "deaths_new": 95,
+       "deaths_new": null,
        "deaths_cum": 95,
        "sources": [
         {
@@ -50272,9 +50272,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 119,
+       "cases_new": null,
        "cases_cum": 119,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -51512,9 +51512,9 @@
      "weeks": [
       {
        "week": "2025-W24",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -51614,9 +51614,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 35836,
+       "cases_new": null,
        "cases_cum": 35836,
-       "deaths_new": 706,
+       "deaths_new": null,
        "deaths_cum": 706,
        "sources": [
         {
@@ -51632,9 +51632,9 @@
      "weeks": [
       {
        "week": "2026-W39",
-       "cases_new": 19,
+       "cases_new": null,
        "cases_cum": 19,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -51682,9 +51682,9 @@
      "weeks": [
       {
        "week": "2026-W06",
-       "cases_new": 29,
+       "cases_new": null,
        "cases_cum": 29,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -51778,9 +51778,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 68352,
+       "cases_new": null,
        "cases_cum": 68352,
-       "deaths_new": 1425,
+       "deaths_new": null,
        "deaths_cum": 1425,
        "sources": [
         {
@@ -51796,9 +51796,9 @@
      "weeks": [
       {
        "week": "2024-W09",
-       "cases_new": 526127,
+       "cases_new": null,
        "cases_cum": 526127,
-       "deaths_new": 42,
+       "deaths_new": null,
        "deaths_cum": 42,
        "sources": [
         {
@@ -52334,9 +52334,9 @@
      "weeks": [
       {
        "week": "2026-W01",
-       "cases_new": 5,
+       "cases_new": null,
        "cases_cum": 5,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -52657,9 +52657,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -52688,9 +52688,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 33150,
+       "cases_new": null,
        "cases_cum": 33150,
-       "deaths_new": 743,
+       "deaths_new": null,
        "deaths_cum": 743,
        "sources": [
         {
@@ -52706,9 +52706,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 494,
+       "cases_new": null,
        "cases_cum": 494,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -53517,9 +53517,9 @@
      "weeks": [
       {
        "week": "2026-W03",
-       "cases_new": 611,
+       "cases_new": null,
        "cases_cum": 611,
-       "deaths_new": 35,
+       "deaths_new": null,
        "deaths_cum": 35,
        "sources": [
         {
@@ -53639,9 +53639,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 780,
+       "cases_new": null,
        "cases_cum": 780,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -54671,9 +54671,9 @@
      "weeks": [
       {
        "week": "2026-W07",
-       "cases_new": 18,
+       "cases_new": null,
        "cases_cum": 18,
-       "deaths_new": 2,
+       "deaths_new": null,
        "deaths_cum": 2,
        "sources": [
         {
@@ -54754,7 +54754,7 @@
      "weeks": [
       {
        "week": "2024-W02",
-       "cases_new": 22,
+       "cases_new": null,
        "cases_cum": 22,
        "deaths_new": null,
        "deaths_cum": null,
@@ -55038,9 +55038,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 38793,
+       "cases_new": null,
        "cases_cum": 38793,
-       "deaths_new": 153,
+       "deaths_new": null,
        "deaths_cum": 153,
        "sources": [
         {
@@ -56317,9 +56317,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 233654,
+       "cases_new": null,
        "cases_cum": 233654,
-       "deaths_new": 2249,
+       "deaths_new": null,
        "deaths_cum": 2249,
        "sources": [
         {
@@ -56335,7 +56335,7 @@
      "weeks": [
       {
        "week": "2025-W24",
-       "cases_new": 10,
+       "cases_new": null,
        "cases_cum": 10,
        "deaths_new": null,
        "deaths_cum": null,
@@ -56509,9 +56509,9 @@
      "weeks": [
       {
        "week": "2024-W35",
-       "cases_new": 283,
+       "cases_new": null,
        "cases_cum": 283,
-       "deaths_new": 18,
+       "deaths_new": null,
        "deaths_cum": 18,
        "sources": [
         {
@@ -56735,7 +56735,7 @@
      "weeks": [
       {
        "week": "2025-W28",
-       "cases_new": 6,
+       "cases_new": null,
        "cases_cum": 6,
        "deaths_new": null,
        "deaths_cum": null,
@@ -56854,7 +56854,7 @@
        "week": "2026-W01",
        "cases_new": 76,
        "cases_cum": 93,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -57013,9 +57013,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 8,
+       "cases_new": null,
        "cases_cum": 8,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -57206,9 +57206,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -57289,9 +57289,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 63712,
+       "cases_new": null,
        "cases_cum": 63712,
-       "deaths_new": 997,
+       "deaths_new": null,
        "deaths_cum": 997,
        "sources": [
         {
@@ -57307,7 +57307,7 @@
      "weeks": [
       {
        "week": "2025-W26",
-       "cases_new": 148,
+       "cases_new": null,
        "cases_cum": 148,
        "deaths_new": null,
        "deaths_cum": null,
@@ -57455,9 +57455,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 8,
+       "cases_new": null,
        "cases_cum": 8,
-       "deaths_new": 4,
+       "deaths_new": null,
        "deaths_cum": 4,
        "sources": [
         {
@@ -57850,9 +57850,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 730,
+       "cases_new": null,
        "cases_cum": 730,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -58492,9 +58492,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -58841,9 +58841,9 @@
      "weeks": [
       {
        "week": "2025-W12",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -59106,9 +59106,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 295883,
+       "cases_new": null,
        "cases_cum": 295883,
-       "deaths_new": 1052,
+       "deaths_new": null,
        "deaths_cum": 1052,
        "sources": [
         {
@@ -59124,9 +59124,9 @@
      "weeks": [
       {
        "week": "2024-W05",
-       "cases_new": 40,
+       "cases_new": null,
        "cases_cum": 40,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -59792,9 +59792,9 @@
      "weeks": [
       {
        "week": "2024-W18",
-       "cases_new": 20,
+       "cases_new": null,
        "cases_cum": 20,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -60018,7 +60018,7 @@
      "weeks": [
       {
        "week": "2024-W44",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -60146,9 +60146,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -60320,9 +60320,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 59040,
+       "cases_new": null,
        "cases_cum": 59040,
-       "deaths_new": 1768,
+       "deaths_new": null,
        "deaths_cum": 1768,
        "sources": [
         {
@@ -61352,9 +61352,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 88905,
+       "cases_new": null,
        "cases_cum": 88905,
-       "deaths_new": 2686,
+       "deaths_new": null,
        "deaths_cum": 2686,
        "sources": [
         {
@@ -61370,9 +61370,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 32,
+       "cases_new": null,
        "cases_cum": 32,
-       "deaths_new": 2,
+       "deaths_new": null,
        "deaths_cum": 2,
        "sources": [
         {
@@ -61752,9 +61752,9 @@
      "weeks": [
       {
        "week": "2025-W16",
-       "cases_new": 3,
+       "cases_new": null,
        "cases_cum": 3,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -62251,9 +62251,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -62704,9 +62704,9 @@
      "weeks": [
       {
        "week": "2025-W11",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -63190,9 +63190,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 171998,
+       "cases_new": null,
        "cases_cum": 171998,
-       "deaths_new": 4098,
+       "deaths_new": null,
        "deaths_cum": 4098,
        "sources": [
         {
@@ -63208,9 +63208,9 @@
      "weeks": [
       {
        "week": "2024-W52",
-       "cases_new": 2210,
+       "cases_new": null,
        "cases_cum": 2210,
-       "deaths_new": 9,
+       "deaths_new": null,
        "deaths_cum": 9,
        "sources": [
         {
@@ -63759,9 +63759,9 @@
      "weeks": [
       {
        "week": "2024-W23",
-       "cases_new": 39,
+       "cases_new": null,
        "cases_cum": 39,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -64407,9 +64407,9 @@
      "weeks": [
       {
        "week": "2024-W35",
-       "cases_new": 181,
+       "cases_new": null,
        "cases_cum": 181,
-       "deaths_new": 6,
+       "deaths_new": null,
        "deaths_cum": 6,
        "sources": [
         {
@@ -64633,9 +64633,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 9513,
+       "cases_new": null,
        "cases_cum": 9513,
-       "deaths_new": 315,
+       "deaths_new": null,
        "deaths_cum": 315,
        "sources": [
         {
@@ -64651,9 +64651,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 148,
+       "cases_new": null,
        "cases_cum": 148,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -65124,9 +65124,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 2346,
+       "cases_new": null,
        "cases_cum": 2346,
-       "deaths_new": 128,
+       "deaths_new": null,
        "deaths_cum": 128,
        "sources": [
         {
@@ -66507,7 +66507,7 @@
      "weeks": [
       {
        "week": "2024-W24",
-       "cases_new": 14,
+       "cases_new": null,
        "cases_cum": 14,
        "deaths_new": null,
        "deaths_cum": null,
@@ -66626,7 +66626,7 @@
        "week": "2025-W13",
        "cases_new": 163,
        "cases_cum": 177,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -66655,9 +66655,9 @@
      "weeks": [
       {
        "week": "2026-W31",
-       "cases_new": 80,
+       "cases_new": null,
        "cases_cum": 80,
-       "deaths_new": 2,
+       "deaths_new": null,
        "deaths_cum": 2,
        "sources": [
         {
@@ -66803,9 +66803,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1802,
+       "cases_new": null,
        "cases_cum": 1802,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -67809,9 +67809,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 2261,
+       "cases_new": null,
        "cases_cum": 2261,
-       "deaths_new": 129,
+       "deaths_new": null,
        "deaths_cum": 129,
        "sources": [
         {
@@ -68399,9 +68399,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 34,
+       "cases_new": null,
        "cases_cum": 34,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -68755,7 +68755,7 @@
      "weeks": [
       {
        "week": "2024-W43",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -68890,9 +68890,9 @@
      "weeks": [
       {
        "week": "2025-W15",
-       "cases_new": 253,
+       "cases_new": null,
        "cases_cum": 253,
-       "deaths_new": 8,
+       "deaths_new": null,
        "deaths_cum": 8,
        "sources": [
         {
@@ -69200,9 +69200,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 3276,
+       "cases_new": null,
        "cases_cum": 3276,
-       "deaths_new": 102,
+       "deaths_new": null,
        "deaths_cum": 102,
        "sources": [
         {
@@ -70284,9 +70284,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 266675,
+       "cases_new": null,
        "cases_cum": 266675,
-       "deaths_new": 3155,
+       "deaths_new": null,
        "deaths_cum": 3155,
        "sources": [
         {
@@ -70302,9 +70302,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 72,
+       "cases_new": null,
        "cases_cum": 72,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -71217,9 +71217,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 4160,
+       "cases_new": null,
        "cases_cum": 4160,
-       "deaths_new": 137,
+       "deaths_new": null,
        "deaths_cum": 137,
        "sources": [
         {
@@ -71989,9 +71989,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 7352,
+       "cases_new": null,
        "cases_cum": 7352,
-       "deaths_new": 181,
+       "deaths_new": null,
        "deaths_cum": 181,
        "sources": [
         {
@@ -73359,7 +73359,7 @@
      "weeks": [
       {
        "week": "2024-W14",
-       "cases_new": 4646,
+       "cases_new": null,
        "cases_cum": 4646,
        "deaths_new": null,
        "deaths_cum": null,
@@ -73933,7 +73933,7 @@
        "week": "2025-W16",
        "cases_new": 0,
        "cases_cum": 627,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -74300,9 +74300,9 @@
      "weeks": [
       {
        "week": "2024-W05",
-       "cases_new": 281,
+       "cases_new": null,
        "cases_cum": 281,
-       "deaths_new": 40,
+       "deaths_new": null,
        "deaths_cum": 40,
        "sources": [
         {
@@ -75189,9 +75189,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 843,
+       "cases_new": null,
        "cases_cum": 843,
-       "deaths_new": 9,
+       "deaths_new": null,
        "deaths_cum": 9,
        "sources": [
         {
@@ -76429,7 +76429,7 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 74,
+       "cases_new": null,
        "cases_cum": 74,
        "deaths_new": null,
        "deaths_cum": null,
@@ -76925,7 +76925,7 @@
        "week": "2024-W39",
        "cases_new": 0,
        "cases_cum": 174,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -77864,9 +77864,9 @@
      "weeks": [
       {
        "week": "2025-W15",
-       "cases_new": 820,
+       "cases_new": null,
        "cases_cum": 820,
-       "deaths_new": 24,
+       "deaths_new": null,
        "deaths_cum": 24,
        "sources": [
         {
@@ -78135,7 +78135,7 @@
      "weeks": [
       {
        "week": "2025-W23",
-       "cases_new": 259,
+       "cases_new": null,
        "cases_cum": 259,
        "deaths_new": null,
        "deaths_cum": null,
@@ -78319,7 +78319,7 @@
        "week": "2026-W31",
        "cases_new": 39,
        "cases_cum": 323,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -78465,9 +78465,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 133194,
+       "cases_new": null,
        "cases_cum": 133194,
-       "deaths_new": 1468,
+       "deaths_new": null,
        "deaths_cum": 1468,
        "sources": [
         {
@@ -78483,9 +78483,9 @@
      "weeks": [
       {
        "week": "2024-W39",
-       "cases_new": 58,
+       "cases_new": null,
        "cases_cum": 58,
-       "deaths_new": 13,
+       "deaths_new": null,
        "deaths_cum": 13,
        "sources": [
         {
@@ -78631,7 +78631,7 @@
      "weeks": [
       {
        "week": "2025-W26",
-       "cases_new": 93,
+       "cases_new": null,
        "cases_cum": 93,
        "deaths_new": null,
        "deaths_cum": null,
@@ -78698,7 +78698,7 @@
        "week": "2026-W31",
        "cases_new": 0,
        "cases_cum": 111,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -78844,7 +78844,7 @@
      "weeks": [
       {
        "week": "2024-W30",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
        "deaths_new": null,
        "deaths_cum": null,
@@ -78963,7 +78963,7 @@
        "week": "2024-W39",
        "cases_new": 0,
        "cases_cum": 6,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -79596,9 +79596,9 @@
      "weeks": [
       {
        "week": "2024-W13",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -80212,9 +80212,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 230,
+       "cases_new": null,
        "cases_cum": 230,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -80971,9 +80971,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 88997,
+       "cases_new": null,
        "cases_cum": 88997,
-       "deaths_new": 1971,
+       "deaths_new": null,
        "deaths_cum": 1971,
        "sources": [
         {
@@ -80989,9 +80989,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 248,
+       "cases_new": null,
        "cases_cum": 248,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -82073,9 +82073,9 @@
      "weeks": [
       {
        "week": "2026-W33",
-       "cases_new": 13,
+       "cases_new": null,
        "cases_cum": 13,
-       "deaths_new": 2,
+       "deaths_new": null,
        "deaths_cum": 2,
        "sources": [
         {
@@ -82195,9 +82195,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1699,
+       "cases_new": null,
        "cases_cum": 1699,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -83461,7 +83461,7 @@
      "weeks": [
       {
        "week": "2025-W32",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -83528,7 +83528,7 @@
        "week": "2026-W07",
        "cases_new": 0,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -83765,7 +83765,7 @@
      "weeks": [
       {
        "week": "2024-W47",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -83848,7 +83848,7 @@
      "weeks": [
       {
        "week": "2024-W44",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -83980,7 +83980,7 @@
        "week": "2025-W14",
        "cases_new": 0,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -84074,9 +84074,9 @@
      "weeks": [
       {
        "week": "2024-W06",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -84222,9 +84222,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -84305,9 +84305,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -84563,9 +84563,9 @@
      "weeks": [
       {
        "week": "2026-W01",
-       "cases_new": 303,
+       "cases_new": null,
        "cases_cum": 303,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -84724,9 +84724,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 7636,
+       "cases_new": null,
        "cases_cum": 7636,
-       "deaths_new": 126,
+       "deaths_new": null,
        "deaths_cum": 126,
        "sources": [
         {
@@ -84742,9 +84742,9 @@
      "weeks": [
       {
        "week": "2026-W30",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -84760,9 +84760,9 @@
      "weeks": [
       {
        "week": "2025-W10",
-       "cases_new": 7,
+       "cases_new": null,
        "cases_cum": 7,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -84895,9 +84895,9 @@
      "weeks": [
       {
        "week": "2025-W04",
-       "cases_new": 16,
+       "cases_new": null,
        "cases_cum": 16,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -85452,9 +85452,9 @@
      "weeks": [
       {
        "week": "2024-W31",
-       "cases_new": 111,
+       "cases_new": null,
        "cases_cum": 111,
-       "deaths_new": 3,
+       "deaths_new": null,
        "deaths_cum": 3,
        "sources": [
         {
@@ -86445,9 +86445,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -87360,9 +87360,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 18368,
+       "cases_new": null,
        "cases_cum": 18368,
-       "deaths_new": 138,
+       "deaths_new": null,
        "deaths_cum": 138,
        "sources": [
         {
@@ -87378,9 +87378,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 4253,
+       "cases_new": null,
        "cases_cum": 4253,
-       "deaths_new": 12,
+       "deaths_new": null,
        "deaths_cum": 12,
        "sources": [
         {
@@ -88046,9 +88046,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 7841,
+       "cases_new": null,
        "cases_cum": 7841,
-       "deaths_new": 173,
+       "deaths_new": null,
        "deaths_cum": 173,
        "sources": [
         {
@@ -88714,7 +88714,7 @@
      "weeks": [
       {
        "week": "2025-W06",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -88729,7 +88729,7 @@
        "week": "2025-W07",
        "cases_new": 2,
        "cases_cum": 3,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -89447,9 +89447,9 @@
      "weeks": [
       {
        "week": "2024-W09",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -90453,9 +90453,9 @@
      "weeks": [
       {
        "week": "2024-W02",
-       "cases_new": 30,
+       "cases_new": null,
        "cases_cum": 30,
-       "deaths_new": 5,
+       "deaths_new": null,
        "deaths_cum": 5,
        "sources": [
         {
@@ -91049,9 +91049,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 6599,
+       "cases_new": null,
        "cases_cum": 6599,
-       "deaths_new": 80,
+       "deaths_new": null,
        "deaths_cum": 80,
        "sources": [
         {
@@ -91073,9 +91073,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 75052,
+       "cases_new": null,
        "cases_cum": 75052,
-       "deaths_new": 1427,
+       "deaths_new": null,
        "deaths_cum": 1427,
        "sources": [
         {
@@ -91097,9 +91097,9 @@
      "weeks": [
       {
        "week": "2026-W30",
-       "cases_new": 90,
+       "cases_new": null,
        "cases_cum": 90,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -91258,9 +91258,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 50937,
+       "cases_new": null,
        "cases_cum": 50937,
-       "deaths_new": 172,
+       "deaths_new": null,
        "deaths_cum": 172,
        "sources": [
         {
@@ -91282,9 +91282,9 @@
      "weeks": [
       {
        "week": "2025-W30",
-       "cases_new": 55,
+       "cases_new": null,
        "cases_cum": 55,
-       "deaths_new": 4,
+       "deaths_new": null,
        "deaths_cum": 4,
        "sources": [
         {
@@ -91521,9 +91521,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 7822,
+       "cases_new": null,
        "cases_cum": 7822,
-       "deaths_new": 194,
+       "deaths_new": null,
        "deaths_cum": 194,
        "sources": [
         {
@@ -91539,9 +91539,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 1342,
+       "cases_new": null,
        "cases_cum": 1342,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -91557,9 +91557,9 @@
      "weeks": [
       {
        "week": "2025-W10",
-       "cases_new": 1578,
+       "cases_new": null,
        "cases_cum": 1578,
-       "deaths_new": 19,
+       "deaths_new": null,
        "deaths_cum": 19,
        "sources": [
         {
@@ -92043,9 +92043,9 @@
      "weeks": [
       {
        "week": "2024-W14",
-       "cases_new": 641,
+       "cases_new": null,
        "cases_cum": 641,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -92490,9 +92490,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 10552,
+       "cases_new": null,
        "cases_cum": 10552,
-       "deaths_new": 8,
+       "deaths_new": null,
        "deaths_cum": 8,
        "sources": [
         {
@@ -93327,9 +93327,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 204,
+       "cases_new": null,
        "cases_cum": 204,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -94742,9 +94742,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -95137,9 +95137,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 39483,
+       "cases_new": null,
        "cases_cum": 39483,
-       "deaths_new": 290,
+       "deaths_new": null,
        "deaths_cum": 290,
        "sources": [
         {
@@ -95155,9 +95155,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 8,
+       "cases_new": null,
        "cases_cum": 8,
-       "deaths_new": 1,
+       "deaths_new": null,
        "deaths_cum": 1,
        "sources": [
         {
@@ -95394,9 +95394,9 @@
      "weeks": [
       {
        "week": "2024-W11",
-       "cases_new": 133,
+       "cases_new": null,
        "cases_cum": 133,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -96595,9 +96595,9 @@
      "weeks": [
       {
        "week": "2025-W04",
-       "cases_new": 18,
+       "cases_new": null,
        "cases_cum": 18,
-       "deaths_new": 4,
+       "deaths_new": null,
        "deaths_cum": 4,
        "sources": [
         {
@@ -96769,9 +96769,9 @@
      "weeks": [
       {
        "week": "2025-W20",
-       "cases_new": 5,
+       "cases_new": null,
        "cases_cum": 5,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -97086,9 +97086,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 19,
+       "cases_new": null,
        "cases_cum": 19,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -97279,9 +97279,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 660,
+       "cases_new": null,
        "cases_cum": 660,
-       "deaths_new": 19,
+       "deaths_new": null,
        "deaths_cum": 19,
        "sources": [
         {
@@ -98467,9 +98467,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 43078,
+       "cases_new": null,
        "cases_cum": 43078,
-       "deaths_new": 846,
+       "deaths_new": null,
        "deaths_cum": 846,
        "sources": [
         {
@@ -98485,9 +98485,9 @@
      "weeks": [
       {
        "week": "2025-W05",
-       "cases_new": 10,
+       "cases_new": null,
        "cases_cum": 10,
-       "deaths_new": 10,
+       "deaths_new": null,
        "deaths_cum": 10,
        "sources": [
         {
@@ -98568,9 +98568,9 @@
      "weeks": [
       {
        "week": "2025-W11",
-       "cases_new": 22,
+       "cases_new": null,
        "cases_cum": 22,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -99067,9 +99067,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -99260,9 +99260,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 39,
+       "cases_new": null,
        "cases_cum": 39,
-       "deaths_new": 10,
+       "deaths_new": null,
        "deaths_cum": 10,
        "sources": [
         {
@@ -100318,9 +100318,9 @@
      "weeks": [
       {
        "week": "2024-W07",
-       "cases_new": 13,
+       "cases_new": null,
        "cases_cum": 13,
-       "deaths_new": 4,
+       "deaths_new": null,
        "deaths_cum": 4,
        "sources": [
         {
@@ -101272,9 +101272,9 @@
      "weeks": [
       {
        "week": "2024-W03",
-       "cases_new": 14,
+       "cases_new": null,
        "cases_cum": 14,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -102265,9 +102265,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 171843,
+       "cases_new": null,
        "cases_cum": 171843,
-       "deaths_new": 3632,
+       "deaths_new": null,
        "deaths_cum": 3632,
        "sources": [
         {
@@ -102283,9 +102283,9 @@
      "weeks": [
       {
        "week": "2026-W30",
-       "cases_new": 20,
+       "cases_new": null,
        "cases_cum": 20,
-       "deaths_new": 2,
+       "deaths_new": null,
        "deaths_cum": 2,
        "sources": [
         {
@@ -102301,9 +102301,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 147,
+       "cases_new": null,
        "cases_cum": 147,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -103177,7 +103177,7 @@
      "weeks": [
       {
        "week": "2024-W31",
-       "cases_new": 8,
+       "cases_new": null,
        "cases_cum": 8,
        "deaths_new": null,
        "deaths_cum": null,
@@ -103283,7 +103283,7 @@
        "week": "2024-W39",
        "cases_new": 0,
        "cases_cum": 91,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -104157,9 +104157,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 182,
+       "cases_new": null,
        "cases_cum": 182,
-       "deaths_new": 13,
+       "deaths_new": null,
        "deaths_cum": 13,
        "sources": [
         {
@@ -104831,9 +104831,9 @@
      "weeks": [
       {
        "week": "2024-W02",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -105499,9 +105499,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 4072533,
+       "cases_new": null,
        "cases_cum": 4072533,
-       "deaths_new": 102595,
+       "deaths_new": null,
        "deaths_cum": 102595,
        "sources": [
         {
@@ -105517,9 +105517,9 @@
      "weeks": [
       {
        "week": "2025-W04",
-       "cases_new": 26,
+       "cases_new": null,
        "cases_cum": 26,
-       "deaths_new": 4,
+       "deaths_new": null,
        "deaths_cum": 4,
        "sources": [
         {
@@ -106276,9 +106276,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 7054,
+       "cases_new": null,
        "cases_cum": 7054,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -106801,9 +106801,9 @@
      "weeks": [
       {
        "week": "2024-W19",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -107774,9 +107774,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 684,
+       "cases_new": null,
        "cases_cum": 684,
-       "deaths_new": 4,
+       "deaths_new": null,
        "deaths_cum": 4,
        "sources": [
         {
@@ -107922,9 +107922,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 938,
+       "cases_new": null,
        "cases_cum": 938,
-       "deaths_new": 24,
+       "deaths_new": null,
        "deaths_cum": 24,
        "sources": [
         {
@@ -108980,9 +108980,9 @@
      "weeks": [
       {
        "week": "2024-W42",
-       "cases_new": 343995,
+       "cases_new": null,
        "cases_cum": 343995,
-       "deaths_new": 4058,
+       "deaths_new": null,
        "deaths_cum": 4058,
        "sources": [
         {
@@ -108998,9 +108998,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 3715,
+       "cases_new": null,
        "cases_cum": 3715,
-       "deaths_new": 31,
+       "deaths_new": null,
        "deaths_cum": 31,
        "sources": [
         {
@@ -109640,7 +109640,7 @@
      "weeks": [
       {
        "week": "2024-W40",
-       "cases_new": 1,
+       "cases_new": null,
        "cases_cum": 1,
        "deaths_new": null,
        "deaths_cum": null,
@@ -109876,7 +109876,7 @@
        "week": "2025-W10",
        "cases_new": 20,
        "cases_cum": 24,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -110399,9 +110399,9 @@
      "weeks": [
       {
        "week": "2026-W30",
-       "cases_new": 0,
+       "cases_new": null,
        "cases_cum": 0,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -110462,9 +110462,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 412,
+       "cases_new": null,
        "cases_cum": 412,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -111130,9 +111130,9 @@
      "weeks": [
       {
        "week": "2024-W01",
-       "cases_new": 4472,
+       "cases_new": null,
        "cases_cum": 4472,
-       "deaths_new": 125,
+       "deaths_new": null,
        "deaths_cum": 125,
        "sources": [
         {
@@ -112201,9 +112201,9 @@
      "weeks": [
       {
        "week": "2024-W05",
-       "cases_new": 265731,
+       "cases_new": null,
        "cases_cum": 265731,
-       "deaths_new": 5714,
+       "deaths_new": null,
        "deaths_cum": 5714,
        "sources": [
         {
@@ -112232,9 +112232,9 @@
      "weeks": [
       {
        "week": "2024-W37",
-       "cases_new": 506,
+       "cases_new": null,
        "cases_cum": 506,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
@@ -112406,9 +112406,9 @@
      "weeks": [
       {
        "week": "2025-W25",
-       "cases_new": 116062,
+       "cases_new": null,
        "cases_cum": 116062,
-       "deaths_new": 328,
+       "deaths_new": null,
        "deaths_cum": 328,
        "sources": [
         {
@@ -112606,7 +112606,7 @@
      "weeks": [
       {
        "week": "2024-W40",
-       "cases_new": 2,
+       "cases_new": null,
        "cases_cum": 2,
        "deaths_new": null,
        "deaths_cum": null,
@@ -112780,9 +112780,9 @@
      "weeks": [
       {
        "week": "2024-W08",
-       "cases_new": 3,
+       "cases_new": null,
        "cases_cum": 3,
-       "deaths_new": 0,
+       "deaths_new": null,
        "deaths_cum": 0,
        "sources": [
         {
