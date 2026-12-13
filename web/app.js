@@ -25,15 +25,9 @@
 
   /* ---------- data ---------- */
 
-  // Always open at the top (or at a #section link), never at a restored scroll position.
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-
-  /* New cases per report, robust to parser glitches.
-     The printed running total sometimes dips for one or two reports (a misread row or a
-     second event) and then returns. Counting every rise would count the same cases twice.
-     Rule: count only rises above the highest total so far. A drop below half that total
-     starts a new count only if the next reports stay low too (a real reset, e.g. a new year
-     or a new outbreak); otherwise it is ignored as a glitch. */
+  /* New cases per report, robust to parser glitches: count only rises above the
+     highest running total so far; a big drop starts a new count only if the next
+     reports stay low too (a new year or outbreak), otherwise it is ignored. */
   function robustAdded(weeks, key) {
     const vals = weeks.map((w) => w[key]);
     const out = vals.map(() => null);
@@ -61,8 +55,6 @@
         const cases = robustAdded(d.weeks, "cases_cum");
         const deaths = robustAdded(d.weeks, "deaths_cum");
         d.weeks.forEach((w, i) => {
-          w.pipeline_cases_new = w.cases_new;
-          w.pipeline_deaths_new = w.deaths_new;
           w.cases_new = cases[i];
           w.deaths_new = deaths[i];
         });
@@ -82,9 +74,6 @@
     loadJSON("research-content.json").catch(function () {
       return null;
     }),
-    loadJSON("data/audit.json").catch(function () {
-      return null;
-    }),
   ])
     .then(function (res) {
       var data = res[0],
@@ -93,7 +82,7 @@
       recomputeAdded(data);
       navigation();
       renderLedeStats(data);
-      renderLedger(data, res[3]);
+      renderLedger(data);
       const open = renderAtlas(data, geo);
       renderGhana(data, open);
       renderWire(data, open);
@@ -131,18 +120,6 @@
     setText("stat-countries", fmt.format(data.countries.length));
     setText("stat-series", fmt.format(series));
     setText("stat-cells", fmt.format(data.meta.audit.cells_total));
-    var reports = 0, sourced = 0;
-    data.countries.forEach(function (c) {
-      c.diseases.forEach(function (d) {
-        reports += d.weeks.length;
-        d.weeks.forEach(function (w) { if (w.sources && w.sources.length) sourced++; });
-      });
-    });
-    setText("hero-reports", fmt.format(reports));
-    setText("hero-bulletins", fmt.format(data.meta.bulletins_processed));
-    setText("hero-countries", fmt.format(data.countries.length));
-    setText("hero-series", fmt.format(series));
-    window.__sourcedShare = reports ? sourced / reports : 0;
   }
 
   /* ---------- 02 ledger ---------- */
@@ -150,7 +127,7 @@
   function ratioMeter(value, total, width) {
     if (value == null || !total) return "";
     var filled = Math.max(0, Math.min(width, Math.round((value / total) * width)));
-    return Math.round((value / total) * 100);
+    return "█".repeat(filled) + "░".repeat(width - filled);
   }
 
   function setLedgerValue(id, text, meter) {
@@ -165,12 +142,12 @@
       var mark = document.createElement("span");
       mark.className = "ledger-meter";
       mark.setAttribute("aria-hidden", "true");
-      mark.style.setProperty("--fill", meter + "%");
+      mark.textContent = meter;
       cell.appendChild(mark);
     }
   }
 
-  function renderLedger(data, audit) {
+  function renderLedger(data) {
     var a = data.meta.audit || {};
     var L = data.meta.ledger || {};
     var passRate = a.pass_rate != null ? a.pass_rate : null;
@@ -210,44 +187,14 @@
       ratioMeter(a.agreement_pct, 100, 10),
     );
 
-    var gtFull = audit && audit.checks && audit.checks.groundtruth;
-    var details = (gtFull && gtFull.details) || [];
-    var manual = details.filter(function (d) { return d.source_type !== "who_live_csv"; });
-    var live = details.filter(function (d) { return d.source_type === "who_live_csv"; });
-    var count = function (list) { return list.filter(function (d) { return d.match; }).length; };
     var gt = a.groundtruth_check;
-    if (manual.length) {
-      setLedgerValue("ledger-groundtruth", count(manual) + " of " + manual.length + " pass",
-        ratioMeter(count(manual), manual.length, 5));
-    } else {
-      setLedgerValue("ledger-groundtruth", gt ? gt.passed + " of " + gt.checks + " pass" : "—",
-        gt ? ratioMeter(gt.passed, gt.checks, 5) : "");
-    }
+    setLedgerValue(
+      "ledger-groundtruth",
+      gt ? gt.passed + " of " + gt.checks + " pass" : "—",
+      gt ? ratioMeter(gt.passed, gt.checks, 5) : "",
+    );
 
-    if (live.length) {
-      var name = function (d) {
-        return d.country.toLowerCase().replace(/\b\w/g, function (m) { return m.toUpperCase(); });
-      };
-      setLedgerValue("ledger-live", count(live) + " of " + live.length + " match",
-        ratioMeter(count(live), live.length, 3));
-      var note = el("ledger-live-note");
-      if (note) {
-        note.textContent = "Cholera totals compared with WHO's global cholera dashboard. Matched: " +
-          (live.filter(function (d) { return d.match; }).map(name).join(", ") || "none") +
-          ". Did not match within 2%: " +
-          (live.filter(function (d) { return !d.match; }).map(name).join(", ") || "none") + ". ";
-        if (gtFull.who_source_url) {
-          var link = document.createElement("a");
-          link.href = gtFull.who_source_url;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = "WHO data source ↗";
-          note.append(link);
-        }
-      }
-    } else {
-      setText("ledger-live", "Not run");
-    }
+    setText("ledger-live", L.live_note || "Skipped");
 
     setText("ledger-excluded", L.rows_excluded != null ? fmt.format(L.rows_excluded) + " rows" : "—");
 
@@ -421,14 +368,8 @@
     const countries = [...data.countries].sort((a, b) => a.name.localeCompare(b.name));
     const byIso = Object.fromEntries(countries.map((c) => [c.iso3, c]));
     const end = latestWeek(data);
-    let windowEnd = monday(end);
-    let start = windowEnd - 35 * DAY;
-    let sinceStart = false;
-    function setPeriod(week) {
-      const wk = "week " + Number(week.slice(-2)) + ", " + week.slice(0, 4);
-      setText("period", sinceStart ? "All cases reported from Jan 2024 to " + wk : "6 weeks through " + wk);
-    }
-    setPeriod(end);
+    const start = monday(end) - 35 * DAY;
+    setText("period", "6 weeks through W" + end.slice(-2) + ", " + end.slice(0, 4));
     const shapes = {},
       outlines = {},
       buttons = {},
@@ -441,12 +382,11 @@
       const series = diseaseName ? c.diseases.filter((d) => d.disease === diseaseName) : c.diseases;
       const counts = series
         .flatMap((d) => d.weeks)
-        .filter((w) => { const m = monday(w.week); return m >= start && m <= windowEnd && w.cases_new != null; });
+        .filter((w) => monday(w.week) >= start && w.cases_new != null);
       return counts.length ? counts.reduce((sum, w) => sum + Math.max(0, w.cases_new), 0) : null;
     }
     function bandFor(n) {
-      const t = sinceStart ? [1000, 5000, 20000] : [100, 500, 1000];
-      return n == null ? 5 : n === 0 ? 0 : n < t[0] ? 1 : n < t[1] ? 2 : n < t[2] ? 3 : 4;
+      return n == null ? 5 : n === 0 ? 0 : n < 100 ? 1 : n < 500 ? 2 : n < 1000 ? 3 : 4;
     }
     const region = svgEl("svg", { width: "100%", height: "100%" });
     const world = add(region, "g"),
@@ -454,11 +394,11 @@
       labels = add(world, "g", { class: "labels" });
     // Keep one pin and label in the SVG while panning and zooming.
     const tag = add(region, "g", { class: "tag" });
-    const leader = add(tag, "path", { stroke: "#201f1d", "stroke-width": 1.5 });
-    const badge = add(tag, "rect", { height: 32, rx: 4, fill: "#201f1d" });
+    const leader = add(tag, "path", { stroke: "#103e30", "stroke-width": 1.5 });
+    const badge = add(tag, "rect", { height: 32, rx: 4, fill: "#0a392c" });
     const title = add(tag, "text", { fill: "white" });
-    add(tag, "circle", { r: 11, fill: "#8b3a21", "fill-opacity": 0.24 });
-    add(tag, "circle", { r: 6, fill: "#201f1d", stroke: "white", "stroke-width": 2.5 });
+    add(tag, "circle", { r: 11, fill: "#00ac6c", "fill-opacity": 0.24 });
+    add(tag, "circle", { r: 6, fill: "#008958", stroke: "white", "stroke-width": 2.5 });
     let badgeWidth = 0;
     host.append(region);
     const proj = makeProjection(760, 660, [-19, -35.5, 52, 38]);
@@ -540,7 +480,7 @@
       add(
         labels,
         "text",
-        { x, y, fill: (addedInWindow(iso, activeDisease) || 0) >= 500 ? "white" : "#201f1d", "data-code": iso },
+        { x, y, fill: (addedInWindow(iso, activeDisease) || 0) >= 500 ? "white" : "#193f33", "data-code": iso },
         byIso[iso].name,
       );
     }
@@ -698,21 +638,7 @@
       }
       for (const label of countryNames) {
         const n = addedInWindow(label.dataset.code, activeDisease);
-        label.setAttribute("fill", n != null && n >= 500 ? "white" : "#201f1d");
-      }
-      for (const node of labels.querySelectorAll(".count")) node.remove();
-      for (const iso of Object.keys(shapes)) {
-        const n = addedInWindow(iso, activeDisease);
-        if (!n || !centers[iso]) continue;
-        const named = names[iso] ? proj(...names[iso]) : null;
-        const [cx, cy] = named || centers[iso];
-        const dark = bandFor(n) >= 3;
-        add(
-          labels,
-          "text",
-          { x: cx, y: cy, dy: named ? "1.2em" : "0.35em", class: "count", fill: dark ? "#fff" : "#1a1917" },
-          n >= 10000 ? Math.round(n / 1000) + "k" : n >= 1000 ? (n / 1000).toFixed(1).replace(".0", "") + "k" : String(n),
-        );
+        label.setAttribute("fill", n != null && n >= 500 ? "white" : "#193f33");
       }
       const label = activeDisease ? diseaseDisplay(activeDisease) : "All diseases";
       setText("map-disease", "· " + label);
@@ -723,53 +649,6 @@
       renderRanking();
     }
     paintMap(null);
-
-    /* ---- Time-lapse: replay the map week by week ---- */
-    const allWeeks = [...new Set(data.countries.flatMap((c) => c.diseases.flatMap((d) => d.weeks.map((w) => w.week))))].sort();
-    const lapse = el("lapse"), lapseBtn = el("lapse-play"), lapseLabel = el("lapse-week");
-    let lapseTimer = null;
-    function showWeek(i) {
-      const wk = allWeeks[i];
-      if (!sinceStart) {
-        const lg = document.querySelectorAll(".lg");
-        ["1–999", "1k–5k", "5k–20k", "20k+"].forEach((t, k) => lg[k] && (lg[k].textContent = t));
-      }
-      sinceStart = true;
-      windowEnd = monday(wk);
-      start = monday(allWeeks[0]);
-      setPeriod(wk);
-      lapse.value = i;
-      lapse.style.setProperty("--p", (i / (allWeeks.length - 1)) * 100 + "%");
-      lapseLabel.textContent = "Week " + Number(wk.slice(-2)) + ", " + wk.slice(0, 4);
-      paintMap(activeDisease);
-    }
-    function stopLapse() {
-      clearInterval(lapseTimer);
-      lapseTimer = null;
-      lapseBtn.setAttribute("aria-pressed", "false");
-      lapseBtn.querySelector("span").textContent = "Play 2024–26";
-    }
-    if (lapse && allWeeks.length > 1) {
-      lapse.max = allWeeks.length - 1;
-      lapse.value = allWeeks.length - 1;
-      lapse.style.setProperty("--p", "100%");
-      lapseLabel.textContent = "Latest";
-      lapse.oninput = () => { stopLapse(); showWeek(+lapse.value); };
-      lapseBtn.onclick = () => {
-        if (lapseTimer) return stopLapse();
-        mode(false);
-        let i = +lapse.value >= allWeeks.length - 1 ? 0 : +lapse.value;
-        lapseBtn.setAttribute("aria-pressed", "true");
-        lapseBtn.querySelector("span").textContent = "Pause";
-        showWeek(i);
-        lapseTimer = setInterval(() => {
-          i++;
-          if (i >= allWeeks.length) return stopLapse();
-          showWeek(i);
-        }, reducedMotion.matches ? 600 : 180);
-      };
-    }
-
     function mode(list) {
       ranking.inert = !list;
       el("map-view").inert = list;
@@ -827,10 +706,10 @@
       };
       update(week);
       paintMap(disease.value);
-      const q = new URLSearchParams(location.search);
-      q.set("country", iso);
-      q.set("disease", disease.value);
-      history.replaceState(null, "", "?" + q + location.hash);
+      if (scroll && innerWidth < 900) {
+        el("atlas-panel").scrollIntoView();
+        picker.focus({ preventScroll: true });
+      }
     }
     picker.onchange = () => choose(picker.value);
     document.fonts.ready.then(() => {
@@ -839,119 +718,14 @@
       badge.setAttribute("width", badgeWidth);
       position();
     });
-    const params = new URLSearchParams(location.search);
-    const linked = params.get("country");
-    if (linked && byIso[linked]) choose(linked, false, params.get("disease") || undefined);
-    else choose(byIso.GHA ? "GHA" : countries[0].iso3, false, "cholera");
-
-    el("share").onclick = async () => {
-      const btn = el("share");
-      try {
-        await navigator.clipboard.writeText(location.href.split("#")[0] + "#atlas");
-        btn.querySelector("span").textContent = "Link copied";
-      } catch (e) {
-        btn.querySelector("span").textContent = "Copy failed";
-      }
-      setTimeout(() => (btn.querySelector("span").textContent = "Share"), 1800);
-    };
-
-    /* ---- Quick search (⌘K / Ctrl+K or /) ---- */
-    const searchIndex = countries.flatMap((c) =>
-      c.diseases.map((d) => ({
-        iso: c.iso3,
-        disease: d.disease,
-        label: c.name + " · " + diseaseDisplay(d.disease),
-        added: d.weeks.reduce((t, w) => t + Math.max(0, w.cases_new || 0), 0),
-        last: d.weeks.at(-1).week,
-      })),
-    );
-    const dlg = el("search-dialog"), input = el("search-input"), results = el("search-results");
-    let hits = [], cursor = 0;
-    function renderHits() {
-      const q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      hits = searchIndex
-        .filter((h) => q.every((t) => h.label.toLowerCase().includes(t)))
-        .sort((a, b) => b.added - a.added)
-        .slice(0, 8);
-      cursor = Math.min(cursor, Math.max(0, hits.length - 1));
-      results.replaceChildren(
-        ...hits.map((h, i) => {
-          const li = document.createElement("li");
-          li.setAttribute("role", "option");
-          li.setAttribute("aria-selected", i === cursor);
-          li.innerHTML = '<img alt="" width="20" height="15"><span></span><small></small>';
-          li.firstChild.src = "flags/" + h.iso + ".svg";
-          li.children[1].textContent = h.label;
-          li.children[2].textContent = format(h.added) + " new cases · last report wk " + Number(h.last.slice(-2)) + ", " + h.last.slice(0, 4);
-          li.onmousemove = () => { if (cursor !== i) { cursor = i; renderHits(); } };
-          li.onclick = () => go(h);
-          return li;
-        }),
-      );
-      if (!hits.length) results.innerHTML = '<li class="empty">No country or disease matches</li>';
-    }
-    function go(h) {
-      dlg.close();
-      openSeries(h.iso, h.disease);
-    }
-    function openSearch() {
-      input.value = "";
-      cursor = 0;
-      renderHits();
-      dlg.showModal();
-      input.focus();
-    }
-    input.oninput = () => { cursor = 0; renderHits(); };
-    input.onkeydown = (e) => {
-      if (e.key === "ArrowDown") { cursor = Math.min(hits.length - 1, cursor + 1); renderHits(); e.preventDefault(); }
-      else if (e.key === "ArrowUp") { cursor = Math.max(0, cursor - 1); renderHits(); e.preventDefault(); }
-      else if (e.key === "Enter" && hits[cursor]) go(hits[cursor]);
-    };
-    dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
-    el("search-open").onclick = openSearch;
-    el("hero-search").onclick = openSearch;
-    el("hero-play").onclick = () => {
-      el("atlas").scrollIntoView({ behavior: "instant", block: "start" });
-      if (lapseTimer) stopLapse();
-      lapse.value = 0;
-      lapseBtn.click();
-    };
-    document.addEventListener("keydown", (e) => {
-      const typing = /input|select|textarea/i.test(document.activeElement?.tagName || "");
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !dlg.open)) {
-        e.preventDefault();
-        openSearch();
-      }
-    });
-
-    const openSeries = (iso, name, index) => {
+    choose(byIso.GHA ? "GHA" : countries[0].iso3, false, "cholera");
+    return (iso, name, index) => {
       mode(false);
       el("metric").value = "cases_new";
       choose(iso, false, name, index);
-      (innerWidth < 900 ? el("atlas-panel") : el("atlas")).scrollIntoView({ behavior: "instant", block: "start" });
+      (innerWidth < 900 ? el("atlas-panel") : el("atlas")).scrollIntoView();
       picker.focus({ preventScroll: true });
     };
-    return openSeries;
-  }
-
-  function bulletinLabel(id) {
-    const m = /^oew-(\d{4})-w(\d+)$/.exec(id || "");
-    return m ? "WHO Africa weekly bulletin, week " + Number(m[2]) + " of " + m[1] : id || "";
-  }
-
-  function bulletinURL(id) {
-    const m = /^oew-(\d{4})-w(\d+)$/.exec(id || "");
-    const q = m
-      ? '"Weekly bulletin on outbreaks and other emergencies" week ' + Number(m[2]) + " " + m[1]
-      : "Weekly bulletin on outbreaks and other emergencies";
-    return "https://iris.who.int/discover?query=" + encodeURIComponent(q);
-  }
-
-  function readableSource(w) {
-    const s = (w.sources || [])[0];
-    if (!s) return "Source unavailable";
-    if (typeof s === "string") return bulletinLabel(s);
-    return bulletinLabel(s.bulletin) + (s.page ? ", page " + s.page : "");
   }
 
   function source(w) {
@@ -963,7 +737,7 @@
   }
 
   function exportSeries(c, d) {
-    const fields = ["week", "cases_cum", "cases_new", "deaths_cum", "deaths_new", "pipeline_cases_new", "pipeline_deaths_new"];
+    const fields = ["week", "cases_cum", "cases_new", "deaths_cum", "deaths_new"];
     const rows = [
       ["country", "iso3", "disease", ...fields, "sources"],
       ...d.weeks.map((w) => [c.name, c.iso3, d.disease, ...fields.map((k) => w[k]), source(w)]),
@@ -1000,7 +774,7 @@
     const x = (i) => xAt(dates[i]);
     const y = (v) => height - 28 - ((height - 42) * (v - bottom)) / (top - bottom);
     const svg = svgEl("svg", { width: "100%", height: "100%", viewBox: [0, 0, width, height].join(" ") });
-    const color = "#9c3d1f";
+    const color = story ? "#77f0b6" : "#00915c";
     for (let v = bottom; v <= top; v += unit) {
       if (!Number.isInteger(v)) continue;
       add(svg, "line", {
@@ -1033,17 +807,6 @@
       );
     }
     let hasCarryForward = false;
-    // A running total that falls by more than half is a new reporting period
-    // (a new event or a reset count), not a real fall in cases.
-    const resets = new Set();
-    if (cumulative) {
-      let prev = null;
-      values.forEach((v, i) => {
-        if (v == null) return;
-        if (prev != null && prev > 0 && v < prev * 0.5) resets.add(i);
-        prev = v;
-      });
-    }
     if (cumulative) {
       let lastKnown = null;
       const carry = (d) => {
@@ -1061,7 +824,7 @@
       };
       values.forEach((v, i) => {
         if (v == null) return;
-        if (lastKnown && !resets.has(i) && dates[i] - dates[lastKnown.i] > 7 * DAY) {
+        if (lastKnown && dates[i] - dates[lastKnown.i] > 7 * DAY) {
           const x0 = x(lastKnown.i),
             x1 = x(i),
             y0 = y(lastKnown.value);
@@ -1080,14 +843,7 @@
       const bw = Math.max(5, Math.min(18, ((right - left) / spanWeeks) * 0.8));
       values.forEach((v, i) => {
         if (v == null || v <= 0) return;
-        add(svg, "rect", {
-          x: x(i) - bw / 2,
-          y: y(v),
-          width: bw,
-          height: Math.max(1, y(0) - y(v)),
-          fill: color,
-          rx: 1,
-        });
+        add(svg, "rect", { x: x(i) - bw / 2, y: y(v), width: bw, height: Math.max(1, y(0) - y(v)), fill: color, rx: 1 });
       });
     }
     // Split areas at gaps as well as missing numeric fields.
@@ -1096,7 +852,7 @@
       if (!cumulative && !story) return;
       if (v == null) return;
       segment.push([x(i), y(v)]);
-      if (values[i + 1] != null && !resets.has(i + 1) && dates[i + 1] - dates[i] === 7 * DAY) return;
+      if (values[i + 1] != null && dates[i + 1] - dates[i] === 7 * DAY) return;
       const path = "M" + segment.join(" L");
       add(svg, "path", {
         d: path + " V" + y(0) + " H" + segment[0][0] + " Z",
@@ -1113,31 +869,6 @@
       for (const [cx, cy] of segment)
         add(svg, "circle", { cx, cy, r: segment.length === 1 ? 3 : 1.9, fill: color });
       segment = [];
-    });
-    let lastLabelX = -Infinity;
-    resets.forEach((i) => {
-      const labelled = x(i) - lastLabelX > 110;
-      if (labelled) lastLabelX = x(i);
-      add(svg, "line", {
-        x1: x(i),
-        x2: x(i),
-        y1: 22,
-        y2: y(bottom),
-        stroke: "#9f9991",
-        "stroke-dasharray": "2 3",
-      });
-      add(
-        svg,
-        "text",
-        {
-          x: x(i) + (x(i) > (left + right) / 2 ? -5 : 5),
-          y: 32,
-          "text-anchor": x(i) > (left + right) / 2 ? "end" : "start",
-          class: "chart-key",
-          fill: "#69645c",
-        },
-        labelled ? "New count starts" : "",
-      );
     });
     if (!numbers.length)
       add(
@@ -1162,7 +893,7 @@
       add(
         svg,
         "text",
-        { x: keyX + 28, y: 16, class: "chart-key", fill: "#69645c" },
+        { x: keyX + 28, y: 16, class: "chart-key", fill: story ? "#c1e8d7" : "#566f66" },
         "No new report",
       );
     }
@@ -1172,7 +903,7 @@
     const guide = add(preview, "line", { stroke: color, "stroke-dasharray": "2 3", y1: 8, y2: y(bottom) });
     const point = add(preview, "circle", { r: 4.5, fill: color, stroke: "white", "stroke-width": 2 });
     const bubble = add(preview, "g");
-    add(bubble, "rect", { width: 128, height: 48, rx: 4, fill: "#201f1d" });
+    add(bubble, "rect", { width: 128, height: 48, rx: 4, fill: "#0a392c" });
     const stamp = add(bubble, "text", { x: 11, y: 17 });
     const value = add(bubble, "text", { x: 11, y: 36 });
     const previous = host.lastElementChild;
@@ -1263,7 +994,7 @@
       prev = d.weeks[i - 1],
       table = el("comparison");
     setText("report-title", c.name + " · " + el("disease-label").textContent);
-    setText("report-source", "Source: " + readableSource(w) + " (" + source(w) + ")");
+    setText("report-source", source(w));
     table.replaceChildren();
     for (const row of [prev, w].filter(Boolean)) {
       const tr = table.insertRow();
@@ -1286,9 +1017,7 @@
       const diff = w.cases_cum - prev.cases_cum;
       const gap = (monday(w.week) - monday(prev.week)) / (7 * DAY) - 1;
       change =
-        prev.cases_cum > 0 && w.cases_cum < prev.cases_cum * 0.5
-          ? "The bulletin started a new running total here, usually because a new outbreak or reporting period began. It is not a drop in cases."
-          : diff === 0
+        diff === 0
           ? "The reported case total stayed the same."
           : "The reported total " +
             (diff < 0 ? "fell by " : "rose by ") +
@@ -1344,7 +1073,7 @@
               ? "Only one report is available. A dashed flat extension means no newer report is available."
               : "Only one report is available for this series."
             : key.endsWith("_cum")
-              ? "Drag to inspect reports. Dashed lines mean no new report that week. \"New count starts\" marks where the bulletin began a new running total, usually a new outbreak."
+              ? "Drag to inspect reports. Dashed flat sections carry forward the last total when no new report is available."
               : "Drag the slider to see each bulletin. Weeks with no bar had no new cases or no report.";
         rail.style.setProperty(
           "--progress",
@@ -1357,8 +1086,7 @@
         update("p-new", format(w.cases_new));
         update("p-cum", format(w.cases_cum));
         update("p-deaths", format(w.deaths_cum));
-        update("p-sources", readableSource(w));
-        el("p-sources").href = bulletinURL(w.sources?.[0]?.bulletin);
+        update("p-sources", source(w));
         el("inspect-report").onclick = () => showReport(c, d, i);
         const wide =
           [w.cases_cum, w.cases_new, w.deaths_cum].some((v) => v >= 1000000) || w.deaths_cum >= 100000;
@@ -1389,11 +1117,10 @@
       const biggest = reported.reduce((b, w) => (!b || w.cases_new > b.cases_new ? w : b), null);
       const wk = (w) => "week " + Number(w.week.slice(-2)) + " of " + w.week.slice(0, 4);
       sum.textContent = !reported.length
-        ? "No new cases were reported in this series. Each bar would show new cases in one bulletin."
-        : "Each bar is the number of new cases a bulletin reported. " +
-          format(reported.length) + " of " + format(weeks.length) + " bulletins reported new cases, " +
-          format(added) + " in total. The largest update was " + format(biggest.cases_new) +
-          " cases in " + wk(biggest) + ".";
+        ? "No new cases were reported in this series."
+        : "Each bar is the new cases one bulletin reported. " + format(reported.length) + " of " +
+          format(weeks.length) + " bulletins reported new cases, " + format(added) +
+          " in total. Biggest update: " + format(biggest.cases_new) + " cases in " + wk(biggest) + ".";
     }
     chartObserver?.disconnect();
     chartObserver = new ResizeObserver(() => {
