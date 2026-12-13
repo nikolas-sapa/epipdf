@@ -102,7 +102,7 @@
     "The ingested WHO bulletin snapshot has missing-input intervals for 2025 W01-W03, 2025 W38-W52, 2026 W13-W20, and 2026 W22-W29. These are gaps in the local input corpus and should not be interpreted as proof that no bulletin exists for those weeks.",
     "Humanitarian-crisis rows are excluded from the published disease-series scope even though they appear in the bulletins. The dataset is not a complete record of all events monitored by WHO AFRO.",
     "Subnational detail present in narrative paragraphs is not extracted. Published series are country-level and lose province, district, and affected-population detail.",
-    "The audit snapshot was generated with the live WHO cholera cross-check skipped offline. Ground-truth validation in this snapshot therefore consists of the 5 manual checks, not a completed live comparison.",
+    "The live WHO cholera cross-check compares our rows against WHO's own dashboard at audit time; two of three compared countries diverge beyond tolerance and are disclosed in the published audit rather than corrected silently.",
     "No hard quantitative media-decline study was identified. The media-attention framing is triangulated from peak-coverage examples, a Nigeria-focused scoping review, and derived GDELT analytics, and should not be treated as a direct causal measurement."
   ]
 }
