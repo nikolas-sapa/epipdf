@@ -39,7 +39,7 @@
     renderMethod(research);
     renderSources(research);
   }).catch(function (err) {
-    console.error(err);
+    console.error(err); el("atlas").insertAdjacentHTML("afterbegin", '<p role="alert">Could not load the dashboard. <a href="">Retry</a></p>');
   });
 
   /* ---------- masthead + lede ---------- */
@@ -77,13 +77,13 @@
     var passRate = a.pass_rate != null ? a.pass_rate : null;
 
     setText("passrate", passRate != null ? passRate.toFixed(1) + "%" : "—");
-    setText("passrate-cells", fmt.format(a.cells_total || 0));
+    setText("passrate-cells", fmt.format(L.arith_pass + L.arith_fail));
 
     var arithPass = L.arith_pass, arithFail = L.arith_fail;
     setText("ledger-arith",
       arithPass != null
         ? fmt.format(arithPass) + " rows pass · " + fmt.format(arithFail) + " fail"
-        : (passRate != null ? passRate.toFixed(1) + "% of cells" : "—"));
+        : (passRate != null ? passRate.toFixed(1) + "% of rows" : "—"));
 
     setText("ledger-longitudinal",
       L.longitudinal_consistent != null
@@ -103,7 +103,7 @@
       gt ? gt.passed + " of " + gt.checks + " pass" : "—");
 
     setText("ledger-live",
-      L.live_note || "CAR 2026 matches WHO within 1 case");
+      L.live_note || "No live result in this dataset");
 
     setText("ledger-excluded",
       L.rows_excluded != null ? fmt.format(L.rows_excluded) + " rows" : "—");
@@ -307,17 +307,15 @@
     return d;
   }
 
-  function intensityFor(country) {
-    var total = 0;
-    country.diseases.forEach(function (d) {
-      var recent = d.weeks.slice(-6);
-      recent.forEach(function (w) { total += Math.max(0, w.cases_new || 0); });
-    });
-    return total;
+  // ISO week Monday in UTC, including years with a week 53.
+  function monday(week) {
+    const [year, number] = week.split("-W").map(Number);
+    const jan4 = new Date(Date.UTC(year, 0, 4));
+    return +jan4 + ((number - 1) * 7 - (jan4.getUTCDay() + 6) % 7) * 86400000;
   }
 
-  function rampColor(v, maxV) {
-    if (!v) return null;
+    function rampColor(v, maxV) {
+    if (v == null) return null;
     var t = Math.log(1 + v) / Math.log(1 + maxV);
     var ramp = ["#edd8cf", "#e0b3a2", "#cf8a70", "#b95f3e", "#8c2c14"];
     var idx = Math.min(ramp.length - 1, Math.floor(t * ramp.length));
@@ -331,6 +329,30 @@
     var byIso = {};
     data.countries.forEach(function (c) { byIso[c.iso3] = c; });
 
+    const end = latestWeek(data);
+    const start = monday(end) - 35 * 86400000;
+    setText("period", "6 weeks through " + end);
+    function intensityFor(country) {
+      const values = country.diseases.flatMap(d => d.weeks)
+        .filter(w => monday(w.week) >= start && w.cases_new != null);
+      return values.length ? values.reduce((sum,w) => sum + Math.max(0,w.cases_new),0) : null;
+    }
+    const picker = el("country");
+    const shapes = {};
+    data.countries.slice().sort((a,b) => a.name.localeCompare(b.name))
+      .forEach(c => picker.add(new Option(c.name, c.iso3)));
+    function choose(iso) {
+      if (!iso) return el("panel-clear").click();
+      if (selected) selected.classList.remove("selected");
+      selected = shapes[iso];
+      if (selected) {
+        selected.classList.add("selected");
+        svg.appendChild(selected);
+      }
+      picker.value = iso;
+      renderDrilldown(byIso[iso], byIso[iso].name);
+    }
+    picker.onchange = () => choose(picker.value);
     var maxV = 1;
     data.countries.forEach(function (c) { maxV = Math.max(maxV, intensityFor(c)); });
 
@@ -356,11 +378,11 @@
       });
       var fill = country ? rampColor(intensity, maxV) : null;
       if (fill) path.style.fill = fill;
-      if (!country) path.style.fill = "#efebe0";
+      if (!fill) path.style.fill = "#d4dcda";
 
       path.addEventListener("mousemove", function (ev) {
         if (!country) { tip.classList.remove("on"); return; }
-        tip.textContent = f.properties.name + " — " + fmt.format(intensity) + " new cases, recent weeks";
+        tip.textContent = f.properties.name + " — " + (intensity == null ? "No reports in this window" : fmt.format(intensity) + " new cases in 6 weeks");
         tip.style.left = (ev.clientX + 14) + "px";
         tip.style.top = (ev.clientY + 10) + "px";
         tip.classList.add("on");
@@ -368,12 +390,12 @@
       path.addEventListener("mouseleave", function () { tip.classList.remove("on"); });
 
       if (country) {
-        path.addEventListener("click", function () {
-          if (selected) selected.classList.remove("selected");
-          selected = path;
-          path.classList.add("selected");
-          renderDrilldown(country, f.properties.name);
-        });
+        shapes[iso] = path;
+        path.onclick = () => {
+          choose(iso);
+          tip.classList.remove("on");
+          if (innerWidth < 900) el("atlas-panel").scrollIntoView();
+        };
       }
       svg.appendChild(path);
     });
@@ -384,9 +406,11 @@
     el("panel-clear").addEventListener("click", function () {
       if (selected) selected.classList.remove("selected");
       selected = null;
+      picker.value = "";
       el("panel-content").classList.add("hidden");
       el("panel-empty").classList.remove("hidden");
     });
+    choose(byIso.GHA ? "GHA" : data.countries[0].iso3);
   }
 
   /* ---------- drilldown ---------- */
@@ -399,6 +423,10 @@
     var tabs = el("disease-tabs");
     tabs.innerHTML = "";
     var diseases = country.diseases.slice().sort(function (a, b) {
+      if (country.iso3 === "GHA") {
+        if (a.disease === "cholera") return -1;
+        if (b.disease === "cholera") return 1;
+      }
       var la = a.weeks[a.weeks.length - 1] || {};
       var lb = b.weeks[b.weeks.length - 1] || {};
       return (lb.cases_cum || 0) - (la.cases_cum || 0);
@@ -407,10 +435,10 @@
       var b = document.createElement("button");
       b.className = "disease-tab" + (i === 0 ? " active" : "");
       b.textContent = d.disease;
-      b.setAttribute("role", "tab");
+      b.setAttribute("aria-pressed", i === 0);
       b.addEventListener("click", function () {
-        tabs.querySelectorAll(".disease-tab").forEach(function (t) { t.classList.remove("active"); });
-        b.classList.add("active");
+        tabs.querySelectorAll(".disease-tab").forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-pressed", false); });
+        b.classList.add("active"); b.setAttribute("aria-pressed", true);
         renderDiseaseDetail(d);
       });
       tabs.appendChild(b);
@@ -419,74 +447,68 @@
   }
 
   function renderDiseaseDetail(d) {
-    var weeks = d.weeks;
-    var last = weeks[weeks.length - 1] || {};
-    setText("p-new", fmt.format(Math.max(0, last.cases_new || 0)));
-    setText("p-cum", fmt.format(last.cases_cum || 0));
-    setText("p-deaths", fmt.format(last.deaths_cum || 0));
-
-    var srcs = [];
-    weeks.slice(-3).forEach(function (w) {
-      (w.sources || []).forEach(function (s) {
-        var label = typeof s === "string" ? s : (s.bulletin || s.file || "");
-        if (label && srcs.indexOf(label) < 0) srcs.push(label);
+    const weeks = d.weeks;
+    const slider = el("scrub"), metric = el("metric"), host = el("detail-chart");
+    slider.max = weeks.length - 1;
+    slider.value = slider.max;
+    slider.disabled = weeks.length === 1;
+    const format = v => v == null ? "—" : fmt.format(v);
+    function draw() {
+      const key = metric.value;
+      const values = weeks.map(w => w[key]);
+      const high = Math.max(1, ...values), low = Math.min(0, ...values);
+      const dates = weeks.map(w => monday(w.week));
+      const x = i => 52 + 318 * (dates[i] - dates[0]) / (dates.at(-1) - dates[0] || 1);
+      const y = v => 128 - 112 * (v - low) / (high - low);
+      const svg = svgEl("svg", {viewBox:"0 0 384 160"});
+      function add(tag, attrs, label) {
+        const node = svgEl(tag, attrs);
+        if (label) node.textContent = label;
+        svg.appendChild(node);
+        return node;
+      }
+      for (const v of [high, Math.round((high+low)/2), low].filter((v,i,a)=>a.indexOf(v)===i)) {
+        add("line",{x1:52,x2:370,y1:y(v),y2:y(v),stroke:"#deded6"});
+        add("text",{x:45,y:y(v)+4,"text-anchor":"end"},format(v));
+      }
+      add("text",{x:52,y:151},weeks[0].week);
+      if (weeks.length > 1) add("text",{x:370,y:151,"text-anchor":"end"},weeks.at(-1).week);
+      values.forEach((v,i) => {
+        if (v == null) return;
+        if (i && values[i-1]!=null && dates[i]-dates[i-1]===604800000)
+          add("line",{x1:x(i-1),x2:x(i),y1:y(values[i-1]),y2:y(v),stroke:"#17685f","stroke-width":2});
+        add("circle",{cx:x(i),cy:y(v),r:2,fill:"#17685f"});
       });
-    });
-    setText("p-sources", srcs.length
-      ? "latest sources: " + srcs.slice(0, 3).join(" · ") + " — WHO AFRO weekly bulletin tables"
-      : "source: WHO AFRO weekly bulletin tables");
-
-    drawDetailChart(weeks);
-  }
-
-  function drawDetailChart(weeks) {
-    var W = 360, H = 190;
-    var m = { t: 14, r: 8, b: 26, l: 40 };
-    var iw = W - m.l - m.r, ih = H - m.t - m.b;
-
-    var maxNew = 1;
-    weeks.forEach(function (w) { maxNew = Math.max(maxNew, Math.max(0, w.cases_new || 0)); });
-
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: "100%" });
-
-    var n = weeks.length;
-    var bw = Math.max(1.5, (iw / n) * 0.72);
-
-    function bx(i) { return m.l + (i + 0.5) * (iw / n) - bw / 2; }
-
-    svg.appendChild(svgEl("line", {
-      x1: m.l, x2: W - m.r, y1: m.t + ih, y2: m.t + ih, stroke: "#1a1610", "stroke-width": 1
-    }));
-
-    var ymax = svgEl("text", {
-      x: m.l - 6, y: m.t + 4, "text-anchor": "end",
-      "font-family": "IBM Plex Mono", "font-size": "9.5", fill: "#8a8172"
-    });
-    ymax.textContent = fmt.format(maxNew);
-    svg.appendChild(ymax);
-
-    weeks.forEach(function (w, i) {
-      var v = Math.max(0, w.cases_new || 0);
-      var h = Math.max(v > 0 ? 1.5 : 0, (v / maxNew) * ih);
-      svg.appendChild(svgEl("rect", {
-        x: bx(i), y: m.t + ih - h, width: bw, height: h,
-        fill: i === n - 1 ? "#b23a1d" : "#c9bfae"
-      }));
-    });
-
-    [0, n - 1].forEach(function (i) {
-      var t = svgEl("text", {
-        x: i === 0 ? m.l : W - m.r, y: H - 8,
-        "text-anchor": i === 0 ? "start" : "end",
-        "font-family": "IBM Plex Mono", "font-size": "9.5", fill: "#8a8172"
-      });
-      t.textContent = weeks[i].week;
-      svg.appendChild(t);
-    });
-
-    var host = el("detail-chart");
-    host.innerHTML = "";
-    host.appendChild(svg);
+      const marker = add("line",{y1:8,y2:132,stroke:"#bd4224","stroke-dasharray":"3 3"});
+      const dot = add("circle",{r:5,fill:"#bd4224",stroke:"white"});
+      function inspect() {
+        const i = +slider.value, w = weeks[i];
+        marker.setAttribute("x1", x(i));
+        marker.setAttribute("x2", x(i));
+        dot.setAttribute("cx",x(i));
+        dot.setAttribute("cy",y(values[i]));
+        dot.style.display = values[i] == null ? "none" : "";
+        setText("week", w.week + " · " + format(values[i]));
+        slider.setAttribute("aria-valuetext", el("week").textContent);
+        host.setAttribute("aria-label", d.disease + " " + metric.selectedOptions[0].text + " " + el("week").textContent);
+        setText("p-new",format(w.cases_new));
+        setText("p-cum",format(w.cases_cum));
+        setText("p-deaths",format(w.deaths_cum));
+        setText("p-sources", (w.sources || []).map(s => typeof s === "string" ? s :
+          s.bulletin + (s.page ? " p. " + s.page : "")).join(" · ") || "Source unavailable");
+      }
+      svg.onpointerdown = e => {
+        const box = svg.getBoundingClientRect();
+        const pos = (e.clientX-box.left)*384/box.width;
+        slider.value = dates.reduce((best,_,i)=>Math.abs(x(i)-pos)<Math.abs(x(best)-pos)?i:best,0);
+        inspect();
+      };
+      slider.oninput = inspect;
+      host.replaceChildren(svg);
+      inspect();
+    }
+    metric.onchange = draw;
+    draw();
   }
 
   /* ---------- 05 wire ---------- */
