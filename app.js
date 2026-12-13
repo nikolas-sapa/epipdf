@@ -33,7 +33,7 @@
   }
 
   Promise.all([
-    loadJSON("data/outbreaks.json?v=grove-1"),
+    loadJSON("data/outbreaks.json?v=grove-2"),
     loadJSON("data/africa.geojson"),
     loadJSON("research-content.json").catch(function () {
       return null;
@@ -216,6 +216,8 @@
 
   const DAY = 86400000;
   const format = (v) => (v == null ? "—" : fmt.format(v));
+  const diseaseDisplay = (name) =>
+    name === "covid-19" ? "COVID-19" : name ? name[0].toUpperCase() + name.slice(1) : "";
   const month = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
   function add(parent, tag, attrs, label) {
     const node = svgEl(tag, attrs);
@@ -287,16 +289,23 @@
     const end = latestWeek(data);
     const start = monday(end) - 35 * DAY;
     setText("period", "6 weeks through W" + end.slice(-2) + ", " + end.slice(0, 4));
-    const totals = {},
-      shapes = {},
+    const shapes = {},
+      outlines = {},
       buttons = {},
       centers = {};
-    for (const c of countries) {
-      const counts = c.diseases
+    let activeDisease = null;
+    for (const c of countries) picker.add(new Option(c.name, c.iso3));
+    function addedInWindow(iso, diseaseName) {
+      const c = byIso[iso];
+      if (!c) return null;
+      const series = diseaseName ? c.diseases.filter((d) => d.disease === diseaseName) : c.diseases;
+      const counts = series
         .flatMap((d) => d.weeks)
         .filter((w) => monday(w.week) >= start && w.cases_new != null);
-      totals[c.iso3] = counts.length ? counts.reduce((sum, w) => sum + Math.max(0, w.cases_new), 0) : null;
-      picker.add(new Option(c.name, c.iso3));
+      return counts.length ? counts.reduce((sum, w) => sum + Math.max(0, w.cases_new), 0) : null;
+    }
+    function bandFor(n) {
+      return n == null ? 5 : n === 0 ? 0 : n < 100 ? 1 : n < 500 ? 2 : n < 1000 ? 3 : 4;
     }
     const region = svgEl("svg", { width: "100%", height: "100%" });
     const world = add(region, "g"),
@@ -322,16 +331,18 @@
       offset = [0, 0],
       drag;
     function shape(iso, path) {
-      const c = byIso[iso],
-        n = totals[iso];
-      const band = n == null ? 5 : n === 0 ? 0 : n < 100 ? 1 : n < 500 ? 2 : n < 1000 ? 3 : 4;
-      path.setAttribute("class", "country-shape band" + band);
+      const c = byIso[iso];
+      outlines[iso] = path;
+      path.setAttribute("class", "country-shape band" + bandFor(addedInWindow(iso, activeDisease)));
       if (!c) return;
       shapes[iso] = path;
       path.classList.add("has-data");
       path.onpointermove = (e) => {
         if (drag || e.pointerType === "touch") return;
-        tip.textContent = c.name + " · " + (n == null ? "No values" : format(n) + " cases added");
+        const n = addedInWindow(iso, activeDisease);
+        const scope = activeDisease ? diseaseDisplay(activeDisease) + " · " : "";
+        tip.textContent =
+          c.name + " · " + scope + (n == null ? "No reported increase" : format(n) + " cases added");
         tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + "px";
         tip.style.top = Math.min(innerHeight - tip.offsetHeight - 8, e.clientY + 12) + "px";
         tip.classList.add("on");
@@ -388,7 +399,7 @@
       add(
         labels,
         "text",
-        { x, y, fill: totals[iso] >= 500 ? "white" : "#193f33", "data-code": iso },
+        { x, y, fill: (addedInWindow(iso, activeDisease) || 0) >= 500 ? "white" : "#193f33", "data-code": iso },
         byIso[iso].name,
       );
     }
@@ -519,19 +530,44 @@
       if (selected) setZoom(zoom, false);
     }).observe(host);
     const ranking = el("ranking");
-    const largestTotal = Math.max(1, ...Object.values(totals));
-    for (const c of [...countries].sort((a, b) => (totals[b.iso3] ?? -1) - (totals[a.iso3] ?? -1))) {
-      const row = document.createElement("button");
-      row.innerHTML = '<img alt="" width="21" height="16"><span></span><i aria-hidden="true"></i><b></b>';
-      row.children[2].style.setProperty("--share", (totals[c.iso3] ?? 0) / largestTotal);
-      if (totals[c.iso3] == null) row.children[2].style.visibility = "hidden";
-      row.firstChild.src = "flags/" + c.iso3 + ".svg";
-      row.children[1].textContent = c.name;
-      row.lastChild.textContent = totals[c.iso3] == null ? "No data" : format(totals[c.iso3]);
-      row.onclick = () => choose(c.iso3, true);
-      buttons[c.iso3] = row;
-      ranking.append(row);
+    function renderRanking() {
+      ranking.replaceChildren();
+      const totals = Object.fromEntries(countries.map((c) => [c.iso3, addedInWindow(c.iso3, activeDisease)]));
+      const largestTotal = Math.max(1, ...Object.values(totals).filter((n) => n != null));
+      for (const c of [...countries].sort((a, b) => (totals[b.iso3] ?? -1) - (totals[a.iso3] ?? -1))) {
+        const row = document.createElement("button");
+        row.innerHTML = '<img alt="" width="21" height="16"><span></span><i aria-hidden="true"></i><b></b>';
+        row.children[2].style.setProperty("--share", (totals[c.iso3] ?? 0) / largestTotal);
+        if (totals[c.iso3] == null) row.children[2].style.visibility = "hidden";
+        row.firstChild.src = "flags/" + c.iso3 + ".svg";
+        row.children[1].textContent = c.name;
+        row.lastChild.textContent = totals[c.iso3] == null ? "No data" : format(totals[c.iso3]);
+        row.setAttribute("aria-pressed", c.iso3 === selected ? "true" : "false");
+        row.onclick = () => choose(c.iso3, true);
+        buttons[c.iso3] = row;
+        ranking.append(row);
+      }
     }
+    function paintMap(diseaseName) {
+      activeDisease = diseaseName || null;
+      for (const [iso, path] of Object.entries(outlines)) {
+        path.classList.remove("band0", "band1", "band2", "band3", "band4", "band5");
+        path.classList.add("band" + bandFor(addedInWindow(iso, activeDisease)));
+        path.classList.toggle("selected", iso === selected);
+      }
+      for (const label of countryNames) {
+        const n = addedInWindow(label.dataset.code, activeDisease);
+        label.setAttribute("fill", n != null && n >= 500 ? "white" : "#193f33");
+      }
+      const label = activeDisease ? diseaseDisplay(activeDisease) : "All diseases";
+      setText("map-disease", "· " + label);
+      host.setAttribute(
+        "aria-label",
+        label + " cases added in the six weeks through " + end + ". The list and country selector provide keyboard access.",
+      );
+      renderRanking();
+    }
+    paintMap(null);
     function mode(list) {
       ranking.inert = !list;
       el("map-view").inert = list;
@@ -574,13 +610,7 @@
         (a, b) => (b.weeks.at(-1).cases_cum || 0) - (a.weeks.at(-1).cases_cum || 0),
       );
       disease.replaceChildren();
-      for (const d of series)
-        disease.add(
-          new Option(
-            d.disease === "covid-19" ? "COVID-19" : d.disease[0].toUpperCase() + d.disease.slice(1),
-            d.disease,
-          ),
-        );
+      for (const d of series) disease.add(new Option(diseaseDisplay(d.disease), d.disease));
       // Preserve a comparable disease across countries when the series exists.
       if (eventName || oldDisease) disease.value = eventName || oldDisease;
       if (!disease.value) disease.selectedIndex = 0;
@@ -589,8 +619,12 @@
         setText("disease-label", disease.selectedOptions[0].text);
         renderDiseaseDetail(c, series[disease.selectedIndex], index);
       }
-      disease.onchange = () => update();
+      disease.onchange = () => {
+        update();
+        paintMap(disease.value);
+      };
       update(week);
+      paintMap(disease.value);
       if (scroll && innerWidth < 900) {
         el("atlas-panel").scrollIntoView();
         picker.focus({ preventScroll: true });
