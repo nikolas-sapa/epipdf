@@ -1,18 +1,49 @@
-# EpiPDF
+<p align="center">
+  <img src="web/mark.svg" width="72" height="72" alt="EpiPDF logo" />
+</p>
+
+<h1 align="center">EpiPDF</h1>
+
+<p align="center"><strong>Africa's outbreak record, rebuilt from PDF tables — with every number traceable to its bulletin row.</strong></p>
+
+<p align="center">
+  <a href="https://nikolas-sapa.github.io/epipdf/"><img alt="Live atlas" src="https://img.shields.io/badge/live-atlas-9c3d1f?style=flat-square" /></a>
+  <img alt="Bulletins" src="https://img.shields.io/badge/WHO%20AFRO%20bulletins-110-1a1917?style=flat-square" />
+  <img alt="Series" src="https://img.shields.io/badge/country%E2%80%93disease%20series-265-1a1917?style=flat-square" />
+  <img alt="Arithmetic pass" src="https://img.shields.io/badge/arithmetic%20pass-95.9%25-1a1917?style=flat-square" />
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/nikolas-sapa/epipdf?style=flat-square&color=6b665e" /></a>
+</p>
+
+<p align="center">
+  <a href="https://nikolas-sapa.github.io/epipdf/">Explore the live atlas</a> ·
+  <a href="https://nikolas-sapa.github.io/epipdf/data/outbreaks.json">Dataset JSON</a> ·
+  <a href="https://nikolas-sapa.github.io/epipdf/data/audit.json">Audit JSON</a> ·
+  <a href="data/schema.md">Data contract</a>
+</p>
 
 WHO AFRO's weekly outbreak bulletins are the authoritative public record of outbreaks in the African Region, but that record is published as PDF tables. We found no public, verified, machine-readable, longitudinal, cross-disease dataset of those bulletins. EpiPDF reconstructs the record and publishes the extraction audit next to the data.
 
-[Explore the live atlas](https://nikolas-sapa.github.io/epipdf/) · [Dataset JSON](https://nikolas-sapa.github.io/epipdf/data/outbreaks.json) · [Audit JSON](https://nikolas-sapa.github.io/epipdf/data/audit.json) · [Data contract](data/schema.md)
-
 Built for the Blind Spot Hackathon 2026, theme: *After the headlines*.
+
+![Africa outbreak atlas — DR Congo cholera, one bar per bulletin, with a time-lapse control above the map](docs/screenshots/atlas-overview.png)
+
+## What you can do with it
+
+| | |
+| --- | --- |
+| **Replay 2024–26** | Press *Play* above the map to watch every bulletin week accumulate. Country labels show the running case count, so outbreaks visibly spread instead of colours flickering. |
+| **Read any country at a glance** | Each bar is the new cases one bulletin reported, with a plain-English summary: how many bulletins reported cases, the total, and the largest single update. |
+| **Jump anywhere with ⌘K** | Type “kenya cholera” or “mpox” to open any of the 265 country–disease series, ranked by reported cases. |
+| **Share the exact view** | The address bar tracks the country and disease (`?country=KEN&disease=cholera`); *Share* copies a link that reopens the same chart. |
+| **Trace every number** | Every point names its source bulletin and page, links to the WHO record, and opens the extracted row. CSV export includes both the site's counts and the pipeline's raw deltas. |
+| **See the audit, not a promise** | The verification ledger publishes arithmetic checks, parser disagreement, exclusions, manual checks and the live WHO cross-check, including the checks that failed. |
 
 ## See it
 
 | | |
 |---|---|
-| ![Africa outbreak atlas — disease-aware choropleth with per-country drilldown](docs/screenshots/atlas-overview.png) | ![Ghana cholera reconstruction — 24 cases in Ada to the 7,098-case plateau](docs/screenshots/ghana-cholera.png) |
-| ![Verification ledger — every audit result published, including what was excluded](docs/screenshots/verification-ledger.png) | ![Source artifact — the bulletin row is the unit of evidence](docs/screenshots/bulletin-provenance.png) |
-
+| ![Ghana cholera — 24 cases in Ada to the 7,098-case plateau, every milestone linked to its bulletin](docs/screenshots/ghana-cholera.png) | ![Verification ledger — 95.9% arithmetic pass, 56.75% parser agreement, 1 of 3 live WHO matches, all published](docs/screenshots/verification-ledger.png) |
+| ![Ebola in week 41, 2026 — DR Congo's 8,978-case outbreak and Kenya's single imported case, as printed](docs/screenshots/ebola-evidence.png) | ![The bulletin row is the unit of evidence — printed row above, structured fields below](docs/screenshots/bulletin-provenance.png) |
 
 ## Snapshot
 
@@ -26,9 +57,14 @@ Current generated dataset: 13 December 2026. Numbers below are read from `data/o
 | Rows excluded before publication | 268 | Rows with error-severity arithmetic violations. Warning rows remain disclosed in the audit. |
 | Independent parser agreement | 56.75% | Share of comparable core field values that match among rows paired by two extraction implementations. This is not accuracy. |
 | Manual reference checks | 5 of 5 passed | Narrow presence and range checks. They do not verify every published value. |
+| Live WHO cross-check | 1 of 3 matched | Cholera country-year totals against WHO's global cholera dashboard. Central African Republic matched; Congo and Cameroon did not within 2%. |
 | Reporting silences detected | 416 | Possible closures or temporary reporting gaps, subject to the coverage rules in the audit. |
 
 A row-level arithmetic pass means the row did not trigger an arithmetic violation. It does not prove the extraction matches the PDF. The denominator includes 1,055 rows with no numeric cells; those rows pass because no numeric comparison is available.
+
+### How the site counts new cases
+
+Bulletins print a running total. Sometimes a misread row or a second event makes that total dip for a report or two before it returns. Counting every rise would count the same cases twice: South Sudan cholera would read 279,776 instead of 109,907. The atlas counts a new case only when the running total rises above its highest earlier value. A drop starts a new count only if the next reports stay low too, as when a new year or a new outbreak begins. The pipeline's raw deltas remain in `outbreaks.json` and in every CSV export.
 
 ## Proof: Ghana cholera, week by week
 

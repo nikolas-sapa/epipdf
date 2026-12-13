@@ -5,7 +5,7 @@
 
 - 111 WHO AFRO weekly bulletins downloaded (2024 complete, 2025 w4-37, 2026 w1-41)
 - 11,209 event rows extracted → 46 countries, 227 disease time-series
-- Verification engine: 22,962 cells audited, 84.7% arithmetic pass rate, 358 error rows excluded, dual-pass parser agreement 55.8%, ground-truth checks 5/5 manual pass (Ghana validated at exactly 7,098 cases/51 deaths)
+- Verification engine (current audit): 27,138 cells audited, 95.9% row-level arithmetic pass (11,590 of 12,082), 268 error rows excluded, dual-pass parser agreement 56.75%, manual reference checks 5 of 5, live WHO cholera cross-check 1 of 3 (Ghana validated at exactly 7,098 cases/51 deaths)
 - Feed now shows REAL notifications: Kenya cholera W39, Ghana yellow fever W38, Lesotho measles W40...
 - Ebola dataset presence: Kenya border-crossing case + DRC active outbreak (hand-verified rows, documented in data/supplemental_rows.json)
 
