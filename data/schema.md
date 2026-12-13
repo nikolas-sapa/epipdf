@@ -24,7 +24,7 @@
   ]
 }
 ```
-- `week` = ISO week string. `cases_cum` = cumulative as printed in bulletin; `cases_new` = derived (this week minus last).
+- `week` = ISO week string. `cases_cum` = cumulative as printed in bulletin; `cases_new` = derived increase since the previous available report. The first retained report is a baseline, so `cases_new` and `deaths_new` are `null` there rather than restating the cumulative total as new.
 - Every cell with numbers carries `sources` with bulletin id + page.
 - Feed types: `new_event` | `resurgence` | `silence` (stopped reporting) | `surge`.
 - Diseases lowercase: cholera, mpox, measles, dengue, lassa fever, meningitis, marburg, polio, yellow fever.

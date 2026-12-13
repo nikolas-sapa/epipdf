@@ -39,6 +39,7 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(data["meta"]["ledger"]["rows_excluded"], 2)
             weeks = data["countries"][0]["diseases"][0]["weeks"]
             self.assertEqual([w["cases_cum"] for w in weeks], [10, 12, 17])
+            self.assertIsNone(weeks[0]["cases_new"])
             self.assertEqual(weeks[-1]["cases_new"], 5)
 
     def test_published_series_match_retained_rows(self):
@@ -69,5 +70,8 @@ class PublicationTests(unittest.TestCase):
                     for key in ("cases", "deaths"):
                         total = w[key + "_cum"]
                         if total is not None:
-                            self.assertEqual(w[key + "_new"], max(0, total - previous.get(key, 0)))
+                            if key in previous:
+                                self.assertEqual(w[key + "_new"], max(0, total - previous[key]))
+                            else:
+                                self.assertIsNone(w[key + "_new"])
                             previous[key] = total

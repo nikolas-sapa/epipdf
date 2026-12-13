@@ -135,9 +135,10 @@ def main():
         out_weeks = []
         for w in ordered:
             cum = w["cases_cum"]
-            new = None if cum is None else (cum if prev_cases is None else max(0, cum - prev_cases))
+            # The first retained cumulative value is a baseline snapshot, not a weekly increment.
+            new = None if cum is None or prev_cases is None else max(0, cum - prev_cases)
             dcum = w["deaths_cum"]
-            dnew = None if dcum is None else (dcum if prev_deaths is None else max(0, dcum - (prev_deaths or 0)))
+            dnew = None if dcum is None or prev_deaths is None else max(0, dcum - prev_deaths)
             out_weeks.append({
                 "week": w["week"], "cases_new": new, "cases_cum": cum,
                 "deaths_new": dnew, "deaths_cum": dcum, "sources": w["sources"],

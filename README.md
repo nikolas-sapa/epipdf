@@ -12,7 +12,7 @@ EpiPDF reconstructs outbreak histories from WHO Africa’s weekly PDF bulletins.
 - 268 distinct rows with arithmetic errors excluded before assembling the series. Other warnings can remain.
 - The parsers agree on 56.75% of comparable fields. The five manual reference checks cover ranges and presence. The live WHO comparison was skipped.
 
-“Cases added” includes the first reported total and positive changes since the previous available report. Earlier infections can appear in a later bulletin. Gaps are left open. Check the [audit](web/data/audit.json) and original reports before drawing conclusions.
+First reported totals are baselines, not new cases. “Cases added” is the positive change since the previous available report. Earlier infections can appear in a later bulletin. Missing weeks are never interpolated. Check the [audit](web/data/audit.json) and original reports before drawing conclusions.
 
 Built for the Blind Spot Hackathon 2026 · *After the headlines*.
 
