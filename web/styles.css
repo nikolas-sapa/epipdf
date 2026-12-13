@@ -2600,3 +2600,5 @@ dialog[open]::backdrop {
     gap: 9px;
   }
 }
+
+.chart-summary { margin: 4px 0 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }

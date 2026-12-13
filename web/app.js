@@ -25,6 +25,42 @@
 
   /* ---------- data ---------- */
 
+  /* New cases per report, robust to parser glitches: count only rises above the
+     highest running total so far; a big drop starts a new count only if the next
+     reports stay low too (a new year or outbreak), otherwise it is ignored. */
+  function robustAdded(weeks, key) {
+    const vals = weeks.map((w) => w[key]);
+    const out = vals.map(() => null);
+    let top = null;
+    vals.forEach((v, i) => {
+      if (v == null) return;
+      if (top == null) return void (top = v);
+      if (v >= top) {
+        out[i] = v - top;
+        top = v;
+        return;
+      }
+      const next = vals.slice(i + 1, i + 4).filter((x) => x != null);
+      if (v < top * 0.5 && next.length && next.every((x) => x < top * 0.5)) {
+        out[i] = v;
+        top = v;
+      } else out[i] = 0;
+    });
+    return out;
+  }
+
+  function recomputeAdded(data) {
+    for (const c of data.countries)
+      for (const d of c.diseases) {
+        const cases = robustAdded(d.weeks, "cases_cum");
+        const deaths = robustAdded(d.weeks, "deaths_cum");
+        d.weeks.forEach((w, i) => {
+          w.cases_new = cases[i];
+          w.deaths_new = deaths[i];
+        });
+      }
+  }
+
   function loadJSON(url) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error(url + " " + r.status);
@@ -43,6 +79,7 @@
       var data = res[0],
         geo = res[1],
         research = res[2];
+      recomputeAdded(data);
       navigation();
       renderLedeStats(data);
       renderLedger(data);
@@ -684,7 +721,7 @@
     choose(byIso.GHA ? "GHA" : countries[0].iso3, false, "cholera");
     return (iso, name, index) => {
       mode(false);
-      el("metric").value = "cases_cum";
+      el("metric").value = "cases_new";
       choose(iso, false, name, index);
       (innerWidth < 900 ? el("atlas-panel") : el("atlas")).scrollIntoView();
       picker.focus({ preventScroll: true });
@@ -801,9 +838,18 @@
         carry("M" + [x0, y0] + " L" + [xAt(domainEnd), y0]);
       }
     }
+    if (!cumulative && !story) {
+      const spanWeeks = Math.max(1, (domainEnd - dates[0]) / (7 * DAY));
+      const bw = Math.max(5, Math.min(18, ((right - left) / spanWeeks) * 0.8));
+      values.forEach((v, i) => {
+        if (v == null || v <= 0) return;
+        add(svg, "rect", { x: x(i) - bw / 2, y: y(v), width: bw, height: Math.max(1, y(0) - y(v)), fill: color, rx: 1 });
+      });
+    }
     // Split areas at gaps as well as missing numeric fields.
     let segment = [];
     values.forEach((v, i) => {
+      if (!cumulative && !story) return;
       if (v == null) return;
       segment.push([x(i), y(v)]);
       if (values[i + 1] != null && dates[i + 1] - dates[i] === 7 * DAY) return;
@@ -1028,7 +1074,7 @@
               : "Only one report is available for this series."
             : key.endsWith("_cum")
               ? "Drag to inspect reports. Dashed flat sections carry forward the last total when no new report is available."
-              : "Drag to inspect reports. Missing weeks stay blank; increases are never interpolated.";
+              : "Drag the slider to see each bulletin. Weeks with no bar had no new cases or no report.";
         rail.style.setProperty(
           "--progress",
           weeks.length === 1 ? "50%" : (100 * i) / (weeks.length - 1) + "%",
@@ -1064,6 +1110,18 @@
       inspect(+slider.value, animate);
     }
     metric.onchange = () => draw();
+    const sum = el("chart-summary");
+    if (sum) {
+      const reported = weeks.filter((w) => (w.cases_new || 0) > 0);
+      const added = reported.reduce((t, w) => t + w.cases_new, 0);
+      const biggest = reported.reduce((b, w) => (!b || w.cases_new > b.cases_new ? w : b), null);
+      const wk = (w) => "week " + Number(w.week.slice(-2)) + " of " + w.week.slice(0, 4);
+      sum.textContent = !reported.length
+        ? "No new cases were reported in this series."
+        : "Each bar is the new cases one bulletin reported. " + format(reported.length) + " of " +
+          format(weeks.length) + " bulletins reported new cases, " + format(added) +
+          " in total. Biggest update: " + format(biggest.cases_new) + " cases in " + wk(biggest) + ".";
+    }
     chartObserver?.disconnect();
     chartObserver = new ResizeObserver(() => {
       if (width !== host.clientWidth || height !== host.clientHeight) draw(false);
