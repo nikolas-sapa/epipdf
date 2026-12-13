@@ -854,3 +854,7 @@ select{display:block;max-width:100%;padding:10px 12px;border:1px solid #acbcb6;c
 .ledger-table{table-layout:fixed;width:100%}
 .ledger-table td,.ledger-table th{overflow-wrap:anywhere;white-space:normal;padding:8px 4px}
 }
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px;margin:24px 0}
+.guides article{border-top:2px solid var(--accent);padding:14px;background:white}
+.guides h3,.guides p{margin:0 0 6px}
+.guides p{font-size:14px;color:var(--ink-soft)}
