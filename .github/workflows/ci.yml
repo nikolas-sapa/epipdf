@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pipeline unit tests
+        run: python3 -m unittest pipeline.test_build_data pipeline.test_verify -v
+      - name: JavaScript syntax check
+        run: node --check web/app.js
+      - name: Build dataset and verify Ghana regression
+        run: |
+          python3 pipeline/build_data.py
+          python3 - <<'PYEOF'
+          import json, sys
+          d = json.load(open("web/data/outbreaks.json"))
+          gha = [c for c in d["countries"] if c["iso3"] == "GHA"][0]
+          chol = [x for x in gha["diseases"] if x["disease"] == "cholera"][0]
+          peak = max(w["cases_cum"] or 0 for w in chol["weeks"])
+          deaths = max(w["deaths_cum"] or 0 for w in chol["weeks"])
+          assert peak == 7098 and deaths == 51, f"Ghana regression FAILED: {peak}/{deaths}"
+          cod = [c for c in d["countries"] if c["iso3"] == "COD"][0]
+          assert any(x["disease"] == "ebola" for x in cod["diseases"]), "Ebola regression FAILED: no ebola series for COD"
+          print(f"Ghana regression OK: {peak}/{deaths}; Ebola series present for COD")
+          PYEOF
+      - name: Dataset copies are byte-identical
+        run: cmp data/outbreaks.json web/data/outbreaks.json
