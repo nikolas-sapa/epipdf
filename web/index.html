@@ -8,14 +8,16 @@
       name="description"
       content="Explore outbreak reports from WHO Africa weekly bulletins, trace the source of each series and inspect the extraction audit."
     />
-    <link rel="icon" href="mark.svg" />
+    <link rel="icon" href="mark.svg?v=grove-1" />
     <link rel="preload" as="font" href="fonts/inter.woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=atlas-2" />
+    <link rel="stylesheet" href="styles.css?v=grove-1" />
   </head>
   <body>
     <header class="masthead">
       <div class="top">
-        <a href="#atlas" class="brand"><img src="mark.svg" width="35" height="35" alt="" />EpiPDF</a>
+        <a href="#atlas" class="brand"
+          ><img src="mark.svg?v=grove-1" width="35" height="35" alt="" />EpiPDF</a
+        >
         <nav id="nav" aria-label="Sections">
           <a href="#atlas" aria-current="location">Atlas</a><a href="#ghana">Ghana story</a>
           <a href="#ledger">Verification</a><a href="#wire">Updates</a> <a href="#method">Method</a
@@ -63,7 +65,7 @@
             <div class="card atlas-map-wrap">
               <div class="map-caption">
                 <div>
-                  <h2>New cases reported</h2>
+                  <h2>Cases added</h2>
                   <div class="period">
                     <svg class="icon" aria-hidden="true"><use href="icons.svg#calendar-days" /></svg>
                     <span id="period"></span>
@@ -78,37 +80,39 @@
                   </button>
                 </div>
               </div>
-              <div id="map-view">
-                <div class="map-stage">
-                  <div
-                    id="atlas-map"
-                    role="img"
-                    aria-label="New cases reported across diseases. The list and country selector provide keyboard access."
-                  ></div>
-                  <div class="north" aria-hidden="true">
-                    N<svg viewBox="0 0 20 24">
-                      <path fill="currentColor" d="M10 1 2 22l8-5z" />
-                      <path fill="#9babbd" d="M10 1v16l8 5z" />
-                    </svg>
+              <div class="region-body">
+                <div id="map-view">
+                  <div class="map-stage">
+                    <div
+                      id="atlas-map"
+                      role="img"
+                      aria-label="Cases added across diseases. The list and country selector provide keyboard access."
+                    ></div>
+                    <div class="north" aria-hidden="true">
+                      N<svg viewBox="0 0 20 24">
+                        <path fill="currentColor" d="M10 1 2 22l8-5z" />
+                        <path fill="#9bb4a9" d="M10 1v16l8 5z" />
+                      </svg>
+                    </div>
+                    <div class="zoom">
+                      <button id="zoom-in" aria-label="Zoom in">
+                        <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
+                      </button>
+                      <button id="zoom-out" aria-label="Zoom out">
+                        <svg class="icon" aria-hidden="true"><use href="icons.svg#minus" /></svg>
+                      </button>
+                      <button id="reset" aria-label="Reset map">
+                        <svg class="icon" aria-hidden="true"><use href="icons.svg#scan" /></svg>
+                      </button>
+                    </div>
                   </div>
-                  <div class="zoom">
-                    <button id="zoom-in" aria-label="Zoom in">
-                      <svg class="icon" aria-hidden="true"><use href="icons.svg#plus" /></svg>
-                    </button>
-                    <button id="zoom-out" aria-label="Zoom out">
-                      <svg class="icon" aria-hidden="true"><use href="icons.svg#minus" /></svg>
-                    </button>
-                    <button id="reset" aria-label="Reset map">
-                      <svg class="icon" aria-hidden="true"><use href="icons.svg#scan" /></svg>
-                    </button>
+                  <div class="legend">
+                    <span><i></i>0</span><span><i></i>1–99</span><span><i></i>100–499</span
+                    ><span><i></i>500–999</span><span><i></i>1k+</span><span><i></i>No data</span>
                   </div>
                 </div>
-                <div class="legend">
-                  <span><i></i>0</span><span><i></i>1–99</span><span><i></i>100–499</span
-                  ><span><i></i>500–999</span><span><i></i>1k+</span><span><i></i>No data</span>
-                </div>
+                <div id="ranking" inert aria-label="Countries by cases added"></div>
               </div>
-              <div id="ranking" hidden aria-label="Countries by reported new cases"></div>
             </div>
             <aside class="card atlas-panel" id="atlas-panel" aria-label="Country and disease history">
               <div class="panel-head">
@@ -144,7 +148,7 @@
                   <dd id="p-cum">—</dd>
                 </div>
                 <div>
-                  <dt>New cases</dt>
+                  <dt>Cases added</dt>
                   <dd id="p-new">—</dd>
                 </div>
                 <div>
@@ -158,9 +162,9 @@
                   ><svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-down" /></svg>
                   <select id="metric" aria-label="Chart metric">
                     <option value="cases_cum">Total cases</option>
-                    <option value="cases_new">New cases</option>
+                    <option value="cases_new">Cases added</option>
                     <option value="deaths_cum">Total deaths</option>
-                    <option value="deaths_new">New deaths</option>
+                    <option value="deaths_new">Deaths added</option>
                   </select>
                 </label>
                 <button id="export" aria-label="Download series as CSV">
@@ -168,7 +172,10 @@
                 </button>
               </div>
               <div id="detail-chart" role="img" aria-label="Weekly series"></div>
-              <input id="scrub" type="range" aria-label="Inspect report week" min="0" value="0" />
+              <div class="timeline">
+                <input id="scrub" type="range" aria-label="Inspect report week" min="0" value="0" />
+                <div class="rail" aria-hidden="true"><i></i></div>
+              </div>
               <p class="chart-help">Drag to inspect reports. Breaks mark missing weeks.</p>
               <div class="source-box">
                 <svg class="icon" aria-hidden="true"><use href="icons.svg#file-text" /></svg>
@@ -182,8 +189,8 @@
           <div class="context">
             <svg class="icon" aria-hidden="true"><use href="icons.svg#info" /></svg>
             <span
-              >The map sums reported increases across diseases, including first reports. The chart shows one
-              disease’s full history.</span
+              >The map sums first reports and later increases across diseases. These can include earlier
+              infections. The chart follows one disease.</span
             >
           </div>
         </div>
@@ -198,12 +205,12 @@
               </div>
               <h2>After the headlines</h2>
               <p>
-                Ghana’s cholera record starts with 24 suspected cases. In early 2025 the reported total jumped
-                from 475 to 5,293 in a week. That jump can include earlier infections.
+                The first available report lists <strong id="ghana-first"></strong> cholera cases in Ghana.
+                <span id="ghana-change"></span> A jump in the reported total can include earlier infections.
               </p>
               <p>
                 The record peaked at <strong id="ghana-peak-cases"></strong> cases and
-                <strong id="ghana-peak-deaths"></strong> deaths. A later bulletin revised the case count down.
+                <strong id="ghana-peak-deaths"></strong> deaths. <span id="ghana-latest"></span>
                 Select a milestone to inspect its source.
               </p>
               <button class="btn" id="open-ghana">
@@ -310,10 +317,10 @@
                 >
               </div>
               <div class="silence-block" id="silence-block">
-                <h3 class="aside-title">Detected reporting silences</h3>
+                <h3 class="aside-title">Reporting gaps</h3>
                 <p class="aside-copy">
-                  The audit flags gaps in reported series for review. Missing reports do not establish whether
-                  transmission continued or stopped.
+                  Some events reappear after a gap. Others may have closed. Missing reports alone cannot tell
+                  us when transmission stopped.
                 </p>
                 <p class="silence-count mono" id="silence-count">—</p>
               </div>
@@ -327,10 +334,10 @@
           <div class="section-label">
             <span class="section-num">03</span><span class="section-name">Bulletin updates</span>
           </div>
-          <h2 class="section-title">Recent notifications</h2>
+          <h2 class="section-title">Bulletin highlights</h2>
           <p class="section-intro">
-            Notifications detected in the available bulletins. Reporting gaps and incomplete source coverage
-            can affect this list.
+            The dates below identify the bulletin week. Notification dates and the first onset of illness can
+            be earlier.
           </p>
           <div class="guides">
             <article>
@@ -417,8 +424,8 @@
       </table>
       <p id="change"></p>
       <p class="reading-note">
-        “New” counts include the first reported total and subsequent increases. They can include earlier
-        infections. Decreases appear as zero new cases in the chart. A missing report leaves a gap.
+        “Cases added” counts the first reported total and later increases. These can include earlier
+        infections. A decrease counts as zero additions. Gaps mark weeks with no value in this series.
       </p>
       <div class="report-links">
         <a id="extraction" class="btn" target="_blank" rel="noopener"
@@ -449,6 +456,6 @@
       </div>
     </footer>
 
-    <script src="app.js?v=atlas-2" defer></script>
+    <script src="app.js?v=grove-1" defer></script>
   </body>
 </html>
