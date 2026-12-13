@@ -2835,3 +2835,27 @@ a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
   .hero-facts { grid-template-columns: repeat(2, 1fr); }
   .hero-btn.ghost { display: none; }
 }
+
+/* Compact hero: pitch + map on the first screen */
+.hero-inner { grid-template-columns: 1.6fr 1fr !important; padding: clamp(28px, 4vw, 52px) 0 clamp(20px, 3vw, 32px) !important; align-items: end !important; }
+.hero h1 { font-size: clamp(34px, 3.6vw, 52px) !important; }
+.hero-kicker { margin-bottom: 14px !important; }
+.hero-lede { margin-top: 16px !important; font-size: 16px !important; }
+.hero-actions { margin-top: 22px !important; }
+.hero-btn { height: 40px !important; }
+.hero { border-bottom: 0 !important; }
+.hero-note {
+  display: grid; gap: 12px; padding: 16px 18px; text-decoration: none; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-top: 1px solid var(--ink);
+}
+.hero-note:hover { border-color: var(--line-strong); }
+.hero-note img { width: 100%; border: 1px solid var(--line); }
+.hero-note span { font-family: var(--serif); font-size: 16px; line-height: 1.45; }
+.hero-note b { font-weight: 600; }
+.atlas-title { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.01em; margin: 0; }
+#atlas .intro { padding-top: 8px; }
+@media (max-width: 899px) { .hero-inner { grid-template-columns: 1fr !important; } }
+/* The hero carries the pitch; go straight from it to the map */
+#atlas .intro { display: none; }
+#atlas { padding-top: 0 !important; }
+.hero-inner { padding-bottom: 24px !important; }
