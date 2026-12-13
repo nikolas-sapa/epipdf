@@ -170,16 +170,17 @@
                   ><i></i><span id="metric-label">Total cases</span
                   ><svg class="icon" aria-hidden="true"><use href="icons.svg#chevron-down" /></svg>
                   <select id="metric" aria-label="Chart metric">
-                    <option value="cases_cum">Total cases</option>
-                    <option value="cases_new">Cases added</option>
-                    <option value="deaths_cum">Total deaths</option>
-                    <option value="deaths_new">Deaths added</option>
+                    <option value="cases_new">New cases per report</option>
+                    <option value="cases_cum">Running total</option>
+                    <option value="deaths_cum">Running deaths total</option>
+                    <option value="deaths_new">New deaths per report</option>
                   </select>
                 </label>
                 <button id="export" aria-label="Download series as CSV">
                   <svg class="icon" aria-hidden="true"><use href="icons.svg#download" /></svg> CSV
                 </button>
               </div>
+              <p id="chart-summary" class="chart-summary"></p>
               <div id="detail-chart" role="img" aria-label="Weekly series"></div>
               <div class="timeline">
                 <input id="scrub" type="range" aria-label="Inspect report week" min="0" value="0" />
