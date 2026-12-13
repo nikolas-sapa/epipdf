@@ -1074,7 +1074,8 @@
     setText("ghana-peak-deaths", format(Math.max(...weeks.map((w) => w.deaths_cum))));
     setText("ghana-weeks-n", weeks.length + " reports");
     const host = el("ghana-chart");
-    new ResizeObserver(() => plot(host, weeks, "cases_cum", true).select(peak)).observe(host);
+    const end = latestWeek(data);
+    new ResizeObserver(() => plot(host, weeks, "cases_cum", true, false, end).select(peak)).observe(host);
     el("open-ghana").onclick = () => open("GHA", "cholera");
     for (const [name, i] of [
       ["First", 0],
