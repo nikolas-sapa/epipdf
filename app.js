@@ -33,7 +33,7 @@
   }
 
   Promise.all([
-    loadJSON("data/outbreaks.json"),
+    loadJSON("data/outbreaks.json?v=grove-1"),
     loadJSON("data/africa.geojson"),
     loadJSON("research-content.json").catch(function () {
       return null;
@@ -131,8 +131,7 @@
 
     var sc = el("silence-count");
     if (sc && L.silences != null) {
-      sc.innerHTML =
-        fmt.format(L.silences) + "<small>country-event pairs that stopped appearing while active</small>";
+      sc.innerHTML = fmt.format(L.silences) + "<small>gaps or possible closures flagged for review</small>";
     }
   }
 
@@ -225,6 +224,24 @@
     return node;
   }
 
+  // Keep data changes synchronous. Only motion is interruptible.
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const ease = "cubic-bezier(.2,.75,.2,1)";
+  function enter(node, distance = 4, duration = 190) {
+    if (reducedMotion.matches || !node.animate) return;
+    node
+      .getAnimations()
+      .filter((a) => a.id === "enter")
+      .forEach((a) => a.cancel());
+    node.animate(
+      [
+        { opacity: 0.32, transform: "translateY(" + distance + "px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      { id: "enter", duration, easing: ease },
+    );
+  }
+
   function navigation() {
     const menu = el("menu"),
       nav = el("nav");
@@ -242,15 +259,22 @@
         menu.focus();
       }
     });
-    function highlight() {
+    let current;
+    function highlight(resize = false) {
       let active = nav.firstElementChild;
       for (const link of nav.children) {
         if (document.querySelector(link.hash).getBoundingClientRect().top < 145) active = link;
-        link.removeAttribute("aria-current");
       }
+      if (active === current && !resize) return;
+      current?.removeAttribute("aria-current");
+      current = active;
       active.setAttribute("aria-current", "location");
+      nav.style.setProperty("--left", active.offsetLeft + "px");
+      nav.style.setProperty("--width", active.offsetWidth + "px");
     }
-    window.addEventListener("scroll", highlight, { passive: true });
+    window.addEventListener("scroll", () => highlight(), { passive: true });
+    new ResizeObserver(() => highlight(true)).observe(nav);
+    document.fonts.ready.then(() => highlight(true));
     highlight();
   }
 
@@ -278,7 +302,14 @@
     const world = add(region, "g"),
       land = add(world, "g"),
       labels = add(world, "g", { class: "labels" });
+    // Keep one pin and label in the SVG while panning and zooming.
     const tag = add(region, "g", { class: "tag" });
+    const leader = add(tag, "path", { stroke: "#103e30", "stroke-width": 1.5 });
+    const badge = add(tag, "rect", { height: 32, rx: 9, fill: "#0a392c" });
+    const title = add(tag, "text", { fill: "white" });
+    add(tag, "circle", { r: 11, fill: "#00ac6c", "fill-opacity": 0.24 });
+    add(tag, "circle", { r: 6, fill: "#008958", stroke: "white", "stroke-width": 2.5 });
+    let badgeWidth = 0;
     host.append(region);
     const proj = makeProjection(760, 660, [-19, -35.5, 52, 38]);
     const tip = document.createElement("div");
@@ -286,6 +317,8 @@
     document.body.append(tip);
     let selected,
       zoom = 1,
+      scaleFactor = 1,
+      frame = 0,
       offset = [0, 0],
       drag;
     function shape(iso, path) {
@@ -298,9 +331,9 @@
       path.classList.add("has-data");
       path.onpointermove = (e) => {
         if (drag || e.pointerType === "touch") return;
-        tip.textContent = c.name + " · " + (n == null ? "No values" : format(n) + " new cases");
+        tip.textContent = c.name + " · " + (n == null ? "No values" : format(n) + " cases added");
         tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + "px";
-        tip.style.top = e.clientY + 12 + "px";
+        tip.style.top = Math.min(innerHeight - tip.offsetHeight - 8, e.clientY + 12) + "px";
         tip.classList.add("on");
       };
       path.onpointerleave = () => tip.classList.remove("on");
@@ -311,6 +344,19 @@
       shape(iso, path);
       const b = path.getBBox();
       centers[iso] = [b.x + b.width / 2, b.y + b.height / 2];
+      // Concave countries can have bounding-box centers outside their borders.
+      if (byIso[iso] && !path.isPointInFill(new DOMPoint(...centers[iso]))) {
+        let best = Infinity;
+        for (let x = 1; x < 16; x++)
+          for (let y = 1; y < 16; y++) {
+            const dist = (x - 8) ** 2 + (y - 8) ** 2;
+            const point = new DOMPoint(b.x + (b.width * x) / 16, b.y + (b.height * y) / 16);
+            if (dist < best && path.isPointInFill(point)) {
+              best = dist;
+              centers[iso] = [point.x, point.y];
+            }
+          }
+      }
     }
     // Small islands are absent from the simplified outlines. Show them as points.
     for (const [iso, coord] of Object.entries({
@@ -342,7 +388,7 @@
       add(
         labels,
         "text",
-        { x, y, fill: totals[iso] >= 500 ? "white" : "#364e74", "data-code": iso },
+        { x, y, fill: totals[iso] >= 500 ? "white" : "#193f33", "data-code": iso },
         byIso[iso].name,
       );
     }
@@ -356,33 +402,36 @@
       add(labels, "text", { x, y: y + 19, class: "ocean" }, "OCEAN");
     }
 
+    const countryNames = labels.querySelectorAll("[data-code]");
+    const oceanLabels = labels.querySelectorAll(".ocean");
     function position() {
       const w = host.clientWidth,
         h = host.clientHeight;
       if (!w || !h || !selected) return;
-      const scale = Math.min(w / 756, h / 690) * zoom;
+      const scale = Math.min(w / 756, h / 690) * scaleFactor;
       const dx = (w - 760 * scale) / 2 + offset[0],
         dy = (h - 660 * scale) / 2 + offset[1];
       world.setAttribute("transform", "translate(" + dx + " " + dy + ") scale(" + scale + ")");
       labels.style.fontSize = Math.min(16, 11 / scale) + "px";
-      for (const label of labels.querySelectorAll(".ocean")) {
+      for (const label of oceanLabels) {
         label.style.display = w / h < 1.21 ? "none" : "";
       }
       labels.style.display = scale < 0.51 ? "none" : "";
-      for (const label of labels.querySelectorAll("[data-code]")) {
+      for (const label of countryNames) {
         const iso = label.dataset.code;
         label.style.display = iso === selected ? "none" : "";
         label.style.fontSize = ["NAM", "ZMB", "ZAF"].includes(iso) && scale < 0.88 ? "13px" : "";
       }
-      tag.replaceChildren();
+
       const x = dx + centers[selected][0] * scale,
         y = dy + centers[selected][1] * scale;
-      if (x < 0 || y < 0 || x > w || y > h) {
+      tag.setAttribute("transform", "translate(" + x + " " + y + ")");
+      tag.style.display = x < 0 || y < 0 || x > w || y > h ? "none" : "";
+      if (tag.style.display === "none") {
         for (const node of labels.children) node.style.visibility = "";
         return;
       }
-      const label = add(tag, "text", { fill: "white" }, byIso[selected].name);
-      const length = label.getComputedTextLength() + 24;
+      const length = badgeWidth;
       const tx = Math.max(
         6,
         Math.min(
@@ -397,37 +446,53 @@
         node.style.visibility =
           lx > tx - 30 && lx < tx + length + 30 && Math.abs(ly - ty) < 24 ? "hidden" : "";
       }
-      const connector = svgEl("path", {
-        d: "M" + x + " " + y + " L" + (tx + length / 2) + " " + ty,
-        stroke: "#132749",
-        "stroke-width": 1.5,
-      });
-      const rect = svgEl("rect", { x: tx, y: ty - 15, width: length, height: 30, rx: 8, fill: "#122445" });
-      label.setAttribute("x", tx + 12);
-      label.setAttribute("y", ty + 4.5);
-      tag.prepend(connector, rect);
-      add(tag, "circle", { cx: x, cy: y, r: 11, fill: "#1758ff", "fill-opacity": 0.24 });
-      add(tag, "circle", { cx: x, cy: y, r: 6, fill: "#164ff3", stroke: "white", "stroke-width": 2.5 });
+      const bx = tx - x,
+        by = ty - y;
+      leader.setAttribute("d", "M0 0L" + (bx + length / 2) + " " + by);
+      badge.setAttribute("x", bx);
+      badge.setAttribute("y", by - 16);
+      title.setAttribute("x", bx + 12);
+      title.setAttribute("y", by + 4.5);
+    }
+    function setZoom(level, animate = true) {
+      cancelAnimationFrame(frame);
+      zoom = Math.max(1, Math.min(4, level));
       el("zoom-out").disabled = zoom === 1;
       el("zoom-in").disabled = zoom === 4;
       host.classList.toggle("zoomed", zoom > 1);
-    }
-    function setZoom(level) {
-      zoom = Math.max(1, Math.min(4, level));
-      offset =
-        zoom === 1
-          ? [0, 0]
-          : centers[selected].map(
-              (v, i) =>
-                ((i ? 330 : 380) - v) * Math.min(host.clientWidth / 756, host.clientHeight / 690) * zoom,
-            );
-      position();
+      const base = Math.min(host.clientWidth / 756, host.clientHeight / 690);
+      const target =
+        zoom === 1 ? [0, 0] : centers[selected].map((v, i) => ((i ? 330 : 380) - v) * base * zoom);
+      const origin = offset,
+        initial = scaleFactor;
+      if (
+        !animate ||
+        reducedMotion.matches ||
+        (initial === zoom && target.every((v, i) => v === origin[i]))
+      ) {
+        offset = target;
+        scaleFactor = zoom;
+        position();
+        return;
+      }
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.max(0, Math.min(1, (now - start) / 330));
+        const progress = 1 - (1 - t) ** 3;
+        offset = target.map((v, i) => origin[i] + (v - origin[i]) * progress);
+        scaleFactor = initial + (zoom - initial) * progress;
+        position();
+        if (t < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
     }
     el("zoom-in").onclick = () => setZoom(zoom + 1);
     el("zoom-out").onclick = () => setZoom(zoom - 1);
     el("reset").onclick = () => setZoom(1);
     host.onpointerdown = (e) => {
       if (!e.isPrimary || e.button !== 0) return;
+      if (scaleFactor !== zoom) setZoom(zoom, false);
+      cancelAnimationFrame(frame);
       drag = { x: e.clientX, y: e.clientY, origin: offset, shape: e.target };
       host.setPointerCapture(e.pointerId);
       tip.classList.remove("on");
@@ -450,11 +515,16 @@
       if (iso && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) choose(iso, true);
       drag = null;
     };
-    new ResizeObserver(position).observe(host);
+    new ResizeObserver(() => {
+      if (selected) setZoom(zoom, false);
+    }).observe(host);
     const ranking = el("ranking");
+    const largestTotal = Math.max(1, ...Object.values(totals));
     for (const c of [...countries].sort((a, b) => (totals[b.iso3] ?? -1) - (totals[a.iso3] ?? -1))) {
       const row = document.createElement("button");
-      row.innerHTML = '<img alt="" width="21" height="16"><span></span><b></b>';
+      row.innerHTML = '<img alt="" width="21" height="16"><span></span><i aria-hidden="true"></i><b></b>';
+      row.children[2].style.setProperty("--share", (totals[c.iso3] ?? 0) / largestTotal);
+      if (totals[c.iso3] == null) row.children[2].style.visibility = "hidden";
       row.firstChild.src = "flags/" + c.iso3 + ".svg";
       row.children[1].textContent = c.name;
       row.lastChild.textContent = totals[c.iso3] == null ? "No data" : format(totals[c.iso3]);
@@ -463,15 +533,19 @@
       ranking.append(row);
     }
     function mode(list) {
-      ranking.hidden = !list;
-      el("map-view").hidden = list;
+      ranking.inert = !list;
+      el("map-view").inert = list;
+      ranking.parentElement.classList.toggle("listing", list);
+      el("list-mode").parentElement.classList.toggle("listing", list);
       el("list-mode").setAttribute("aria-pressed", list);
       el("map-mode").setAttribute("aria-pressed", !list);
-      if (!list) setZoom(1);
+      if (!list) position();
     }
     el("list-mode").onclick = () => mode(true);
     el("map-mode").onclick = () => mode(false);
     function choose(iso, scroll = false, eventName, week) {
+      const previous = selected;
+      const oldDisease = disease.value;
       if (selected) {
         shapes[selected]?.classList.remove("selected");
         buttons[selected].setAttribute("aria-pressed", false);
@@ -483,7 +557,17 @@
         land.append(shapes[iso]);
       }
       buttons[iso].setAttribute("aria-pressed", true);
+      title.textContent = c.name;
+      tag.style.display = "";
+      badgeWidth = title.getComputedTextLength() + 24;
+      badge.setAttribute("width", badgeWidth);
       setZoom(zoom);
+      if (previous !== iso) {
+        if (!reducedMotion.matches)
+          tag.animate([{ opacity: 0.05 }, { opacity: 1 }], { duration: 240, easing: ease });
+        enter(el("panel-country"));
+        enter(el("flag"));
+      }
       el("flag").src = "flags/" + iso + ".svg";
       setText("panel-country", c.name);
       const series = [...c.diseases].sort(
@@ -497,9 +581,11 @@
             d.disease,
           ),
         );
-      if (eventName) disease.value = eventName;
+      // Preserve a comparable disease across countries when the series exists.
+      if (eventName || oldDisease) disease.value = eventName || oldDisease;
       if (!disease.value) disease.selectedIndex = 0;
       function update(index) {
+        if (el("disease-label").textContent !== disease.selectedOptions[0].text) enter(el("disease-label"));
         setText("disease-label", disease.selectedOptions[0].text);
         renderDiseaseDetail(c, series[disease.selectedIndex], index);
       }
@@ -511,6 +597,12 @@
       }
     }
     picker.onchange = () => choose(picker.value);
+    document.fonts.ready.then(() => {
+      if (tag.style.display === "none") return;
+      badgeWidth = title.getComputedTextLength() + 24;
+      badge.setAttribute("width", badgeWidth);
+      position();
+    });
     choose(byIso.GHA ? "GHA" : countries[0].iso3, false, "cholera");
     return (iso, name, index) => {
       mode(false);
@@ -546,7 +638,8 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function plot(host, weeks, key, story = false) {
+  let plotId = 0;
+  function plot(host, weeks, key, story = false, animate = false) {
     const values = weeks.map((w) => w[key]);
     const dates = weeks.map((w) => monday(w.week));
     const numbers = values.filter((v) => v != null);
@@ -565,8 +658,8 @@
         : left + ((right - left) * (dates[i] - dates[0])) / (dates.at(-1) - dates[0]);
     const y = (v) => height - 28 - ((height - 42) * (v - bottom)) / (top - bottom);
     const svg = svgEl("svg", { width: "100%", height: "100%", viewBox: [0, 0, width, height].join(" ") });
-    const id = host.id + "-wash",
-      color = story ? "#74ceff" : "#245fff";
+    const id = host.id + "-wash-" + ++plotId,
+      color = story ? "#77f0b6" : "#00915c";
     const gradient = add(add(svg, "defs"), "linearGradient", { id, x1: 0, x2: 0, y1: 0, y2: 1 });
     add(gradient, "stop", { offset: "0%", "stop-color": color, "stop-opacity": 0.26 });
     add(gradient, "stop", { offset: "100%", "stop-color": color, "stop-opacity": 0.015 });
@@ -630,9 +723,79 @@
       );
     const line = add(svg, "line", { stroke: color, "stroke-dasharray": "3 3", y1: 8, y2: y(bottom) });
     const dot = add(svg, "circle", { r: 5.5, fill: color, stroke: "white", "stroke-width": 2.5 });
+    const preview = add(svg, "g", { class: "chart-preview", opacity: 0 });
+    const guide = add(preview, "line", { stroke: color, "stroke-dasharray": "2 3", y1: 8, y2: y(bottom) });
+    const point = add(preview, "circle", { r: 4.5, fill: color, stroke: "white", "stroke-width": 2 });
+    const bubble = add(preview, "g");
+    add(bubble, "rect", { width: 128, height: 48, rx: 9, fill: "#0a392c" });
+    const stamp = add(bubble, "text", { x: 11, y: 17 });
+    const value = add(bubble, "text", { x: 11, y: 36 });
+    const previous = host.lastElementChild;
     host.replaceChildren(svg);
+    if (animate && !reducedMotion.matches && svg.animate) {
+      if (previous) {
+        previous.setAttribute("aria-hidden", "true");
+        previous.style.position = "absolute";
+        previous.style.inset = "0";
+        host.prepend(previous);
+        previous.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" }).onfinish =
+          () => previous.remove();
+        svg.animate([{ opacity: 0.05 }, { opacity: 1 }], { duration: 240, easing: ease });
+      } else {
+        svg.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }], {
+          duration: 480,
+          easing: ease,
+        });
+      }
+    }
+    let lastIndex;
     return {
-      select(i) {
+      preview(i) {
+        if (i == null || i === lastIndex) {
+          preview.setAttribute("opacity", 0);
+          return;
+        }
+        const px = x(i),
+          py = y(values[i]);
+        guide.setAttribute("x1", px);
+        guide.setAttribute("x2", px);
+        point.setAttribute("cx", px);
+        point.setAttribute("cy", py);
+        point.style.display = values[i] == null ? "none" : "";
+        const bx = px + 144 < width ? px + 11 : Math.max(0, px - 139);
+        bubble.setAttribute(
+          "transform",
+          "translate(" + bx + " " + Math.max(2, Math.min(height - 79, py - 24)) + ")",
+        );
+        stamp.textContent = weeks[i].week;
+        value.textContent = values[i] == null ? "No value" : format(values[i]);
+        preview.setAttribute("opacity", 1);
+      },
+      select(i, glide) {
+        preview.setAttribute("opacity", 0);
+        for (const node of [line, dot]) node.getAnimations().forEach((a) => a.cancel());
+        // Never glide through a gap as if it were an observed point.
+        if (
+          glide &&
+          !reducedMotion.matches &&
+          lastIndex != null &&
+          values[i] != null &&
+          values[lastIndex] != null &&
+          Math.abs(dates[i] - dates[lastIndex]) === 7 * DAY
+        ) {
+          const dx = x(lastIndex) - x(i);
+          const dy = y(values[lastIndex]) - y(values[i]);
+          for (const node of [dot, line]) {
+            node.animate(
+              [
+                { transform: "translate(" + dx + "px," + (node === dot ? dy : 0) + "px)" },
+                { transform: "translate(0,0)" },
+              ],
+              { duration: 170, easing: ease },
+            );
+          }
+        }
+        lastIndex = i;
         line.setAttribute("x1", x(i));
         line.setAttribute("x2", x(i));
         dot.setAttribute("cx", x(i));
@@ -646,6 +809,10 @@
     };
   }
 
+  function extractionURL(id) {
+    return "https://github.com/nikolas-sapa/epipdf/blob/main/data/extracted/" + encodeURIComponent(id) + ".json";
+  }
+
   function showReport(c, d, i) {
     const w = d.weeks[i],
       prev = d.weeks[i - 1],
@@ -655,8 +822,19 @@
     table.replaceChildren();
     for (const row of [prev, w].filter(Boolean)) {
       const tr = table.insertRow();
-      for (const v of [row.week, format(row.cases_cum), format(row.deaths_cum)])
-        tr.insertCell().textContent = v;
+      const cell = tr.insertCell();
+      const bulletin = row.sources?.[0]?.bulletin;
+      if (bulletin) {
+        const link = document.createElement("a");
+        link.href = extractionURL(bulletin);
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = row.week + " ↗";
+        link.setAttribute("aria-label", "Open extracted rows for " + bulletin);
+        cell.append(link);
+      } else cell.textContent = row.week;
+      tr.insertCell().textContent = format(row.cases_cum);
+      tr.insertCell().textContent = format(row.deaths_cum);
     }
     let change = "This is the first available report in this series. There is no earlier total to compare.";
     if (prev) {
@@ -676,8 +854,7 @@
     setText("change", change);
     const id = w.sources?.[0]?.bulletin;
     el("extraction").hidden = !id;
-    el("extraction").href =
-      "https://github.com/nikolas-sapa/epipdf/blob/main/data/extracted/" + encodeURIComponent(id) + ".json";
+    el("extraction").href = extractionURL(id);
     el("report-dialog").showModal();
   }
 
@@ -691,11 +868,23 @@
     slider.disabled = weeks.length === 1;
     slider.value = index ?? slider.max;
     el("export").onclick = () => exportSeries(c, d);
-    function draw() {
+    let width, height;
+    const rail = slider.parentElement;
+    function draw(animate = true) {
+      width = host.clientWidth;
+      height = host.clientHeight;
       const key = metric.value,
-        chart = plot(host, weeks, key);
+        chart = plot(host, weeks, key, false, animate);
       setText("metric-label", metric.selectedOptions[0].text);
-      function inspect(i) {
+      function inspect(i, glide = true) {
+        const from = +slider.value;
+        const direction = i < from ? -1 : 1;
+        rail.classList.toggle("glide", glide);
+        function update(id, text) {
+          if (el(id).textContent === text) return;
+          setText(id, text);
+          if (glide) enter(el(id), direction * 3);
+        }
         slider.value = i;
         const w = weeks[i];
         const weekLabel = "Week " + Number(w.week.slice(-2)) + ", " + w.week.slice(0, 4);
@@ -706,38 +895,45 @@
           weeks.length === 1
             ? "Only one report is available for this series."
             : "Drag to inspect reports. Breaks mark missing weeks.";
-        slider.style.setProperty("--progress", (100 * i) / (weeks.length - 1 || 1) + "%");
+        rail.style.setProperty(
+          "--progress",
+          weeks.length === 1 ? "50%" : (100 * i) / (weeks.length - 1) + "%",
+        );
         const summary =
           d.disease + ", " + el("metric-label").textContent + ", " + w.week + ", " + format(w[key]);
         slider.setAttribute("aria-valuetext", summary);
         host.setAttribute("aria-label", summary);
-        setText("p-new", format(w.cases_new));
-        setText("p-cum", format(w.cases_cum));
-        setText("p-deaths", format(w.deaths_cum));
-        setText("p-sources", source(w));
+        update("p-new", format(w.cases_new));
+        update("p-cum", format(w.cases_cum));
+        update("p-deaths", format(w.deaths_cum));
+        update("p-sources", source(w));
         el("inspect-report").onclick = () => showReport(c, d, i);
         const wide =
           [w.cases_cum, w.cases_new, w.deaths_cum].some((v) => v >= 1000000) || w.deaths_cum >= 100000;
         document.querySelector(".panel-stats").classList.toggle("wide", wide);
-        chart.select(i);
-        const readout = key === "deaths_new" ? " · " + format(w.deaths_new) + " new deaths" : "";
-        setText("week", weekLabel + readout);
+        chart.select(i, glide);
+        const readout = key === "deaths_new" ? " · " + format(w.deaths_new) + " deaths added" : "";
+        update("week", weekLabel + readout);
       }
       el("prev").onclick = () => inspect(Math.max(0, +slider.value - 1));
       el("next").onclick = () => inspect(Math.min(weeks.length - 1, +slider.value + 1));
-      slider.oninput = () => inspect(+slider.value);
+      slider.oninput = () => inspect(+slider.value, false);
       host.onpointerdown = (e) => {
         host.setPointerCapture(e.pointerId);
         inspect(chart.closest(e));
       };
+      host.onpointerleave = () => chart.preview(null);
       host.onpointermove = (e) => {
-        if (host.hasPointerCapture(e.pointerId)) inspect(chart.closest(e));
+        if (host.hasPointerCapture(e.pointerId)) inspect(chart.closest(e), false);
+        else if (e.pointerType === "mouse") chart.preview(chart.closest(e));
       };
-      inspect(+slider.value);
+      inspect(+slider.value, animate);
     }
-    metric.onchange = draw;
+    metric.onchange = () => draw();
     chartObserver?.disconnect();
-    chartObserver = new ResizeObserver(draw);
+    chartObserver = new ResizeObserver(() => {
+      if (width !== host.clientWidth || height !== host.clientHeight) draw(false);
+    });
     chartObserver.observe(host);
     draw();
   }
@@ -749,6 +945,30 @@
       return;
     }
     const peak = weeks.reduce((best, w, i) => (w.cases_cum > weeks[best].cases_cum ? i : best), 0);
+    setText("ghana-first", format(weeks[0].cases_cum));
+    const jump = weeks.reduce(
+      (best, w, i) => {
+        if (!i || monday(w.week) - monday(weeks[i - 1].week) !== 7 * DAY) return best;
+        const rise = w.cases_cum - weeks[i - 1].cases_cum;
+        return rise > best.rise ? { i, rise } : best;
+      },
+      { rise: 0 },
+    );
+    if (jump.i)
+      setText(
+        "ghana-change",
+        "The largest increase between consecutive weeks came in " +
+          weeks[jump.i].week +
+          ", when the total rose from " +
+          format(weeks[jump.i - 1].cases_cum) +
+          " to " +
+          format(weeks[jump.i].cases_cum) +
+          ".",
+      );
+    setText(
+      "ghana-latest",
+      "The last available bulletin in this series lists " + format(weeks.at(-1).cases_cum) + " cases.",
+    );
     setText("ghana-peak-cases", format(weeks[peak].cases_cum));
     setText("ghana-peak-deaths", format(Math.max(...weeks.map((w) => w.deaths_cum))));
     setText("ghana-weeks-n", weeks.length + " reports");
@@ -790,7 +1010,7 @@
 
       var ty = document.createElement("span");
       ty.className = "wire-type " + (it.type || "");
-      ty.textContent = (it.type || "").replace(/_/g, " ");
+      ty.textContent = it.type === "new_event" ? "Notification" : (it.type || "").replace(/_/g, " ");
 
       var tx = document.createElement("span");
       tx.className = "wire-text";
