@@ -52,7 +52,7 @@ Current generated dataset: 13 December 2026. Numbers below are read from `data/o
 | Measure | Current value | Exact meaning |
 | --- | ---: | --- |
 | Extraction corpus | 111 bulletins · 12,082 rows · 27,138 numeric cells | Audit input. 110 bulletins contribute to the displayed series after filtering. |
-| Published dataset | 47 countries · 265 country–disease series · 8,556 weekly observations | Public series in `outbreaks.json`. |
+| Published dataset | 47 countries · 265 country–disease series · 8,568 weekly observations | Public series in `outbreaks.json`. |
 | Arithmetic pass rate | 11,590 of 12,082 rows · 95.9% | Rows with no arithmetic violation. This is not cell-level accuracy. |
 | Rows excluded before publication | 268 | Rows with error-severity arithmetic violations. Warning rows remain disclosed in the audit. |
 | Independent parser agreement | 56.75% | Share of comparable core field values that match among rows paired by two extraction implementations. This is not accuracy. |

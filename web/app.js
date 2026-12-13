@@ -131,6 +131,18 @@
     setText("stat-countries", fmt.format(data.countries.length));
     setText("stat-series", fmt.format(series));
     setText("stat-cells", fmt.format(data.meta.audit.cells_total));
+    var reports = 0, sourced = 0;
+    data.countries.forEach(function (c) {
+      c.diseases.forEach(function (d) {
+        reports += d.weeks.length;
+        d.weeks.forEach(function (w) { if (w.sources && w.sources.length) sourced++; });
+      });
+    });
+    setText("hero-reports", fmt.format(reports));
+    setText("hero-bulletins", fmt.format(data.meta.bulletins_processed));
+    setText("hero-countries", fmt.format(data.countries.length));
+    setText("hero-series", fmt.format(series));
+    window.__sourcedShare = reports ? sourced / reports : 0;
   }
 
   /* ---------- 02 ledger ---------- */
@@ -897,6 +909,13 @@
     };
     dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
     el("search-open").onclick = openSearch;
+    el("hero-search").onclick = openSearch;
+    el("hero-play").onclick = () => {
+      el("atlas").scrollIntoView({ behavior: "instant", block: "start" });
+      if (lapseTimer) stopLapse();
+      lapse.value = 0;
+      lapseBtn.click();
+    };
     document.addEventListener("keydown", (e) => {
       const typing = /input|select|textarea/i.test(document.activeElement?.tagName || "");
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !dlg.open)) {
