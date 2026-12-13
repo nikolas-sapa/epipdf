@@ -36,7 +36,7 @@
 
 ## 1:37–1:52 · What the world missed
 
-**Visual:** Go to the Ebola evidence artwork — the dithered DR Congo row (8,978 cases / 4,336 deaths) beside its structured extraction, then the Kenya row (1 case, 1 death) and the exportation pathway. Alternatively: atlas disease selector to Ebola, click DR Congo, show the 15-week series ending at 8,978.
+**Visual:** Go to the Ebola evidence artwork — the dithered DR Congo row (8,978 cases / 4,336 deaths) beside its structured extraction, then the Kenya row (1 case, 1 death) and the exportation pathway. Alternatively, in the atlas: click DR Congo on the map first (the disease dropdown populates per country), then choose Ebola — the whole map repaints and the 15-week series ends at 8,978 cases / 4,336 deaths, bulletin oew-2026-w41 attached.
 
 **Narration:**
 
@@ -59,5 +59,5 @@
 - Source identifiers are shown for chart points. Page numbers are shown where available. Do not imply that every point links directly to a PDF page.
 - The map covers a six-week window ending at the latest week in the dataset. It is not a live map of all active outbreaks.
 - The Ebola figures are the bulletin snapshot through week 41, 2026 — say exactly that if asked; do not present them as today's count.
-- If the Ebola evidence artwork fails to load, fall back to the atlas: disease selector → Ebola → DR Congo.
+- If the Ebola evidence artwork fails to load, fall back to the atlas: click DR Congo on the map → disease dropdown → Ebola. (Verified working on the live site.)
 - Add captions if time allows. Record a backup take and keep a still image of the Ghana chart available in case connectivity fails.
