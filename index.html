@@ -10,7 +10,7 @@
     />
     <link rel="icon" href="mark.svg?v=grove-1" />
     <link rel="preload" as="font" href="fonts/inter.woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=grove-5" />
+    <link rel="stylesheet" href="styles.css?v=grove-6" />
   </head>
   <body>
     <header class="masthead">
@@ -208,7 +208,7 @@
               </div>
               <div class="sparkline-row" aria-hidden="true">
                 <span class="sparkline-label">Printed cumulative curve</span>
-                <pre class="ghana-sparkline" id="ghana-sparkline"></pre>
+                <pre class="ghana-sparkline" id="ghana-sparkline" aria-hidden="true"></pre>
               </div>
               <h2>After the headlines</h2>
               <p>
@@ -346,6 +346,88 @@
             The dates below identify the bulletin week. Notification dates and the first onset of illness can
             be earlier.
           </p>
+          <aside class="ebola-evidence" id="ebola-evidence" aria-labelledby="ebola-evidence-title">
+            <div class="evidence-head">
+              <div>
+                <span class="artifact-kicker">What the world missed this week</span>
+                <h3 id="ebola-evidence-title">
+                  One row says <span class="numeric-phrase">8,978 / 4,336.</span><br />Another says
+                  <span class="numeric-phrase">1 / 1 / 1.</span>
+                </h3>
+              </div>
+              <span class="artifact-note">oew-2026-w41 · printed pages 10 + 12</span>
+            </div>
+            <p class="evidence-copy">
+              Week 41 carries both sides of a cross-border event: DR Congo’s ongoing Bundibugyo outbreak at
+              8,978 cases and 4,336 deaths, and Kenya’s imported event at one case and one death. The bulletin
+              narrative says the patient travelled through Uganda before reaching Nairobi. The printed rows are
+              above; the structured extraction is below each one.
+            </p>
+            <div class="evidence-rows">
+              <figure class="evidence-row">
+                <figcaption>
+                  <span>01 · origin row</span><strong>DR Congo · ongoing event</strong><em>PDF page 12</em>
+                </figcaption>
+                <div class="artifact-scan evidence-scan">
+                  <img
+                    src="assets/bulletin-drc-ebola-w41-dither.png"
+                    width="1140"
+                    height="46"
+                    alt="Dithered crop of the DR Congo Bundibugyo virus disease row in WHO AFRO bulletin week 41, 2026: 8,978 total cases, 8,978 confirmed cases, 4,336 deaths, and 48.30% CFR."
+                  />
+                </div>
+                <div class="transform-junction" aria-hidden="true"><span>table row → structured fields</span></div>
+                <dl class="artifact-cells evidence-cells" aria-label="Structured values extracted from the DR Congo row">
+                  <div><dt>week</dt><dd>2026-W41</dd></div>
+                  <div><dt>country</dt><dd>COD</dd></div>
+                  <div><dt>event</dt><dd>Bundibugyo virus disease</dd></div>
+                  <div><dt>total cases</dt><dd>8,978</dd></div>
+                  <div><dt>confirmed</dt><dd>8,978</dd></div>
+                  <div><dt>deaths</dt><dd>4,336</dd></div>
+                </dl>
+              </figure>
+              <div class="crossing-arrow"><span>Exportation pathway · DRC → Uganda → Kenya</span></div>
+              <figure class="evidence-row">
+                <figcaption>
+                  <span>02 · border row</span><strong>Kenya · imported case</strong><em>PDF page 10</em>
+                </figcaption>
+                <div class="artifact-scan evidence-scan">
+                  <img
+                    src="assets/bulletin-kenya-ebola-w41-dither.png"
+                    width="1140"
+                    height="45"
+                    alt="Dithered crop of the Kenya Bundibugyo virus disease row in WHO AFRO bulletin week 41, 2026: 1 total case, 1 confirmed case, 1 death, and 100.00% CFR."
+                  />
+                </div>
+                <div class="transform-junction" aria-hidden="true"><span>table row → structured fields</span></div>
+                <dl class="artifact-cells evidence-cells" aria-label="Structured values extracted from the Kenya row">
+                  <div><dt>week</dt><dd>2026-W41</dd></div>
+                  <div><dt>country</dt><dd>KEN</dd></div>
+                  <div><dt>event</dt><dd>Bundibugyo virus disease</dd></div>
+                  <div><dt>total cases</dt><dd>1</dd></div>
+                  <div><dt>confirmed</dt><dd>1</dd></div>
+                  <div><dt>deaths</dt><dd>1</dd></div>
+                </dl>
+              </figure>
+            </div>
+            <p class="evidence-footnote">
+              Ordered 1-bit dithering preserves the ink/paper texture of the source crop; the underlying values are
+              unchanged. Extraction evidence:
+              <a
+                href="https://github.com/nikolas-sapa/epipdf/blob/main/data/extracted/oew-2026-w41.json#L5-L17"
+                target="_blank"
+                rel="noopener"
+                >Kenya row</a
+              >
+              and
+              <a
+                href="https://github.com/nikolas-sapa/epipdf/blob/main/data/extracted/oew-2026-w41.json#L330-L342"
+                target="_blank"
+                rel="noopener"
+                >DR Congo row</a
+              >.
+            </p>
+          </aside>
           <div class="guides">
             <article>
               <h3>Cholera</h3>
@@ -386,6 +468,13 @@
             <div><b>03</b><strong>Check</strong><span>Compare and audit</span></div>
             <div><b>04</b><strong>Explore</strong><span>Open data and charts</span></div>
           </div>
+          <div class="corpus-strip">
+            <div>
+              <span class="artifact-kicker">Corpus shape</span>
+              <p id="corpus-caption">Bulletins represented in the extracted dataset.</p>
+            </div>
+            <pre class="bulletin-bars" id="bulletin-bars" aria-hidden="true"></pre>
+          </div>
           <figure class="source-artifact">
             <div class="artifact-head">
               <div>
@@ -394,17 +483,18 @@
               </div>
               <span class="artifact-note">4×4 Bayer matrix · 1-bit ink/paper</span>
             </div>
+            <span class="phase-label">before · printed row</span>
             <div class="artifact-scan">
               <img
                 src="assets/bulletin-ghana-w17-dither.png"
                 width="1140"
                 height="75"
                 alt="Dithered crop of the Ghana cholera row in WHO AFRO bulletin week 17, 2025: 7,098 total cases, 612 confirmed cases, 51 deaths, and 0.72% CFR."
-                loading="lazy"
               />
             </div>
+            <div class="transform-junction" aria-hidden="true"><span>table row → structured fields</span></div>
             <div class="artifact-transform" role="group" aria-label="Structured values extracted from the bulletin row">
-              <span class="transform-label">Extracted row</span>
+              <span class="transform-label">after · structured</span>
               <dl class="artifact-cells">
                 <div><dt>week</dt><dd>2025-W17</dd></div>
                 <div><dt>country</dt><dd>GHA</dd></div>
@@ -512,6 +602,6 @@
       </div>
     </footer>
 
-    <script src="app.js?v=grove-5" defer></script>
+    <script src="app.js?v=grove-6" defer></script>
   </body>
 </html>

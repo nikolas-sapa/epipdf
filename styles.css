@@ -159,6 +159,23 @@ dd,
   top: 0;
   z-index: 8;
 }
+.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(assets/bayer-field-fine.png) 0 0 / 132px 132px repeat;
+  image-rendering: pixelated;
+  opacity: 0.035;
+  pointer-events: none;
+}
+.masthead .top {
+  position: relative;
+  z-index: 1;
+}
+.section-inner {
+  position: relative;
+  z-index: 1;
+}
 .top,
 .brand,
 nav,
@@ -276,7 +293,7 @@ nav:after {
   height: 28px;
   background: url(assets/bayer-divider.png) left bottom / 100% 100% no-repeat;
   image-rendering: pixelated;
-  opacity: 0.72;
+  opacity: 0.58;
   pointer-events: none;
 }
 h1 {
@@ -1168,9 +1185,161 @@ h1 {
 .aside-copy {
   margin-bottom: 14px;
 }
+.ledger-section,
+.method-section {
+  position: relative;
+  overflow: hidden;
+}
+.ledger-section::before,
+.method-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.ledger-section::before {
+  background: url(assets/bayer-field-fine.png) 0 0 / 148px 148px repeat;
+  opacity: 0.024;
+}
+.method-section::before {
+  background: url(assets/bayer-field-coarse.png) 0 0 / 208px 208px repeat;
+  opacity: 0.022;
+}
 .wire-section,
 .sources-section {
   background: white;
+}
+.ebola-evidence {
+  position: relative;
+  margin: 0 0 36px;
+  border: 1px solid #c8d8cf;
+  border-top: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: #fbfdfc;
+  box-shadow: 0 18px 42px #102d2508;
+  overflow: hidden;
+}
+.ebola-evidence::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(assets/africa-dither.png) right -48px center / min(43%, 430px) auto no-repeat;
+  image-rendering: pixelated;
+  opacity: 0.055;
+  pointer-events: none;
+}
+.ebola-evidence > * {
+  position: relative;
+  z-index: 1;
+}
+.evidence-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 24px var(--pad) 12px;
+}
+.evidence-head h3 {
+  max-width: 760px;
+  margin-top: 8px;
+  font-size: clamp(24px, 2.65vw, 38px);
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+}
+.evidence-copy {
+  max-width: 870px;
+  padding: 0 var(--pad) 20px;
+  color: var(--muted);
+  line-height: 1.66;
+}
+.evidence-rows {
+  padding: 0 var(--pad) 18px;
+}
+.evidence-row {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: white;
+}
+.evidence-row figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0 0 11px;
+  flex-wrap: wrap;
+}
+.evidence-row figcaption span,
+.crossing-arrow,
+.phase-label,
+.transform-junction span {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 590;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.evidence-row figcaption span {
+  color: var(--accent);
+}
+.evidence-row figcaption strong {
+  font-size: 14px;
+  letter-spacing: -0.012em;
+}
+.evidence-row figcaption em {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-style: normal;
+}
+.evidence-scan {
+  margin: 0;
+}
+.transform-junction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px var(--pad) 0;
+}
+.transform-junction::before,
+.transform-junction::after,
+.crossing-arrow::before,
+.crossing-arrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 3px, transparent 3px 8px);
+}
+.transform-junction span {
+  color: #5f7d72;
+  white-space: nowrap;
+}
+.evidence-row .transform-junction {
+  padding: 10px 0 0;
+}
+.artifact-cells.evidence-cells {
+  margin-top: 12px;
+}
+.numeric-phrase {
+  white-space: nowrap;
+}
+.crossing-arrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.evidence-footnote {
+  padding: 0 var(--pad) 19px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.58;
+}
+#ebola-evidence {
+  scroll-margin-top: 88px;
 }
 .guides,
 .pipeline-flow {
@@ -1248,6 +1417,51 @@ h1 {
   font-size: 13px;
   color: var(--muted);
 }
+.corpus-strip {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin: -6px 0 24px;
+  padding: 15px var(--pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fbfdfc;
+}
+.corpus-strip p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bulletin-bars {
+  margin: 0;
+  color: #557b6d;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.58;
+  letter-spacing: 0.015em;
+  overflow-x: auto;
+  white-space: pre;
+  user-select: none;
+}
+.phase-label {
+  display: block;
+  margin: 0 var(--pad) 8px;
+  color: var(--accent);
+}
+.ledger-meter {
+  display: inline-block;
+  margin-left: 8px;
+  color: #6f9a89;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0.88;
+}
+.ledger-value-text {
+  min-width: 0;
+}
 .source-artifact {
   margin: 0 0 36px;
   border: 1px solid var(--line);
@@ -1299,7 +1513,7 @@ h1 {
 }
 .artifact-transform {
   display: grid;
-  grid-template-columns: 116px 1fr;
+  grid-template-columns: 148px 1fr;
   align-items: start;
   gap: 16px;
   padding: 15px var(--pad) 14px;
@@ -1687,6 +1901,23 @@ h1 {
   .pipeline-flow div + div:before {
     display: none;
   }
+  .corpus-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .evidence-head {
+    display: block;
+  }
+  .evidence-head .artifact-note {
+    display: block;
+    margin-top: 8px;
+    text-align: left;
+    white-space: normal;
+  }
+  .crossing-arrow {
+    padding-inline: 8px;
+    white-space: normal;
+  }
   .method-step {
     grid-template-columns: 65px 1fr;
     gap: 0;
@@ -1899,6 +2130,35 @@ h1 {
   }
   .artifact-cells {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .artifact-cells.evidence-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ebola-evidence {
+    margin-bottom: 28px;
+  }
+  .evidence-head {
+    padding-top: 19px;
+  }
+  .evidence-copy {
+    font-size: 14px;
+  }
+  .evidence-row {
+    padding: 10px;
+  }
+  .evidence-row figcaption em {
+    width: 100%;
+    margin-left: 0;
+  }
+  .transform-junction {
+    gap: 8px;
+  }
+  .transform-junction span {
+    font-size: 9px;
+    letter-spacing: 0.065em;
+  }
+  .bulletin-bars {
+    font-size: 10px;
   }
   .ledger-aside,
   .pipeline-flow {

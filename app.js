@@ -49,7 +49,7 @@
       const open = renderAtlas(data, geo);
       renderGhana(data, open);
       renderWire(data, open);
-      renderMethod(research);
+      renderMethod(research, data);
       renderSources(research);
     })
     .catch(function (err) {
@@ -87,6 +87,29 @@
 
   /* ---------- 02 ledger ---------- */
 
+  function ratioMeter(value, total, width) {
+    if (value == null || !total) return "";
+    var filled = Math.max(0, Math.min(width, Math.round((value / total) * width)));
+    return "█".repeat(filled) + "░".repeat(width - filled);
+  }
+
+  function setLedgerValue(id, text, meter) {
+    var cell = el(id);
+    if (!cell) return;
+    cell.textContent = "";
+    var value = document.createElement("span");
+    value.className = "ledger-value-text";
+    value.textContent = text;
+    cell.appendChild(value);
+    if (meter) {
+      var mark = document.createElement("span");
+      mark.className = "ledger-meter";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = meter;
+      cell.appendChild(mark);
+    }
+  }
+
   function renderLedger(data) {
     var a = data.meta.audit || {};
     var L = data.meta.ledger || {};
@@ -97,13 +120,14 @@
 
     var arithPass = L.arith_pass,
       arithFail = L.arith_fail;
-    setText(
+    setLedgerValue(
       "ledger-arith",
       arithPass != null
         ? fmt.format(arithPass) + " rows pass · " + fmt.format(arithFail) + " fail"
         : passRate != null
           ? passRate.toFixed(1) + "% of rows"
           : "—",
+      ratioMeter(arithPass, arithPass + arithFail, 10),
     );
 
     setText(
@@ -120,10 +144,18 @@
         : "—",
     );
 
-    setText("ledger-agreement", a.agreement_pct != null ? a.agreement_pct.toFixed(2) + "%" : "—");
+    setLedgerValue(
+      "ledger-agreement",
+      a.agreement_pct != null ? a.agreement_pct.toFixed(2) + "%" : "—",
+      ratioMeter(a.agreement_pct, 100, 10),
+    );
 
     var gt = a.groundtruth_check;
-    setText("ledger-groundtruth", gt ? gt.passed + " of " + gt.checks + " pass" : "—");
+    setLedgerValue(
+      "ledger-groundtruth",
+      gt ? gt.passed + " of " + gt.checks + " pass" : "—",
+      gt ? ratioMeter(gt.passed, gt.checks, 5) : "",
+    );
 
     setText("ledger-live", L.live_note || "Skipped");
 
@@ -1146,7 +1178,65 @@
     },
   ];
 
-  function renderMethod(research) {
+  function renderBulletinBars(data) {
+    var host = el("bulletin-bars");
+    if (!host || !data) return;
+    var seen = new Set();
+    data.countries.forEach(function (country) {
+      country.diseases.forEach(function (disease) {
+        disease.weeks.forEach(function (week) {
+          (week.sources || []).forEach(function (source) {
+            seen.add(source.bulletin);
+          });
+        });
+      });
+    });
+    var counts = {};
+    seen.forEach(function (bulletin) {
+      var match = /^oew-(\d{4})-w/.exec(bulletin || "");
+      if (match) counts[match[1]] = (counts[match[1]] || 0) + 1;
+    });
+    var years = Object.keys(counts).sort();
+    if (!years.length) return;
+    var max = Math.max.apply(
+      null,
+      years.map(function (year) {
+        return counts[year];
+      }),
+    );
+    var width = 28;
+    host.textContent = years
+      .map(function (year) {
+        var count = counts[year];
+        var filled = Math.max(1, Math.round((count / max) * width));
+        return (
+          year +
+          "  " +
+          "▓".repeat(filled) +
+          " ".repeat(width - filled) +
+          "  " +
+          String(count).padStart(2, " ")
+        );
+      })
+      .join("\n");
+    var total = years.reduce(function (sum, year) {
+      return sum + counts[year];
+    }, 0);
+    setText(
+      "corpus-caption",
+      total +
+        " bulletins represented in the extracted dataset: " +
+        years
+          .map(function (year) {
+            return counts[year] + " in " + year;
+          })
+          .join(", ") +
+        ".",
+    );
+  }
+
+  function renderMethod(research, data) {
+    renderBulletinBars(data);
     var list = el("method-list");
     if (!list) return;
     var steps =
