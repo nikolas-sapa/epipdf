@@ -617,7 +617,7 @@
       function update(index) {
         if (el("disease-label").textContent !== disease.selectedOptions[0].text) enter(el("disease-label"));
         setText("disease-label", disease.selectedOptions[0].text);
-        renderDiseaseDetail(c, series[disease.selectedIndex], index);
+        renderDiseaseDetail(c, series[disease.selectedIndex], index, end);
       }
       disease.onchange = () => {
         update();
@@ -673,9 +673,12 @@
   }
 
   let plotId = 0;
-  function plot(host, weeks, key, story = false, animate = false) {
+  function plot(host, weeks, key, story = false, animate = false, extendToWeek = null) {
     const values = weeks.map((w) => w[key]);
     const dates = weeks.map((w) => monday(w.week));
+    const cumulative = key.endsWith("_cum");
+    const observedEnd = dates.at(-1);
+    const domainEnd = extendToWeek ? Math.max(monday(extendToWeek), observedEnd) : observedEnd;
     const numbers = values.filter((v) => v != null);
     const high = Math.max(1, ...numbers),
       low = Math.min(0, ...numbers);
@@ -686,10 +689,9 @@
       height = host.clientHeight;
     const left = Math.max(30, format(top).length * 7 + 10),
       right = width - 12;
-    const x = (i) =>
-      dates.at(-1) === dates[0]
-        ? (left + right) / 2
-        : left + ((right - left) * (dates[i] - dates[0])) / (dates.at(-1) - dates[0]);
+    const xAt = (day) =>
+      domainEnd === dates[0] ? (left + right) / 2 : left + ((right - left) * (day - dates[0])) / (domainEnd - dates[0]);
+    const x = (i) => xAt(dates[i]);
     const y = (v) => height - 28 - ((height - 42) * (v - bottom)) / (top - bottom);
     const svg = svgEl("svg", { width: "100%", height: "100%", viewBox: [0, 0, width, height].join(" ") });
     const id = host.id + "-wash-" + ++plotId,
@@ -709,12 +711,11 @@
       });
       add(svg, "text", { x: left - 9, y: y(v) + 4, "text-anchor": "end" }, format(v));
     }
-    const ticks =
-      dates.length === 1 ? 1 : Math.min(dates.length, Math.max(2, Math.floor((right - left) / 88)));
-    const short = dates.length > 1 && dates.at(-1) - dates[0] < 180 * DAY;
+    const ticks = domainEnd === dates[0] ? 1 : Math.max(2, Math.floor((right - left) / 88));
+    const short = domainEnd - dates[0] < 180 * DAY;
     for (let i = 0; i < ticks; i++) {
       const t = i / (ticks - 1 || 1);
-      const day = dates[0] + t * (dates.at(-1) - dates[0]);
+      const day = dates[0] + t * (domainEnd - dates[0]);
       const date = short
         ? new Date(day).toLocaleDateString("en", { day: "numeric", month: "short", timeZone: "UTC" })
         : month.format(day);
@@ -728,6 +729,38 @@
         },
         date,
       );
+    }
+    let hasCarryForward = false;
+    if (cumulative) {
+      let lastKnown = null;
+      const carry = (d) => {
+        hasCarryForward = true;
+        add(svg, "path", {
+          d,
+          class: "carry-forward",
+          fill: "none",
+          stroke: color,
+          "stroke-width": 2.2,
+          "stroke-dasharray": "5 5",
+          "stroke-linecap": "round",
+          "stroke-opacity": 0.55,
+        });
+      };
+      values.forEach((v, i) => {
+        if (v == null) return;
+        if (lastKnown && dates[i] - dates[lastKnown.i] > 7 * DAY) {
+          const x0 = x(lastKnown.i),
+            x1 = x(i),
+            y0 = y(lastKnown.value);
+          carry("M" + [x0, y0] + " L" + [x1, y0] + " L" + [x1, y(v)]);
+        }
+        lastKnown = { i, value: v };
+      });
+      if (lastKnown && domainEnd > dates[lastKnown.i]) {
+        const x0 = x(lastKnown.i),
+          y0 = y(lastKnown.value);
+        carry("M" + [x0, y0] + " L" + [xAt(domainEnd), y0]);
+      }
     }
     // Split areas at gaps as well as missing numeric fields.
     let segment = [];
@@ -755,6 +788,36 @@
         { x: (left + right) / 2, y: height / 2, "text-anchor": "middle" },
         "No reported values",
       );
+    if (hasCarryForward) {
+      const keyX = Math.max(left + 4, right - 102);
+      add(svg, "rect", {
+        x: keyX - 6,
+        y: 1,
+        width: 108,
+        height: 22,
+        rx: 7,
+        fill: story ? "#082f26" : "white",
+        "fill-opacity": story ? 0.78 : 0.86,
+        stroke: story ? "#ffffff2b" : "#d8e7de",
+      });
+      add(svg, "line", {
+        x1: keyX,
+        x2: keyX + 22,
+        y1: 12,
+        y2: 12,
+        stroke: color,
+        "stroke-width": 2.2,
+        "stroke-dasharray": "5 4",
+        "stroke-linecap": "round",
+        "stroke-opacity": 0.7,
+      });
+      add(
+        svg,
+        "text",
+        { x: keyX + 28, y: 16, "font-size": 10, fill: story ? "#c1e8d7" : "#566f66" },
+        "No new report",
+      );
+    }
     const line = add(svg, "line", { stroke: color, "stroke-dasharray": "3 3", y1: 8, y2: y(bottom) });
     const dot = add(svg, "circle", { r: 5.5, fill: color, stroke: "white", "stroke-width": 2.5 });
     const preview = add(svg, "g", { class: "chart-preview", opacity: 0 });
@@ -790,7 +853,7 @@
           return;
         }
         const px = x(i),
-          py = y(values[i]);
+          py = values[i] == null ? y(bottom) : y(values[i]);
         guide.setAttribute("x1", px);
         guide.setAttribute("x2", px);
         point.setAttribute("cx", px);
@@ -833,7 +896,7 @@
         line.setAttribute("x1", x(i));
         line.setAttribute("x2", x(i));
         dot.setAttribute("cx", x(i));
-        dot.setAttribute("cy", y(values[i]));
+        dot.setAttribute("cy", values[i] == null ? y(bottom) : y(values[i]));
         dot.style.display = values[i] == null ? "none" : "";
       },
       closest(e) {
@@ -893,7 +956,7 @@
   }
 
   let chartObserver;
-  function renderDiseaseDetail(c, d, index) {
+  function renderDiseaseDetail(c, d, index, seriesEnd) {
     const weeks = d.weeks,
       slider = el("scrub"),
       metric = el("metric"),
@@ -908,7 +971,7 @@
       width = host.clientWidth;
       height = host.clientHeight;
       const key = metric.value,
-        chart = plot(host, weeks, key, false, animate);
+        chart = plot(host, weeks, key, false, animate, seriesEnd);
       setText("metric-label", metric.selectedOptions[0].text);
       function inspect(i, glide = true) {
         const from = +slider.value;
@@ -927,8 +990,12 @@
         el("next").disabled = i === weeks.length - 1;
         document.querySelector(".chart-help").textContent =
           weeks.length === 1
-            ? "Only one report is available for this series."
-            : "Drag to inspect reports. Breaks mark missing weeks.";
+            ? key.endsWith("_cum")
+              ? "Only one report is available. A dashed flat extension means no newer report is available."
+              : "Only one report is available for this series."
+            : key.endsWith("_cum")
+              ? "Drag to inspect reports. Dashed flat sections carry forward the last total when no new report is available."
+              : "Drag to inspect reports. Missing weeks stay blank; increases are never interpolated.";
         rail.style.setProperty(
           "--progress",
           weeks.length === 1 ? "50%" : (100 * i) / (weeks.length - 1) + "%",
