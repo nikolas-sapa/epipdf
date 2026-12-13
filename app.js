@@ -93,6 +93,7 @@
       recomputeAdded(data);
       navigation();
       renderLedeStats(data);
+      renderAscii(data, geo);
       renderLedger(data, res[3]);
       const open = renderAtlas(data, geo);
       renderGhana(data, open);
@@ -120,6 +121,60 @@
       });
     });
     return w;
+  }
+
+  /* ---------- ASCII renderings (drawn from the data, not decoration) ---------- */
+  function renderAscii(data, geo) {
+    const pre = el("ascii-africa");
+    if (pre) {
+      const cols = 78, rows = 34, W = 760, H = 660;
+      const proj = makeProjection(W, H, [-19, -35.5, 52, 38]);
+      const ctx = document.createElement("canvas").getContext("2d");
+      const shapes = geo.features.map((f) => [f.properties.iso3, new Path2D(geoPath(f.geometry, proj))]);
+      const byIso = Object.fromEntries(data.countries.map((c) => [c.iso3, c]));
+      const total = (iso) => {
+        const d = byIso[iso]?.diseases.find((x) => x.disease === "cholera");
+        return d ? d.weeks.reduce((t, w) => t + Math.max(0, w.cases_new || 0), 0) : 0;
+      };
+      const band = (n) => (n <= 0 ? 0 : n < 1000 ? 1 : n < 5000 ? 2 : n < 20000 ? 3 : 4);
+      const glyph = [".", ":", "+", "#", "@"];
+      const cache = {};
+      let html = "";
+      for (let y = 0; y < rows; y++) {
+        let line = "";
+        for (let x = 0; x < cols; x++) {
+          const cx = ((x + 0.5) * W) / cols, cy = ((y + 0.5) * H) / rows;
+          const hit = shapes.find(([, p]) => ctx.isPointInPath(p, cx, cy));
+          const iso = hit ? hit[0] : null;
+          if (!iso) { line += " "; continue; }
+          const b = (cache[iso] ??= band(total(iso)));
+          line += '<b class="a' + b + '">' + glyph[b] + "</b>";
+        }
+        html += line + "\n";
+      }
+      pre.innerHTML = html;
+    }
+    const pipe = el("ascii-pipeline");
+    if (pipe) {
+      const a = data.meta.audit || {}, L = data.meta.ledger || {};
+      const series = data.countries.reduce((t, c) => t + c.diseases.length, 0);
+      const rowsN = (L.arith_pass || 0) + (L.arith_fail || 0);
+      const f = (v) => fmt.format(v);
+      const box = (t, n) => ["┌" + "─".repeat(16) + "┐", "│ " + t.padEnd(15) + "│", "│ " + n.padEnd(15) + "│", "└" + "─".repeat(16) + "┘"];
+      const cols = [
+        box("WHO bulletins", f(data.meta.bulletins_processed) + " PDFs"),
+        box("table rows", f(rowsN) + " rows"),
+        box("audit", a.pass_rate + "% pass"),
+        box("atlas", f(series) + " series"),
+      ];
+      const out = [0, 1, 2, 3].map((r) => cols.map((c) => c[r]).join(r === 1 || r === 2 ? (r === 1 ? " ──▶ " : "     ") : "     "));
+      out.push(
+        "",
+        "  " + f(a.cells_total) + " numeric cells checked · " + f(L.rows_excluded) + " rows excluded · " +
+          a.agreement_pct + "% parser agreement",
+      );
+      pipe.textContent = out.join("\n");
+    }
   }
 
   function renderLedeStats(data) {
