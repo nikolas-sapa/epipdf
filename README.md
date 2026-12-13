@@ -6,6 +6,14 @@ WHO AFRO's weekly outbreak bulletins are the authoritative public record of outb
 
 Built for the Blind Spot Hackathon 2026, theme: *After the headlines*.
 
+## See it
+
+| | |
+|---|---|
+| ![Africa outbreak atlas — disease-aware choropleth with per-country drilldown](docs/screenshots/atlas-overview.png) | ![Ghana cholera reconstruction — 24 cases in Ada to the 7,098-case plateau](docs/screenshots/ghana-cholera.png) |
+| ![Verification ledger — every audit result published, including what was excluded](docs/screenshots/verification-ledger.png) | ![Source artifact — the bulletin row is the unit of evidence](docs/screenshots/bulletin-provenance.png) |
+
+
 ## Snapshot
 
 Current generated dataset: 13 December 2026. Numbers below are read from `data/outbreaks.json` and `data/audit.json`, not written from memory.
