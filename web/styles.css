@@ -717,8 +717,18 @@ h1 {
 .disease {
   max-width: 46%;
   flex-shrink: 0;
-  padding: 6px 12px;
+  padding: 2px 10px;
   font-size: 14px;
+}
+.disease-texture {
+  width: 54px;
+  height: 36px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--soft);
+  box-shadow: 0 0 0 1px #b9cec3;
+  image-rendering: pixelated;
+  object-fit: cover;
 }
 .disease .icon:first-of-type {
   color: var(--accent);
@@ -2049,9 +2059,13 @@ h1 {
     height: 21px;
   }
   .disease {
-    padding: 5px 10px;
+    padding: 4px 9px;
     gap: 6px;
     font-size: 13px;
+  }
+  .disease-texture {
+    width: 34px;
+    height: 23px;
   }
   .report {
     font-size: 12px;
@@ -2241,8 +2255,17 @@ h1 {
     gap: 7px;
     font-size: 11px;
   }
+  .disease {
+    padding-inline: 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
   .disease .icon:first-child {
     display: none;
+  }
+  .disease-texture {
+    width: 28px;
+    height: 19px;
   }
   .panel-stats div + div {
     padding-left: 8px;

@@ -661,6 +661,8 @@
       function update(index) {
         if (el("disease-label").textContent !== disease.selectedOptions[0].text) enter(el("disease-label"));
         setText("disease-label", disease.selectedOptions[0].text);
+        const slug = disease.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        el("disease-texture").src = "assets/disease-textures/" + slug + ".png";
         renderDiseaseDetail(c, series[disease.selectedIndex], index, end);
       }
       disease.onchange = () => {

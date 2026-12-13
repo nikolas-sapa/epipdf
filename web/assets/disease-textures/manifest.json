@@ -1,0 +1,775 @@
+{
+  "source": "web/data/outbreaks.json",
+  "generator": "pipeline/generate_art_assets.py",
+  "canvas": {
+    "width": 48,
+    "height": 32,
+    "supersample": 4,
+    "dither": "8x8 ordered Bayer, 1-bit ink/paper"
+  },
+  "normalization_maxima": {
+    "rows": 1749,
+    "countries": 47,
+    "case_additions": 14727093,
+    "peak_cases_cum": 10225938
+  },
+  "parameter_note": "case_additions sums published cases_new values; peaks are maximum cumulative values. Seeds hash the exact disease label and input statistics. Counts, densities, spread, scale and ink strength derive from those inputs; form families key off published disease labels, with any future fallback indexed by the data-derived seed.",
+  "diseases": [
+    {
+      "disease": "anthrax",
+      "slug": "anthrax",
+      "asset": "assets/disease-textures/anthrax.png",
+      "input_statistics": {
+        "rows": 290,
+        "countries": 7,
+        "weeks": 109,
+        "bulletins": 109,
+        "case_additions": 1413,
+        "peak_cases_cum": 895,
+        "peak_deaths_cum": 11
+      },
+      "derived_parameters": {
+        "seed_sha256": "cdc4e1e391ab63345f9d96bc9fef670b3b0d06a9b9b7eb43e153ada33421d69e",
+        "form_family": "colony-field",
+        "base_density": 0.002663,
+        "case_signal": 0.439509,
+        "evidence_density": 0.165809,
+        "geographic_spread": 0.148936,
+        "severity_ratio": 0.012291,
+        "ink_strength": 0.605275,
+        "motif_count": 7,
+        "spatial_spread": 0.387234,
+        "scale": 0.973384
+      }
+    },
+    {
+      "disease": "buruli ulcer",
+      "slug": "buruli-ulcer",
+      "asset": "assets/disease-textures/buruli-ulcer.png",
+      "input_statistics": {
+        "rows": 12,
+        "countries": 1,
+        "weeks": 12,
+        "bulletins": 12,
+        "case_additions": 151,
+        "peak_cases_cum": 454,
+        "peak_deaths_cum": 0
+      },
+      "derived_parameters": {
+        "seed_sha256": "68f96316b2a425a15997826cb87ca2c3c8ff083c4bfa8fe9264bed9f96aad0e7",
+        "form_family": "lesion-rings",
+        "base_density": 0.002027,
+        "case_signal": 0.37919,
+        "evidence_density": 0.006861,
+        "geographic_spread": 0.021277,
+        "severity_ratio": 0.0,
+        "ink_strength": 0.586173,
+        "motif_count": 6,
+        "spatial_spread": 0.295319,
+        "scale": 0.946844
+      }
+    },
+    {
+      "disease": "cchf",
+      "slug": "cchf",
+      "asset": "assets/disease-textures/cchf.png",
+      "input_statistics": {
+        "rows": 126,
+        "countries": 3,
+        "weeks": 81,
+        "bulletins": 81,
+        "case_additions": 38,
+        "peak_cases_cum": 18,
+        "peak_deaths_cum": 4
+      },
+      "derived_parameters": {
+        "seed_sha256": "8cc6c9c2dfe0755c19b99db83fa0eca15200aef60176b166cef82750527e8f90",
+        "form_family": "filament-plates",
+        "base_density": 0.002288,
+        "case_signal": 0.221964,
+        "evidence_density": 0.072041,
+        "geographic_spread": 0.06383,
+        "severity_ratio": 0.222222,
+        "ink_strength": 0.58215,
+        "motif_count": 5,
+        "spatial_spread": 0.325957,
+        "scale": 0.877664
+      }
+    },
+    {
+      "disease": "chikungunya",
+      "slug": "chikungunya",
+      "asset": "assets/disease-textures/chikungunya.png",
+      "input_statistics": {
+        "rows": 121,
+        "countries": 8,
+        "weeks": 103,
+        "bulletins": 103,
+        "case_additions": 2390,
+        "peak_cases_cum": 1583,
+        "peak_deaths_cum": 0
+      },
+      "derived_parameters": {
+        "seed_sha256": "488b709633ba4a8e3ca374a9844cac535fe4f20503ad6f78c0b4b1ad7a87ac29",
+        "form_family": "vector-drift",
+        "base_density": 0.002277,
+        "case_signal": 0.471334,
+        "evidence_density": 0.069182,
+        "geographic_spread": 0.170213,
+        "severity_ratio": 0.0,
+        "ink_strength": 0.611974,
+        "motif_count": 7,
+        "spatial_spread": 0.402553,
+        "scale": 0.987387
+      }
+    },
+    {
+      "disease": "cholera",
+      "slug": "cholera",
+      "asset": "assets/disease-textures/cholera.png",
+      "input_statistics": {
+        "rows": 1426,
+        "countries": 26,
+        "weeks": 110,
+        "bulletins": 110,
+        "case_additions": 1004105,
+        "peak_cases_cum": 109908,
+        "peak_deaths_cum": 2529
+      },
+      "derived_parameters": {
+        "seed_sha256": "c25bbae11adc7067ef29c2c59d7facee58e93b969388399ef614073492af6c5c",
+        "form_family": "vibrio-motes",
+        "base_density": 0.005261,
+        "case_signal": 0.837288,
+        "evidence_density": 0.815323,
+        "geographic_spread": 0.553191,
+        "severity_ratio": 0.02301,
+        "ink_strength": 0.718583,
+        "motif_count": 12,
+        "spatial_spread": 0.678298,
+        "scale": 1.148407
+      }
+    },
+    {
+      "disease": "covid-19",
+      "slug": "covid-19",
+      "asset": "assets/disease-textures/covid-19.png",
+      "input_statistics": {
+        "rows": 48,
+        "countries": 47,
+        "weeks": 2,
+        "bulletins": 2,
+        "case_additions": 0,
+        "peak_cases_cum": 4072533,
+        "peak_deaths_cum": 102595
+      },
+      "derived_parameters": {
+        "seed_sha256": "aa8cae357d44ba6b89877acdba5ea7ef1a6caa42b754da583803ee1f93ff0beb",
+        "form_family": "colony-field",
+        "base_density": 0.00211,
+        "case_signal": 0.942959,
+        "evidence_density": 0.027444,
+        "geographic_spread": 1.0,
+        "severity_ratio": 0.025192,
+        "ink_strength": 0.748563,
+        "motif_count": 15,
+        "spatial_spread": 1.0,
+        "scale": 1.194902
+      }
+    },
+    {
+      "disease": "dengue",
+      "slug": "dengue",
+      "asset": "assets/disease-textures/dengue.png",
+      "input_statistics": {
+        "rows": 625,
+        "countries": 20,
+        "weeks": 107,
+        "bulletins": 107,
+        "case_additions": 202252,
+        "peak_cases_cum": 156870,
+        "peak_deaths_cum": 714
+      },
+      "derived_parameters": {
+        "seed_sha256": "22ca29fc985c76dbaa558822f9cd0262d6da5d373aab3d2ae30d764eac22f974",
+        "form_family": "vector-drift",
+        "base_density": 0.003429,
+        "case_signal": 0.741193,
+        "evidence_density": 0.357347,
+        "geographic_spread": 0.425532,
+        "severity_ratio": 0.004552,
+        "ink_strength": 0.688353,
+        "motif_count": 10,
+        "spatial_spread": 0.586383,
+        "scale": 1.106125
+      }
+    },
+    {
+      "disease": "diphtheria",
+      "slug": "diphtheria",
+      "asset": "assets/disease-textures/diphtheria.png",
+      "input_statistics": {
+        "rows": 420,
+        "countries": 11,
+        "weeks": 110,
+        "bulletins": 110,
+        "case_additions": 155805,
+        "peak_cases_cum": 61570,
+        "peak_deaths_cum": 2143
+      },
+      "derived_parameters": {
+        "seed_sha256": "19bab289a81a31acf3a59a4f67f62983f7b9662f6a42b09fe6d94a1b794fdbb4",
+        "form_family": "colony-field",
+        "base_density": 0.002961,
+        "case_signal": 0.7244,
+        "evidence_density": 0.240137,
+        "geographic_spread": 0.234043,
+        "severity_ratio": 0.034806,
+        "ink_strength": 0.689097,
+        "motif_count": 9,
+        "spatial_spread": 0.448511,
+        "scale": 1.098736
+      }
+    },
+    {
+      "disease": "dysentery",
+      "slug": "dysentery",
+      "asset": "assets/disease-textures/dysentery.png",
+      "input_statistics": {
+        "rows": 13,
+        "countries": 1,
+        "weeks": 13,
+        "bulletins": 13,
+        "case_additions": 0,
+        "peak_cases_cum": 506,
+        "peak_deaths_cum": 0
+      },
+      "derived_parameters": {
+        "seed_sha256": "ad134a9bc277249dc666efed520e66f59346a6b5ef121dc83f755fe8331a59e3",
+        "form_family": "vibrio-motes",
+        "base_density": 0.00203,
+        "case_signal": 0.385895,
+        "evidence_density": 0.007433,
+        "geographic_spread": 0.021277,
+        "severity_ratio": 0.0,
+        "ink_strength": 0.588051,
+        "motif_count": 6,
+        "spatial_spread": 0.295319,
+        "scale": 0.949794
+      }
+    },
+    {
+      "disease": "ebola",
+      "slug": "ebola",
+      "asset": "assets/disease-textures/ebola.png",
+      "input_statistics": {
+        "rows": 17,
+        "countries": 3,
+        "weeks": 15,
+        "bulletins": 15,
+        "case_additions": 8950,
+        "peak_cases_cum": 8978,
+        "peak_deaths_cum": 4336
+      },
+      "derived_parameters": {
+        "seed_sha256": "94930a8f477cf37f121ad9b0775112c5acaed9b6ba5a64d5d665696dd025bb61",
+        "form_family": "filament-plates",
+        "base_density": 0.002039,
+        "case_signal": 0.563965,
+        "evidence_density": 0.00972,
+        "geographic_spread": 0.06383,
+        "severity_ratio": 0.482958,
+        "ink_strength": 0.724843,
+        "motif_count": 7,
+        "spatial_spread": 0.325957,
+        "scale": 1.028145
+      }
+    },
+    {
+      "disease": "heavy metal poisoning",
+      "slug": "heavy-metal-poisoning",
+      "asset": "assets/disease-textures/heavy-metal-poisoning.png",
+      "input_statistics": {
+        "rows": 11,
+        "countries": 1,
+        "weeks": 11,
+        "bulletins": 11,
+        "case_additions": 163,
+        "peak_cases_cum": 177,
+        "peak_deaths_cum": 5
+      },
+      "derived_parameters": {
+        "seed_sha256": "0dcb72eb31608f8c6e1d581173bdc3790bf63a8d9d02092371b827da14a8905b",
+        "form_family": "sparse-traces",
+        "base_density": 0.002025,
+        "case_signal": 0.321044,
+        "evidence_density": 0.006289,
+        "geographic_spread": 0.021277,
+        "severity_ratio": 0.028249,
+        "ink_strength": 0.574977,
+        "motif_count": 5,
+        "spatial_spread": 0.295319,
+        "scale": 0.921259
+      }
+    },
+    {
+      "disease": "hepatitis",
+      "slug": "hepatitis",
+      "asset": "assets/disease-textures/hepatitis.png",
+      "input_statistics": {
+        "rows": 170,
+        "countries": 6,
+        "weeks": 65,
+        "bulletins": 65,
+        "case_additions": 9141,
+        "peak_cases_cum": 7473,
+        "peak_deaths_cum": 95
+      },
+      "derived_parameters": {
+        "seed_sha256": "6e9196d7a06c265e0c5e6c890ede9b1ddc9393d4358cc165d616f49015bbf9fd",
+        "form_family": "colony-field",
+        "base_density": 0.002389,
+        "case_signal": 0.552599,
+        "evidence_density": 0.097198,
+        "geographic_spread": 0.12766,
+        "severity_ratio": 0.012712,
+        "ink_strength": 0.637016,
+        "motif_count": 8,
+        "spatial_spread": 0.371915,
+        "scale": 1.023143
+      }
+    },
+    {
+      "disease": "lassa fever",
+      "slug": "lassa-fever",
+      "asset": "assets/disease-textures/lassa-fever.png",
+      "input_statistics": {
+        "rows": 282,
+        "countries": 4,
+        "weeks": 110,
+        "bulletins": 110,
+        "case_additions": 29992,
+        "peak_cases_cum": 8218,
+        "peak_deaths_cum": 263
+      },
+      "derived_parameters": {
+        "seed_sha256": "2381615213b2b87d8d2fb4bfa3de5887c8503a3a367ac16c8f2adc7db1b9cd3a",
+        "form_family": "filament-plates",
+        "base_density": 0.002645,
+        "case_signal": 0.624574,
+        "evidence_density": 0.161235,
+        "geographic_spread": 0.085106,
+        "severity_ratio": 0.032003,
+        "ink_strength": 0.660641,
+        "motif_count": 8,
+        "spatial_spread": 0.341277,
+        "scale": 1.054813
+      }
+    },
+    {
+      "disease": "leishmaniasis",
+      "slug": "leishmaniasis",
+      "asset": "assets/disease-textures/leishmaniasis.png",
+      "input_statistics": {
+        "rows": 22,
+        "countries": 1,
+        "weeks": 22,
+        "bulletins": 22,
+        "case_additions": 61,
+        "peak_cases_cum": 2395,
+        "peak_deaths_cum": 54
+      },
+      "derived_parameters": {
+        "seed_sha256": "92732a437e30e6299692606cf2f66184d7fe1be5f88af0f51910f4681f33329e",
+        "form_family": "colony-field",
+        "base_density": 0.00205,
+        "case_signal": 0.482116,
+        "evidence_density": 0.012579,
+        "geographic_spread": 0.021277,
+        "severity_ratio": 0.022547,
+        "ink_strength": 0.619051,
+        "motif_count": 7,
+        "spatial_spread": 0.295319,
+        "scale": 0.992131
+      }
+    },
+    {
+      "disease": "leptospirosis",
+      "slug": "leptospirosis",
+      "asset": "assets/disease-textures/leptospirosis.png",
+      "input_statistics": {
+        "rows": 17,
+        "countries": 1,
+        "weeks": 17,
+        "bulletins": 17,
+        "case_additions": 35,
+        "peak_cases_cum": 55,
+        "peak_deaths_cum": 9
+      },
+      "derived_parameters": {
+        "seed_sha256": "013ebd052357d488daf035b43bddbfc46a96638a30945e334d5bf3fb48517ab2",
+        "form_family": "vibrio-motes",
+        "base_density": 0.002039,
+        "case_signal": 0.249395,
+        "evidence_density": 0.00972,
+        "geographic_spread": 0.021277,
+        "severity_ratio": 0.163636,
+        "ink_strength": 0.579285,
+        "motif_count": 5,
+        "spatial_spread": 0.295319,
+        "scale": 0.889734
+      }
+    },
+    {
+      "disease": "malaria",
+      "slug": "malaria",
+      "asset": "assets/disease-textures/malaria.png",
+      "input_statistics": {
+        "rows": 182,
+        "countries": 6,
+        "weeks": 94,
+        "bulletins": 94,
+        "case_additions": 14727093,
+        "peak_cases_cum": 10225938,
+        "peak_deaths_cum": 1342
+      },
+      "derived_parameters": {
+        "seed_sha256": "da6dcad1c23b7a01d8e28dcb00b6cdfea52d3748c926ced9a2305c023fe5b0b7",
+        "form_family": "vector-drift",
+        "base_density": 0.002416,
+        "case_signal": 1.0,
+        "evidence_density": 0.104059,
+        "geographic_spread": 0.12766,
+        "severity_ratio": 0.000131,
+        "ink_strength": 0.760024,
+        "motif_count": 11,
+        "spatial_spread": 0.371915,
+        "scale": 1.22
+      }
+    },
+    {
+      "disease": "marburg",
+      "slug": "marburg",
+      "asset": "assets/disease-textures/marburg.png",
+      "input_statistics": {
+        "rows": 20,
+        "countries": 3,
+        "weeks": 20,
+        "bulletins": 20,
+        "case_additions": 8,
+        "peak_cases_cum": 66,
+        "peak_deaths_cum": 15
+      },
+      "derived_parameters": {
+        "seed_sha256": "88e2cf5d76ea2a9baf5e827baebf9b009172576620ca52813911e17c1be19180",
+        "form_family": "filament-plates",
+        "base_density": 0.002046,
+        "case_signal": 0.260507,
+        "evidence_density": 0.011435,
+        "geographic_spread": 0.06383,
+        "severity_ratio": 0.227273,
+        "ink_strength": 0.593851,
+        "motif_count": 5,
+        "spatial_spread": 0.325957,
+        "scale": 0.894623
+      }
+    },
+    {
+      "disease": "measles",
+      "slug": "measles",
+      "asset": "assets/disease-textures/measles.png",
+      "input_statistics": {
+        "rows": 1749,
+        "countries": 30,
+        "weeks": 110,
+        "bulletins": 110,
+        "case_additions": 726863,
+        "peak_cases_cum": 305404,
+        "peak_deaths_cum": 5684
+      },
+      "derived_parameters": {
+        "seed_sha256": "11dea6378fd990e8b15aaeac824ee2ee0bc4124e9a197e6155802d6a9130d1b2",
+        "form_family": "lesion-rings",
+        "base_density": 0.006,
+        "case_signal": 0.817712,
+        "evidence_density": 1.0,
+        "geographic_spread": 0.638298,
+        "severity_ratio": 0.018611,
+        "ink_strength": 0.712309,
+        "motif_count": 12,
+        "spatial_spread": 0.739574,
+        "scale": 1.139793
+      }
+    },
+    {
+      "disease": "meningitis",
+      "slug": "meningitis",
+      "asset": "assets/disease-textures/meningitis.png",
+      "input_statistics": {
+        "rows": 183,
+        "countries": 6,
+        "weeks": 92,
+        "bulletins": 92,
+        "case_additions": 11286,
+        "peak_cases_cum": 4691,
+        "peak_deaths_cum": 331
+      },
+      "derived_parameters": {
+        "seed_sha256": "16d583b165a954c5e310da7aec919cab06ed1465b66200ac4cd4d9a7cb3af28c",
+        "form_family": "colony-field",
+        "base_density": 0.002419,
+        "case_signal": 0.565362,
+        "evidence_density": 0.104631,
+        "geographic_spread": 0.12766,
+        "severity_ratio": 0.070561,
+        "ink_strength": 0.651002,
+        "motif_count": 8,
+        "spatial_spread": 0.371915,
+        "scale": 1.028759
+      }
+    },
+    {
+      "disease": "mpox",
+      "slug": "mpox",
+      "asset": "assets/disease-textures/mpox.png",
+      "input_statistics": {
+        "rows": 1553,
+        "countries": 32,
+        "weeks": 110,
+        "bulletins": 110,
+        "case_additions": 320635,
+        "peak_cases_cum": 154800,
+        "peak_deaths_cum": 2175
+      },
+      "derived_parameters": {
+        "seed_sha256": "7845b69ecd2a92b652e56bc02726c6ef8e9971ee5613971ece4837bb225bb69a",
+        "form_family": "lesion-rings",
+        "base_density": 0.005552,
+        "case_signal": 0.768125,
+        "evidence_density": 0.887936,
+        "geographic_spread": 0.680851,
+        "severity_ratio": 0.01405,
+        "ink_strength": 0.697604,
+        "motif_count": 12,
+        "spatial_spread": 0.770213,
+        "scale": 1.117975
+      }
+    },
+    {
+      "disease": "plague",
+      "slug": "plague",
+      "asset": "assets/disease-textures/plague.png",
+      "input_statistics": {
+        "rows": 13,
+        "countries": 1,
+        "weeks": 13,
+        "bulletins": 13,
+        "case_additions": 160,
+        "peak_cases_cum": 259,
+        "peak_deaths_cum": 7
+      },
+      "derived_parameters": {
+        "seed_sha256": "899d470515742be753ce05653a3e130c91d49898ea7e3d50c817e0db5e942f35",
+        "form_family": "colony-field",
+        "base_density": 0.00203,
+        "case_signal": 0.344519,
+        "evidence_density": 0.007433,
+        "geographic_spread": 0.021277,
+        "severity_ratio": 0.027027,
+        "ink_strength": 0.58133,
+        "motif_count": 6,
+        "spatial_spread": 0.295319,
+        "scale": 0.931588
+      }
+    },
+    {
+      "disease": "polio",
+      "slug": "polio",
+      "asset": "assets/disease-textures/polio.png",
+      "input_statistics": {
+        "rows": 839,
+        "countries": 24,
+        "weeks": 110,
+        "bulletins": 110,
+        "case_additions": 857,
+        "peak_cases_cum": 489,
+        "peak_deaths_cum": 0
+      },
+      "derived_parameters": {
+        "seed_sha256": "ddd7b3443f52088010e4d49403859a5a3b34295fa18903d6362fac371831a3e0",
+        "form_family": "colony-field",
+        "base_density": 0.003919,
+        "case_signal": 0.409241,
+        "evidence_density": 0.479703,
+        "geographic_spread": 0.510638,
+        "severity_ratio": 0.0,
+        "ink_strength": 0.594587,
+        "motif_count": 8,
+        "spatial_spread": 0.64766,
+        "scale": 0.960066
+      }
+    },
+    {
+      "disease": "rift valley fever",
+      "slug": "rift-valley-fever",
+      "asset": "assets/disease-textures/rift-valley-fever.png",
+      "input_statistics": {
+        "rows": 134,
+        "countries": 7,
+        "weeks": 63,
+        "bulletins": 63,
+        "case_additions": 1443,
+        "peak_cases_cum": 561,
+        "peak_deaths_cum": 31
+      },
+      "derived_parameters": {
+        "seed_sha256": "3a7c804a050c268a5c27f832b632bd95c74e0bd283df89ded0d9b4034a060837",
+        "form_family": "vector-drift",
+        "base_density": 0.002306,
+        "case_signal": 0.440781,
+        "evidence_density": 0.076615,
+        "geographic_spread": 0.148936,
+        "severity_ratio": 0.055258,
+        "ink_strength": 0.613365,
+        "motif_count": 7,
+        "spatial_spread": 0.387234,
+        "scale": 0.973943
+      }
+    },
+    {
+      "disease": "undiagnosed illness",
+      "slug": "undiagnosed-illness",
+      "asset": "assets/disease-textures/undiagnosed-illness.png",
+      "input_statistics": {
+        "rows": 43,
+        "countries": 2,
+        "weeks": 23,
+        "bulletins": 23,
+        "case_additions": 1279,
+        "peak_cases_cum": 2006,
+        "peak_deaths_cum": 122
+      },
+      "derived_parameters": {
+        "seed_sha256": "9dd5366ca6e29860efffa04d5a914f92111f6a93180aa4e0e6f836b1ea0f6503",
+        "form_family": "sparse-traces",
+        "base_density": 0.002098,
+        "case_signal": 0.471139,
+        "evidence_density": 0.024585,
+        "geographic_spread": 0.042553,
+        "severity_ratio": 0.060818,
+        "ink_strength": 0.622866,
+        "motif_count": 7,
+        "spatial_spread": 0.310638,
+        "scale": 0.987301
+      }
+    },
+    {
+      "disease": "unknown illness",
+      "slug": "unknown-illness",
+      "asset": "assets/disease-textures/unknown-illness.png",
+      "input_statistics": {
+        "rows": 1,
+        "countries": 1,
+        "weeks": 1,
+        "bulletins": 1,
+        "case_additions": 0,
+        "peak_cases_cum": 431,
+        "peak_deaths_cum": 53
+      },
+      "derived_parameters": {
+        "seed_sha256": "cc318bbcc83e795ec906fc4d0b4c3d74a36a3f71fa0347c4f6e99475bb8ee455",
+        "form_family": "sparse-traces",
+        "base_density": 0.002002,
+        "case_signal": 0.375977,
+        "evidence_density": 0.000572,
+        "geographic_spread": 0.021277,
+        "severity_ratio": 0.12297,
+        "ink_strength": 0.607408,
+        "motif_count": 6,
+        "spatial_spread": 0.295319,
+        "scale": 0.94543
+      }
+    },
+    {
+      "disease": "west nile fever",
+      "slug": "west-nile-fever",
+      "asset": "assets/disease-textures/west-nile-fever.png",
+      "input_statistics": {
+        "rows": 11,
+        "countries": 1,
+        "weeks": 11,
+        "bulletins": 11,
+        "case_additions": 3,
+        "peak_cases_cum": 4,
+        "peak_deaths_cum": 0
+      },
+      "derived_parameters": {
+        "seed_sha256": "cd8dd19f7bcd41a9b6d9d9cafdaba6218e417bc7fbb7b2cd7b8dc644a5327da5",
+        "form_family": "vector-drift",
+        "base_density": 0.002025,
+        "case_signal": 0.099715,
+        "evidence_density": 0.006289,
+        "geographic_spread": 0.021277,
+        "severity_ratio": 0.0,
+        "ink_strength": 0.50792,
+        "motif_count": 4,
+        "spatial_spread": 0.295319,
+        "scale": 0.823874
+      }
+    },
+    {
+      "disease": "yellow fever",
+      "slug": "yellow-fever",
+      "asset": "assets/disease-textures/yellow-fever.png",
+      "input_statistics": {
+        "rows": 193,
+        "countries": 9,
+        "weeks": 79,
+        "bulletins": 79,
+        "case_additions": 159,
+        "peak_cases_cum": 139,
+        "peak_deaths_cum": 13
+      },
+      "derived_parameters": {
+        "seed_sha256": "7492a874687d31922c63e660a6b83dce7d1579aa826589157a2bc381928b082e",
+        "form_family": "vector-drift",
+        "base_density": 0.002441,
+        "case_signal": 0.307489,
+        "evidence_density": 0.110349,
+        "geographic_spread": 0.191489,
+        "severity_ratio": 0.093525,
+        "ink_strength": 0.582932,
+        "motif_count": 6,
+        "spatial_spread": 0.417872,
+        "scale": 0.915295
+      }
+    },
+    {
+      "disease": "zika",
+      "slug": "zika",
+      "asset": "assets/disease-textures/zika.png",
+      "input_statistics": {
+        "rows": 47,
+        "countries": 3,
+        "weeks": 30,
+        "bulletins": 30,
+        "case_additions": 0,
+        "peak_cases_cum": 22,
+        "peak_deaths_cum": 0
+      },
+      "derived_parameters": {
+        "seed_sha256": "98c6b3fecfad6563be1fa25246969babdacab5d340c2d648f18adbccb1f4720c",
+        "form_family": "colony-field",
+        "base_density": 0.002107,
+        "case_signal": 0.194263,
+        "evidence_density": 0.026872,
+        "geographic_spread": 0.06383,
+        "severity_ratio": 0.0,
+        "ink_strength": 0.534394,
+        "motif_count": 5,
+        "spatial_spread": 0.325957,
+        "scale": 0.865476
+      }
+    }
+  ]
+}
