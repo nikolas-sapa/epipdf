@@ -2602,3 +2602,7 @@ dialog[open]::backdrop {
 }
 
 .chart-summary { margin: 4px 0 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+/* Remove the dithered strip under the atlas intro */
+.intro::after { display: none; }
+.intro { border-bottom: 0; }
