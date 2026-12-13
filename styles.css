@@ -95,6 +95,9 @@ button:enabled:hover {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+.ghana-grid :focus-visible {
+  outline-color: #8cf5b9;
+}
 svg,
 img {
   display: block;
