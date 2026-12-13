@@ -31,7 +31,7 @@
     <div class="section-inner">
       <div class="intro">
         <div><small>WHO AFRICA &nbsp; / &nbsp; WEEKLY BULLETINS</small>
-        <h1>Africa outbreak atlas</h1></div>
+        <h1>Africa outbreak atlas</h1><p class="intro-copy">Outbreak data, reconstructed from WHO bulletins. Explore the record, trace the source, and see how each figure was checked.</p><div class="intro-links"><a href="#ghana">Explore the Ghana story <span aria-hidden="true">↗</span></a><a href="#ledger">How we verify <span aria-hidden="true">↗</span></a></div></div>
         <label>Explore a country <select id="country"><option value="">Choose country</option></select></label>
       </div>
       <div class="atlas-grid">
@@ -50,7 +50,7 @@
             <p>Select a country on the map to read its outbreak record — weekly incidence, cumulative curves, deaths, and the bulletin page behind every number.</p>
           </div>
           <div class="panel-content hidden" id="panel-content">
-            <div class="panel-head">
+            <p class="panel-eyebrow">COUNTRY RECORD <span> / </span> SELECT A DISEASE</p><div class="panel-head">
               <h3 id="panel-country">—</h3>
               <button id="panel-clear" type="button" class="panel-clear">clear</button>
             </div>
@@ -64,7 +64,7 @@
             <div id="detail-chart" class="detail-chart" role="img" aria-label="Weekly incidence chart"></div>
             <p class="chart-help">Select a point or move the slider to inspect a report. Breaks indicate missing weeks.</p>
             <input id="scrub" type="range" aria-label="Inspect report week" min="0" value="0">
-            <p class="panel-sources" id="p-sources"></p>
+            <div class="source-box"><span>REPORT SOURCE</span><p class="panel-sources" id="p-sources"></p><a href="https://www.afro.who.int/health-topics/disease-outbreaks/outbreaks-and-other-emergencies-updates" target="_blank" rel="noopener noreferrer">Browse WHO bulletins ↗</a></div>
           </div>
         </aside>
       </div>
@@ -80,7 +80,7 @@
             In 2022 and 2023, cholera in Africa was front-page news. Then the cameras left. The dying did not stop: 2024 was worse than the years that made the headlines, with more than two hundred thousand cases and four thousand deaths across the continent<sup class="fnref"><a href="#fn2">2</a></sup> — and the week-by-week record of it exists only as PDF bulletins, some of them scans of printed paper, published by WHO's Africa office and effectively unreadable by machine.<sup class="fnref"><a href="#fn10">10</a></sup>
           </p>
           <p>
-            No API serves this data. No public dataset reconstructs a single country's outbreak curve. Anyone — researcher, journalist, ministry, responder — who wants to know how an outbreak actually progressed must hand-copy numbers from over a hundred weekly PDFs. EpiPDF is the missing data layer: an extraction and verification pipeline that reads those bulletins, audits every number it extracts, and publishes the result openly — with bulletin identifiers and page numbers where available.
+            Researchers, journalists, ministries, and responders need outbreak data they can compare over time. EpiPDF provides a structured view of the bulletin record: an extraction and verification pipeline that reads those bulletins, audits every number it extracts, and publishes the result openly — with bulletin identifiers and page numbers where available.
           </p>
         </div>
         <dl class="data-strip" aria-label="Dataset summary">
