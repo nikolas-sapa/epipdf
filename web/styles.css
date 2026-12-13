@@ -2895,3 +2895,42 @@ a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .ascii-pipeline pre { font-size: 12.5px; line-height: 1.35; padding: 18px 20px; color: #e9e4da; overflow-x: auto; }
 @media (max-width: 899px) { .ascii-panel pre { font-size: 6.6px; } .ascii-pipeline pre { font-size: 10px; } }
 .pipeline-flow { display: none !important; } .hero-inner { align-items: center !important; }
+
+/* ==========================================================
+   Header refinement: one line at every width
+   ========================================================== */
+.masthead { border-bottom: 1px solid var(--line); }
+.top { height: 64px !important; gap: 20px !important; }
+nav a {
+  white-space: nowrap;
+  font-size: 13.5px !important;
+  font-weight: 550 !important;
+  letter-spacing: -0.005em;
+  color: var(--muted) !important;
+  transition: color 0.15s;
+}
+nav a:hover { color: var(--ink) !important; }
+nav a[aria-current] { color: var(--ink) !important; }
+nav:after { height: 1.5px !important; background: var(--accent) !important; }
+.brand { font-size: 21px !important; white-space: nowrap; }
+.search-trigger, .repo { white-space: nowrap; flex: none; }
+.repo { min-height: 36px !important; border-radius: 999px !important; padding: 0 14px !important; font-size: 13px !important; }
+@media (min-width: 900px) and (max-width: 1240px) {
+  nav { gap: 18px !important; }
+  .search-trigger span, .search-trigger kbd { display: none; }
+  .search-trigger { width: 36px; padding: 0; justify-content: center; margin-right: 0; }
+}
+@media (min-width: 900px) and (max-width: 1060px) {
+  .repo { padding: 0 10px !important; font-size: 0 !important; gap: 0 !important; }
+  .repo .icon:last-child { display: none; }
+  .repo .icon:first-child { width: 17px; height: 17px; }
+  nav { gap: 14px !important; }
+  nav a { font-size: 13px !important; }
+}
+
+/* Section rhythm */
+.section { padding-block: clamp(64px, 8vw, 112px) !important; }
+.section-label { margin-bottom: 14px; gap: 12px; }
+.section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.section-intro { margin-top: 14px; font-size: 16px; line-height: 1.65; }
+.ascii-head { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
