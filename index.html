@@ -24,11 +24,11 @@
   <body>
     <header class="masthead">
       <div class="top">
-        <a href="#atlas" class="brand"
+        <a href="#top" class="brand"
           ><img src="mark.svg?v=pulse-1" width="34" height="34" alt="" />EpiPDF</a
         >
         <nav id="nav" aria-label="Sections">
-          <a href="#atlas" aria-current="location">Atlas</a><a href="#ghana">Ghana story</a>
+          <a href="#top">Home</a><a href="#atlas">Atlas</a><a href="#ghana">Ghana story</a>
           <a href="#ledger">Verification</a><a href="#wire">Updates</a> <a href="#method">Method</a
           ><a href="#sources">Sources</a>
         </nav>
@@ -46,7 +46,7 @@
       </div>
     </header>
     <main>
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-inner">
           <div class="hero-copy">
             <p class="hero-kicker">Blind Spot Hackathon 2026 · After the headlines</p>
@@ -65,30 +65,17 @@
               <button class="hero-btn ghost" id="hero-search">Search a country <kbd>⌘K</kbd></button>
             </div>
           </div>
-          <figure class="hero-row">
-            <figcaption>Week 41, 2026 · printed page 10</figcaption>
-            <img src="assets/bulletin-kenya-ebola-w41-dither.png" alt="Kenya’s Ebola row as printed in the WHO Africa bulletin, week 41 of 2026: 1 case, 1 death" />
-            <dl>
-              <div><dt>Country</dt><dd>Kenya</dd></div>
-              <div><dt>Event</dt><dd>Ebola, imported from DR Congo</dd></div>
-              <div><dt>Cases</dt><dd>1</dd></div>
-              <div><dt>Deaths</dt><dd>1</dd></div>
-            </dl>
-            <p>Ebola crossed into Kenya in October 2026. In that week’s bulletin, it was a single row.</p>
-          </figure>
+          <a class="hero-note" href="#wire">
+            <img src="assets/bulletin-kenya-ebola-w41-dither.png" alt="" />
+            <span><b>Week 41, 2026.</b> Ebola crossed into Kenya. In that week’s bulletin it was a single row: 1 case, 1 death.</span>
+          </a>
         </div>
-        <dl class="hero-facts">
-          <div><dt id="hero-countries">—</dt><dd>countries</dd></div>
-          <div><dt id="hero-series">—</dt><dd>outbreak histories</dd></div>
-          <div><dt>2024–26</dt><dd>three years of weekly bulletins</dd></div>
-          <div><dt>100%</dt><dd>of reports linked to their source bulletin</dd></div>
-        </dl>
       </section>
       <section id="atlas" class="atlas-section">
         <div class="section-inner">
           <div class="intro">
             <div>
-              <h1>Africa outbreak atlas</h1>
+              <h2 class="atlas-title">Africa outbreak atlas</h2>
               <p>Explore outbreak data reconstructed from WHO Africa’s weekly bulletins.</p>
             </div>
             <dl class="data-strip" aria-label="Dataset summary">
