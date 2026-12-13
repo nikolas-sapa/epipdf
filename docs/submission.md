@@ -14,7 +14,7 @@ An outbreak does not end when attention moves elsewhere. In 2024, Africa CDC rep
 
 The historical record is difficult to use. WHO AFRO's weekly outbreak bulletins contain country and disease figures in PDF tables. A journalist, researcher, or responder trying to follow one outbreak across weeks must find and reconcile figures across reports. [WHO bulletin archive](https://www.afro.who.int/health-topics/disease-outbreaks/outbreaks-and-other-emergencies-updates)
 
-EpiPDF turns that record into an open, explorable dataset. In the current dashboard snapshot, **110 bulletins contribute 8,556 weekly observations to 265 country-and-disease series across 47 countries**. A reader can choose a country and disease, follow reported cases or deaths over time, and inspect the bulletin identifier associated with a report.
+EpiPDF turns that record into an open, explorable dataset. In the current dashboard snapshot, **110 bulletins contribute 8,568 weekly observations to 265 country-and-disease series across 47 countries**. A reader can choose a country and disease, follow reported cases or deaths over time, and inspect the bulletin identifier associated with a report.
 
 Ghana makes the value tangible. The extracted cholera series starts with 24 suspected cases in 2024 week 35 and reaches a reported peak of 7,098 cases and 51 deaths. The dashboard makes that trajectory visible while showing gaps and later changes in reported totals. [Explore Ghana](https://nikolas-sapa.github.io/epipdf/#ghana) · [Ghana reference data](../data/ghana_reference.json)
 
