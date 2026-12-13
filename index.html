@@ -10,7 +10,7 @@
     />
     <link rel="icon" href="mark.svg?v=grove-1" />
     <link rel="preload" as="font" href="fonts/inter.woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=grove-4" />
+    <link rel="stylesheet" href="styles.css?v=grove-5" />
   </head>
   <body>
     <header class="masthead">
@@ -206,6 +206,10 @@
               <div class="kicker">
                 <img src="flags/GHA.svg" width="23" alt="" /> Country spotlight &nbsp; / &nbsp; Ghana
               </div>
+              <div class="sparkline-row" aria-hidden="true">
+                <span class="sparkline-label">Printed cumulative curve</span>
+                <pre class="ghana-sparkline" id="ghana-sparkline"></pre>
+              </div>
               <h2>After the headlines</h2>
               <p>
                 The first available report lists <strong id="ghana-first"></strong> cholera cases in Ghana.
@@ -382,6 +386,39 @@
             <div><b>03</b><strong>Check</strong><span>Compare and audit</span></div>
             <div><b>04</b><strong>Explore</strong><span>Open data and charts</span></div>
           </div>
+          <figure class="source-artifact">
+            <div class="artifact-head">
+              <div>
+                <span class="artifact-kicker">Source artifact · ordered dither</span>
+                <h3>The bulletin row is the unit of evidence</h3>
+              </div>
+              <span class="artifact-note">4×4 Bayer matrix · 1-bit ink/paper</span>
+            </div>
+            <div class="artifact-scan">
+              <img
+                src="assets/bulletin-ghana-w17-dither.png"
+                width="1140"
+                height="75"
+                alt="Dithered crop of the Ghana cholera row in WHO AFRO bulletin week 17, 2025: 7,098 total cases, 612 confirmed cases, 51 deaths, and 0.72% CFR."
+                loading="lazy"
+              />
+            </div>
+            <div class="artifact-transform" role="group" aria-label="Structured values extracted from the bulletin row">
+              <span class="transform-label">Extracted row</span>
+              <dl class="artifact-cells">
+                <div><dt>week</dt><dd>2025-W17</dd></div>
+                <div><dt>country</dt><dd>GHA</dd></div>
+                <div><dt>disease</dt><dd>cholera</dd></div>
+                <div><dt>cases_cum</dt><dd>7,098</dd></div>
+                <div><dt>confirmed</dt><dd>612</dd></div>
+                <div><dt>deaths_cum</dt><dd>51</dd></div>
+              </dl>
+            </div>
+            <figcaption class="artifact-caption">
+              Crop from WHO AFRO Weekly Bulletin <i>oew-2025-w17</i>, printed page 10. The visual treatment is
+              ordered 1-bit dithering; the underlying row values are unchanged.
+            </figcaption>
+          </figure>
           <ol class="method-list" id="method-list"></ol>
         </div>
       </section>
@@ -475,6 +512,6 @@
       </div>
     </footer>
 
-    <script src="app.js?v=grove-4" defer></script>
+    <script src="app.js?v=grove-5" defer></script>
   </body>
 </html>
