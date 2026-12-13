@@ -314,7 +314,7 @@
     // Keep one pin and label in the SVG while panning and zooming.
     const tag = add(region, "g", { class: "tag" });
     const leader = add(tag, "path", { stroke: "#103e30", "stroke-width": 1.5 });
-    const badge = add(tag, "rect", { height: 32, rx: 9, fill: "#0a392c" });
+    const badge = add(tag, "rect", { height: 32, rx: 4, fill: "#0a392c" });
     const title = add(tag, "text", { fill: "white" });
     add(tag, "circle", { r: 11, fill: "#00ac6c", "fill-opacity": 0.24 });
     add(tag, "circle", { r: 6, fill: "#008958", stroke: "white", "stroke-width": 2.5 });
@@ -672,7 +672,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  let plotId = 0;
   function plot(host, weeks, key, story = false, animate = false, extendToWeek = null) {
     const values = weeks.map((w) => w[key]);
     const dates = weeks.map((w) => monday(w.week));
@@ -694,11 +693,7 @@
     const x = (i) => xAt(dates[i]);
     const y = (v) => height - 28 - ((height - 42) * (v - bottom)) / (top - bottom);
     const svg = svgEl("svg", { width: "100%", height: "100%", viewBox: [0, 0, width, height].join(" ") });
-    const id = host.id + "-wash-" + ++plotId,
-      color = story ? "#77f0b6" : "#00915c";
-    const gradient = add(add(svg, "defs"), "linearGradient", { id, x1: 0, x2: 0, y1: 0, y2: 1 });
-    add(gradient, "stop", { offset: "0%", "stop-color": color, "stop-opacity": 0.26 });
-    add(gradient, "stop", { offset: "100%", "stop-color": color, "stop-opacity": 0.015 });
+    const color = story ? "#77f0b6" : "#00915c";
     for (let v = bottom; v <= top; v += unit) {
       if (!Number.isInteger(v)) continue;
       add(svg, "line", {
@@ -769,7 +764,11 @@
       segment.push([x(i), y(v)]);
       if (values[i + 1] != null && dates[i + 1] - dates[i] === 7 * DAY) return;
       const path = "M" + segment.join(" L");
-      add(svg, "path", { d: path + " V" + y(0) + " H" + segment[0][0] + " Z", fill: "url(#" + id + ")" });
+      add(svg, "path", {
+        d: path + " V" + y(0) + " H" + segment[0][0] + " Z",
+        fill: color,
+        "fill-opacity": story ? 0.09 : 0.065,
+      });
       add(svg, "path", {
         d: path,
         fill: "none",
@@ -795,7 +794,7 @@
         y: 1,
         width: 108,
         height: 22,
-        rx: 7,
+        rx: 3,
         fill: story ? "#082f26" : "white",
         "fill-opacity": story ? 0.78 : 0.86,
         stroke: story ? "#ffffff2b" : "#d8e7de",
@@ -824,7 +823,7 @@
     const guide = add(preview, "line", { stroke: color, "stroke-dasharray": "2 3", y1: 8, y2: y(bottom) });
     const point = add(preview, "circle", { r: 4.5, fill: color, stroke: "white", "stroke-width": 2 });
     const bubble = add(preview, "g");
-    add(bubble, "rect", { width: 128, height: 48, rx: 9, fill: "#0a392c" });
+    add(bubble, "rect", { width: 128, height: 48, rx: 4, fill: "#0a392c" });
     const stamp = add(bubble, "text", { x: 11, y: 17 });
     const value = add(bubble, "text", { x: 11, y: 36 });
     const previous = host.lastElementChild;
