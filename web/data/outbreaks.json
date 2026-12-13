@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-13T06:23:42.968988Z",
+  "generated": "2026-12-13T09:49:10.753949Z",
   "bulletins_processed": 110,
   "audit": {
    "cells_total": 27138,
@@ -20658,6 +20658,162 @@
        "sources": [
         {
          "bulletin": "oew-2025-w36",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W30",
+       "cases_new": 3931,
+       "cases_cum": 3973,
+       "deaths_new": 1786,
+       "deaths_cum": 1801,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w30",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W31",
+       "cases_new": 972,
+       "cases_cum": 4945,
+       "deaths_new": 524,
+       "deaths_cum": 2325,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w31",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W32",
+       "cases_new": 0,
+       "cases_cum": 4945,
+       "deaths_new": 0,
+       "deaths_cum": 2325,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w32",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W33",
+       "cases_new": 0,
+       "cases_cum": 4945,
+       "deaths_new": 0,
+       "deaths_cum": 2325,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w33",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W34",
+       "cases_new": 0,
+       "cases_cum": 4945,
+       "deaths_new": 0,
+       "deaths_cum": 2325,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w34",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W35",
+       "cases_new": 0,
+       "cases_cum": 4945,
+       "deaths_new": 0,
+       "deaths_cum": 2325,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w35",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W36",
+       "cases_new": 1741,
+       "cases_cum": 6686,
+       "deaths_new": 901,
+       "deaths_cum": 3226,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w36",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W37",
+       "cases_new": 659,
+       "cases_cum": 7345,
+       "deaths_new": 319,
+       "deaths_cum": 3545,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w37",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W38",
+       "cases_new": 388,
+       "cases_cum": 7733,
+       "deaths_new": 187,
+       "deaths_cum": 3732,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w38",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W39",
+       "cases_new": 383,
+       "cases_cum": 8116,
+       "deaths_new": 192,
+       "deaths_cum": 3924,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w39",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W40",
+       "cases_new": 487,
+       "cases_cum": 8603,
+       "deaths_new": 224,
+       "deaths_cum": 4148,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w40",
+         "page": null
+        }
+       ]
+      },
+      {
+       "week": "2026-W41",
+       "cases_new": 375,
+       "cases_cum": 8978,
+       "deaths_new": 188,
+       "deaths_cum": 4336,
+       "sources": [
+        {
+         "bulletin": "oew-2026-w41",
          "page": null
         }
        ]
@@ -113039,13 +113195,6 @@
   },
   {
    "type": "new_event",
-   "country": "COD",
-   "disease": "ebola",
-   "week": "2025-W36",
-   "text": "DR Congo: ebola notification dated 1 Sep 2025"
-  },
-  {
-   "type": "new_event",
    "country": "GMB",
    "disease": "mpox",
    "week": "2025-W36",
@@ -113211,6 +113360,13 @@
    "disease": "mpox",
    "week": "2024-W51",
    "text": "Zimbabwe: mpox notification dated 13 Oct 2024"
+  },
+  {
+   "type": "new_event",
+   "country": "RWA",
+   "disease": "marburg",
+   "week": "2024-W49",
+   "text": "Rwanda: marburg notification dated 27 Sep 2024"
   }
  ]
 }

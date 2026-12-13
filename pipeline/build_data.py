@@ -28,7 +28,7 @@ DISEASE_MAP = [
  (r"cholera", "cholera"), (r"mpox|monkeypox", "mpox"), (r"measles", "measles"),
  (r"dengue", "dengue"), (r"lassa", "lassa fever"), (r"meningitis|meningococ", "meningitis"),
  (r"marburg", "marburg"), (r"polio|cVDPV", "polio"), (r"yellow fever", "yellow fever"),
- (r"covid|sars-cov", "covid-19"), (r"ebola", "ebola"), (r"malaria", "malaria"),
+ (r"covid|sars-cov", "covid-19"), (r"ebola|bundibugyo|zaire ebolavirus|sudan ebolavirus", "ebola"), (r"malaria", "malaria"),
  (r"anthrax", "anthrax"), (r"typhoid", "typhoid"), (r"rabies", "rabies"),
  (r"plague", "plague"), (r"rift valley", "rift valley fever"), (r"zika", "zika"),
  (r"chikungunya", "chikungunya"), (r"influenza|flu\b", "influenza"), (r"diphtheria", "diphtheria"),
