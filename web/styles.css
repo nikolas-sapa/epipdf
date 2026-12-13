@@ -1736,6 +1736,9 @@ h1 {
     padding: 0 0 0 5.5vw;
     gap: 5px;
   }
+  .data-strip div:first-child {
+    padding-left: 0;
+  }
   .data-strip dd {
     font-size: 17px;
   }
@@ -1959,7 +1962,15 @@ h1 {
     --pad: 12px;
   }
   .data-strip div {
-    padding-left: 3vw;
+    padding-left: 2vw;
+    gap: 3px;
+  }
+  .data-strip div:first-child {
+    padding-left: 0;
+  }
+  .data-strip dt {
+    font-size: 10px;
+    letter-spacing: 0.045em;
   }
   .map-caption h2 {
     font-size: 16px;
